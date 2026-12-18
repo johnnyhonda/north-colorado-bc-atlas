@@ -31,7 +31,7 @@
 /* Resorts and Backcountry: optional photos in logos/ (git-ignored; the tiles fall back to their plain
    art without them), darkened toward the title */
 .tile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; z-index: -2; }
-.tile-photo.bc { object-position: 80% 50%; }   /* keeps the skier in frame on narrow and tall tiles */
+.tile-photo.bc { object-position: 50% 40%; }   /* Cameron Pass photo (logos/, supplied) */
 .tile.photo .ridge { display: none; }
 .tile.photo::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(4, 10, 20, 0.18) 0%, rgba(4, 10, 20, 0) 30%, rgba(4, 10, 20, 0) 50%, rgba(4, 10, 20, 0.62) 100%); }
 .tile.photo .tile-title { text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6); }
@@ -45,6 +45,12 @@
 .tile:hover .sticker.mtn { transform: rotate(1deg) translateY(-4px) scale(1.03); }
 .seal { position: absolute; top: 9%; left: 50%; height: min(62%, 230px); width: auto; transform: translateX(-38%); opacity: 0.62; pointer-events: none; transition: opacity 0.25s; }
 .tile:hover .seal { opacity: 0.8; }
+/* CAIC's emblem: solid, top right (its colours turn to mud at the plain seal's see-through 0.62) */
+.seal.caic { top: 7%; left: auto; right: 5%; height: min(30%, 130px); transform: rotate(-3deg); opacity: 1; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55)); }
+.tile:hover .seal.caic { opacity: 1; }
+/* Steamboat's logo is a small square (its favicon), so it sits as a badge rather than a big sticker */
+.sticker.badge { top: 8%; right: 5%; width: min(22%, 96px); height: auto; padding: 10px; background: #fff; border-radius: 22%; transform: rotate(4deg); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.tile:hover .sticker.badge { transform: rotate(1deg) translateY(-4px) scale(1.03); }
 @media (prefers-reduced-motion: reduce) { .sticker, .seal { transition: none; } }
 
 .glyph {
