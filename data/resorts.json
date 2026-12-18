@@ -46,7 +46,7 @@
       "snotel": { "triplet": "709:CO:SNTL", "name": "Rabbit Ears", "ft": 9390, "lat": 40.36735, "lon": -106.74118, "km": 5.5 },
       "nws": "GJT/166,155",
       "opening": null,
-      "site": "https://avalanche.state.co.us/?lat=40.3859&lng=-106.6807", "logo": null,
+      "site": "https://avalanche.state.co.us/?lat=40.3859&lng=-106.6807", "logo": "logos/caic.png",
       "cams": { "page": "https://avalanche.state.co.us/?lat=40.3859&lng=-106.6807", "youtube": [] }
     }
   ]
