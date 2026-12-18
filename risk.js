@@ -143,13 +143,21 @@ function renderRisk() {
   if (tiles) h += `<div class="avy-stats">${tiles}</div>`;
 
   h += `<a class="cta primary" href="${escR(z?.link || CAIC_HOME)}" target="_blank" rel="noopener">Full CAIC forecast ${ICON.external}</a>`;
-  h += `<button class="cta" data-act="safe">${ICON.mountain}Low-angle terrain</button>`;
+  // A toggle: on shows low-angle terrain; off goes back to the shading that was on before (Off if it was already Low-angle)
+  const safeOn = state.mode === 'safe';
+  h += `<button class="cta" data-act="safe" aria-pressed="${safeOn}">${ICON.mountain}${safeOn ? 'Hide low-angle terrain' : 'Low-angle terrain'}</button>`;
   body.innerHTML = h;
   body.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
     closeAvalanche();
-    if (b.dataset.act === 'safe') { setMode('safe'); if (map.getZoom() < 12) map.easeTo({ zoom: 12.5 }); }
+    if (b.dataset.act !== 'safe') return;
+    if (state.mode === 'safe') { setMode(modeBeforeSafe && modeBeforeSafe !== 'safe' ? modeBeforeSafe : 'none'); return; }
+    modeBeforeSafe = state.mode;
+    setMode('safe');
+    if (map.getZoom() < 12) map.easeTo({ zoom: 12.5 });
   });
 }
+
+let modeBeforeSafe = null;
 
 // CAIC's latest videos, in YouTube's own player; built the first time the sheet opens
 function loadVideos() {
