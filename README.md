@@ -1,5 +1,7 @@
 # North Colorado BC Atlas
 
+Live at **https://north-colorado-bc-atlas.johnnyhonda.com** (AWS; see [Hosting on AWS](#hosting-on-aws)).
+
 A 3D backcountry planning map and snow forecast for northern Colorado: **Cameron Pass**, **Rabbit Ears Pass** (with Buffalo Pass) and **Steamboat Resort**. Static site with no build step, plus a small Cloudflare Worker.
 
 Ported from [Wasatch BC Atlas](https://github.com/skitech007/wasatch-bc-atlas) by Matt Sanford, which covers the Central Wasatch. The map, terrain modelling, forecast method and app shell are his; this fork re-points them at Colorado data.
@@ -98,6 +100,34 @@ npx wrangler@4 deploy
 ```
 
 The nightly job runs at 12:30 UTC; `POST /api/run` with the `x-run-key` header runs it by hand. `.assetsignore` keeps the Worker, tools and git files off the public site.
+
+## Hosting on AWS
+
+The live site runs on AWS (account `972624194391`, `us-east-1`), managed from [aws/](aws/) with the Pulumi
+Automation API through `yarn` scripts, as in the owner's other sites. The worker runs unchanged:
+[aws/lambda/handler.mjs](aws/lambda/handler.mjs) wraps it in a Lambda and stands in for the Cloudflare pieces.
+
+| Piece | What |
+|---|---|
+| Site | Private S3 bucket `north-colorado-bc-atlas-site-…` behind CloudFront (origin access control); `/resorts` → `resorts.html` by a CloudFront Function |
+| `/api/*`, `/photo/*`, `/sw.js` | Lambda `north-colorado-bc-atlas` (Node 22) through a function URL only CloudFront can call; GET only, so `/api/run` can't be reached |
+| KV (`SCORE`) | Objects under `kv/` in the private, versioned bucket `north-colorado-bc-atlas-data-…` |
+| Nightly run | EventBridge `cron(30 12 * * ? *)` invokes the Lambda |
+| DNS / TLS | ACM certificate and A/AAAA aliases for the subdomain in the `johnnyhonda.com` Route 53 zone; no other record in the zone is touched |
+
+```bash
+cd aws && corepack enable && yarn install
+yarn preview        # what a deploy would change
+yarn deploy         # infrastructure, then upload changed site files and clear the CDN cache
+yarn nightly        # run the nightly job now and print its report
+yarn logs --follow  # the Lambda's logs
+yarn teardown       # take the site offline; both buckets are kept
+```
+
+Deploys run only from the owner's machine: AWS credentials come from the local `johnnyhonda` profile and the
+Pulumi token from `aws/.env` (git-ignored). There is no CI workflow, no deploy role and no stored credential in
+this repo, so a clone or fork can't publish to that account. Site files are read from disk, so the git-ignored
+`logos/` folder (logos and supplied photos) is published from the local copy.
 
 ## License
 

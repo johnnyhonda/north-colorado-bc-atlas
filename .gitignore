@@ -8,3 +8,9 @@ __pycache__
 .claude/settings.local.json
 logos/
 widget/
+# aws/ deploy tooling: deps, pinned Pulumi CLI, Lambda build, and the Pulumi token
+aws/node_modules/
+aws/.yarn/
+aws/.pulumi/
+aws/.build/
+aws/.env

@@ -366,7 +366,7 @@ const pick = d => d ? { water: d.water, snow: d.snow, hi: d.hi, lo: d.lo, recons
 
 // ---------- resort extras: cam picture times, weather video ----------
 const RESORTS = Object.fromEntries(resortsCfg.resorts.map(r => [r.id, r]));
-const UA = { 'User-Agent': 'north-colorado-bc-atlas (https://github.com/mkabatek/north-colorado-bc-atlas)' };
+const UA = { 'User-Agent': 'north-colorado-bc-atlas (https://github.com/johnnyhonda/north-colorado-bc-atlas)' };
 
 // Aerial photo for the backcountry map's deep zooms: USGS NAIP Plus, the National Map's mosaic of NAIP
 // and high-resolution orthoimagery (public domain). Its

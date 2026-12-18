@@ -1,0 +1,33 @@
+{
+  "name": "north-colorado-bc-atlas-aws",
+  "private": true,
+  "description": "north-colorado-bc-atlas.johnnyhonda.com: S3 + CloudFront site and a Lambda for /api, managed with Pulumi Automation API",
+  "packageManager": "yarn@4.9.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "preview": "tsx infra/cli.ts preview",
+    "deploy": "tsx infra/cli.ts deploy",
+    "nightly": "tsx infra/cli.ts nightly",
+    "logs": "tsx infra/cli.ts logs",
+    "teardown": "tsx infra/cli.ts teardown",
+    "pulumi": "tsx infra/cli.ts pulumi",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudfront": "3.1144.0",
+    "@aws-sdk/client-lambda": "3.1144.0",
+    "@aws-sdk/client-s3": "3.1144.0",
+    "@pulumi/aws": "7.48.0",
+    "@pulumi/pulumi": "3.281.0",
+    "esbuild": "0.25.12",
+    "mime-types": "3.0.2"
+  },
+  "devDependencies": {
+    "@types/mime-types": "3.0.1",
+    "@types/node": "22.20.4",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
+  }
+}
