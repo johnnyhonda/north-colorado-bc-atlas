@@ -36,7 +36,7 @@
       "snotel": { "triplet": "551:CO:SNTL", "name": "Joe Wright", "ft": 10140, "lat": 40.53285, "lon": -105.88747, "km": 1.5 },
       "nws": "BOU/34,99",
       "opening": null,
-      "site": "https://avalanche.state.co.us/?lat=40.5205&lng=-105.8938", "logo": null,
+      "site": "https://avalanche.state.co.us/?lat=40.5205&lng=-105.8938", "logo": "logos/caic.png", "background": "logos/cameron-pass-bg.jpg",
       "cams": { "page": "https://avalanche.state.co.us/?lat=40.5205&lng=-105.8938", "youtube": [] }
     },
     {

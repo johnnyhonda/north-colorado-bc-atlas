@@ -25,6 +25,9 @@
 .rcard.nx::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--relief) 62% 45% / cover no-repeat; mix-blend-mode: screen; opacity: 0.45;
   -webkit-mask-image: linear-gradient(100deg, transparent 8%, #000 60%), linear-gradient(#000 35%, rgba(0, 0, 0, 0.3) 85%); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(100deg, transparent 8%, #000 60%), linear-gradient(#000 35%, rgba(0, 0, 0, 0.3) 85%); mask-composite: intersect; }
+/* A supplied photo (resorts.json "background", git-ignored logos/ like the logos) replaces the relief:
+   drawn as is, dimmed so the text stays readable; if the file is missing the relief layer under it shows */
+.rcard.nx.photo::before { mix-blend-mode: normal; opacity: 0.42; background-position: 50% 40%; filter: grayscale(1) brightness(0.75); }
 .rcard > header, .rcard > .rc-wait { position: relative; }
 /* the strip sits above the card's link so it can be swiped (resorts.js opens the forecast on a tap) */
 .rcard .st-scroll { position: relative; z-index: 2; cursor: pointer; }

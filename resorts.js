@@ -37,7 +37,7 @@ function render() {
   const card = r => {
     const star = f.includes(r.id);
     const opening = r.kind === 'pass' ? '' : !r.opening ? 'Opening TBA' : r.opening > today ? `Opens ${shortDate(r.opening)}` : '';
-    return `<article class="rcard nx${powSoon(r) ? ' pow' : ''}" data-id="${r.id}" style="--relief:url('img/relief/${r.id}.jpg')">
+    return `<article class="rcard nx${powSoon(r) ? ' pow' : ''}${r.background ? ' photo' : ''}" data-id="${r.id}" style="--relief:${r.background ? `url('${esc(r.background)}'), ` : ''}url('img/relief/${r.id}.jpg')">
       <a class="rc-link" href="forecast?r=${r.id}" aria-label="${esc(r.name)} full forecast"></a>
       <header>
         ${resortBadge(r)}
