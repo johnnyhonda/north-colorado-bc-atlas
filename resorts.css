@@ -1,5 +1,8 @@
 /* Resorts list: one short card per resort, the whole card opens the forecast. Builds on app.css. */
 .rlist { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+/* Resort / Backcountry group headings */
+.rgroup { margin: var(--sp-2) 0 calc(-1 * var(--sp-1)); font-size: var(--fs-sm); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rgroup:first-child { margin-top: 0; }
 .rcard { position: relative; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-3); transition: border-color .15s; }
 .rcard:hover { border-color: var(--line-strong); }
 .rc-link { position: absolute; inset: 0; border-radius: var(--r-lg); z-index: 1; }

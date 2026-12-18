@@ -44,6 +44,7 @@ a.map-btn { padding: 0; width: 48px; }
 :root:not([data-theme="glare"]) .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1) brightness(1.4); }
 .maplibregl-ctrl-top-right .maplibregl-ctrl { margin: 10px 10px 0 0; }
 .maplibregl-ctrl-scale { background: var(--panel); color: var(--text); border-color: var(--text); font-weight: 600; }
+.pt-marker img { width: 22px !important; height: 22px !important; border-radius: 7px; background: #fff; object-fit: contain; padding: 2px; }
 .am-mono { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: #2c5a94; color: #fff; font-size: 10px; font-weight: 800; }
 .pt-marker { background: var(--surface) !important; color: var(--text) !important; border-color: var(--line-strong) !important; padding: 3px 10px 3px 3px !important; font-size: 13px !important; box-shadow: var(--shadow); }
 

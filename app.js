@@ -1198,7 +1198,8 @@ async function loadPointSnow() {
   for (const r of pts) {
     const marker = document.createElement('a');
     marker.className = 'pt-marker'; marker.href = `forecast?r=${r.id}`; marker.title = `${r.name} forecast point, ${fmt(r.point.ft)} ft`;
-    marker.innerHTML = `<b class="am-mono">${esc(initialsOf(r))}</b><span>${esc(r.name)}</span>`;
+    // the point's logo (logos/, git-ignored), else its initials
+    marker.innerHTML = `${r.logo ? `<img src="${esc(r.logo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'), { className: 'am-mono', textContent: '${esc(initialsOf(r))}' }))">` : `<b class="am-mono">${esc(initialsOf(r))}</b>`}<span>${esc(r.name)}</span>`;
     new maplibregl.Marker({ element: marker, anchor: 'bottom' }).setLngLat([r.point.lon, r.point.lat]).addTo(map);
     pointForecast(r.id).then(({ b }) => {
       const next5 = Math.round(b.days.slice(0, 5).reduce((s, d) => s + (d.snow || 0), 0));

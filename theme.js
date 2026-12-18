@@ -1,7 +1,7 @@
 // Shared by every page, loaded in <head> before the CSS paints:
 // 1. the theme (dark, or "glare": high-contrast light for sun on snow), remembered per device
 // 2. stroke icons as inline SVG, so nothing depends on emoji or a remote icon font (the app runs offline)
-// 3. the tab bar (Resorts, Backcountry, Accuracy) on every page with <body data-sec="...">
+// 3. the tab bar (Snowfall, Backcountry, Accuracy) on every page with <body data-sec="...">
 // 4. a "No signal" bar when the phone goes offline
 // The app shows numbers, not explanations: how each one is made, and its source, lives in the code
 // and the README.
@@ -54,6 +54,7 @@
     route: P('<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'),
     focus: P('<path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><path d="M8 15c2-4 6-4 8-6"/>'),
     target: P('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/>'),
+    snowflake: P('<path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.6 4.2 12 6.4l2.4-2.2M9.6 19.8 12 17.6l2.4 2.2"/>'),
     camera: P('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
     instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><g fill="none" stroke="url(#ig-g)" stroke-width="2.2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.2" fill="url(#ig-g)"/></svg>',
     youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>',
@@ -61,7 +62,7 @@
   // The tab bar: home (the launcher) and the three sections
   const SECTIONS = [
     { id: 'home', href: './', label: 'Home', icon: 'home' },
-    { id: 'resorts', href: 'resorts', label: 'Resorts', icon: 'lift' },
+    { id: 'resorts', href: 'resorts', label: 'Snowfall', icon: 'snowflake' },
     { id: 'backcountry', href: 'backcountry', label: 'Backcountry', icon: 'mountain' },
     { id: 'accuracy', href: 'scorecard', label: 'Accuracy', icon: 'target' },
   ];

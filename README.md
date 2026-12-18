@@ -18,8 +18,8 @@ npx wrangler@4 dev
 
 ## What's in it
 
-- **Home** (`index.html`): Resorts and Backcountry tiles, and a radar button for Forecast Accuracy.
-- **Resorts** (`resorts.html`): a card for each forecast point in `data/resorts.json`, with its next 15 days over its terrain in shaded relief. The points are Steamboat, Cameron Pass (the CO 14 summit lot) and Rabbit Ears Pass (the Walton Creek trailhead on the West Summit).
+- **Home** (`index.html`): Snowfall and Backcountry tiles, and a radar button for Forecast Accuracy.
+- **Snowfall** (`resorts.html`): a card for each forecast point in `data/resorts.json`, with its next 15 days over its terrain in shaded relief. Points are grouped Resort (Steamboat) and Backcountry: Cameron Pass (the CO 14 summit lot) and Rabbit Ears Pass (the Walton Creek trailhead on the West Summit).
 - **Forecast** (`forecast.html?r=steamboat|cameron-pass|rabbit-ears`): one point's snow forecast. It has next 15 days, day/night, hourly, live cams (Steamboat's YouTube streams), what fell at its SNOTEL, the NWS discussion and the models.
 - **Backcountry** (`backcountry.html`): the 3D map.
   - Slope, aspect, avalanche-rose and low-angle shading; ATES terrain class and runout reach.
@@ -101,6 +101,6 @@ The nightly job runs at 12:30 UTC; `POST /api/run` with the `x-run-key` header r
 
 ## License
 
-The code is MIT licensed (`LICENSE`). MapLibre GL JS in `lib/` keeps its own BSD-3 licence. The files in `data/` and `tiles/` are derived from the sources above and stay under those sources' terms, including OpenStreetMap data (© OpenStreetMap contributors, ODbL). Tour notes paraphrase and link the pages they came from. Resort logos are trademarks, so they aren't in the repo: `logos/` is git-ignored, and without it the app shows initials.
+The code is MIT licensed (`LICENSE`). MapLibre GL JS in `lib/` keeps its own BSD-3 licence. The files in `data/` and `tiles/` are derived from the sources above and stay under those sources' terms, including OpenStreetMap data (© OpenStreetMap contributors, ODbL). Tour notes paraphrase and link the pages they came from. Resort logos are trademarks, so they aren't in the repo: `logos/` is git-ignored. Save Steamboat's logo as `logos/steamboat.png` and it shows on the Snowfall card, the forecast page and the map marker; without it the app shows initials.
 
 This is a planning aid, not an avalanche forecast. Check the [Colorado Avalanche Information Center](https://avalanche.state.co.us/) and make your own decisions in the field.

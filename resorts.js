@@ -1,4 +1,4 @@
-// Resorts list: one card per resort, like a favourites page, each with the same next 15 days as its
+// Snowfall: one card per forecast point, grouped Resort (Steamboat) then Backcountry (the passes), each with the same next 15 days as its
 // forecast page (snowbars.js), what fell before today off to the left, and its mountains in shaded
 // relief behind (img/relief, tools/resort_relief.py). A card with a 6"+ day in the next 5 glows orange
 // and its 6"+ days snow. Starred resorts sort to the top; each card opens that resort's full forecast
@@ -33,7 +33,8 @@ function render() {
   // A card redrawn when its forecast arrives keeps where its strip was swiped to
   const at = {};
   $('list').querySelectorAll('.st-scroll.has-past[data-opened]').forEach(s => { at[s.closest('.rcard').dataset.id] = s.scrollLeft; });
-  $('list').innerHTML = order().map(r => {
+  // Resort first, then Backcountry: the passes are forecast points for touring, not ski areas
+  const card = r => {
     const star = f.includes(r.id);
     const opening = r.kind === 'pass' ? '' : !r.opening ? 'Opening TBA' : r.opening > today ? `Opens ${shortDate(r.opening)}` : '';
     return `<article class="rcard nx${powSoon(r) ? ' pow' : ''}" data-id="${r.id}" style="--relief:url('img/relief/${r.id}.jpg')">
@@ -45,6 +46,11 @@ function render() {
       </header>
       ${cardBody(r)}
     </article>`;
+  };
+  const groups = [['resort', 'Resort'], ['pass', 'Backcountry']];
+  $('list').innerHTML = groups.map(([kind, title]) => {
+    const rs = order().filter(r => (r.kind || 'resort') === kind);
+    return rs.length ? `<h2 class="rgroup">${title}</h2>${rs.map(card).join('')}` : '';
   }).join('');
   $('list').querySelectorAll('.st-scroll.has-past').forEach(s => { const v = at[s.closest('.rcard').dataset.id]; if (v != null) s.dataset.at = v; });
   fitStrips();
@@ -53,7 +59,7 @@ function render() {
 async function load(force) {
   $('status').textContent = 'Loading…';
   $('refresh').classList.add('spin');
-  try { resorts = await loadResorts(); } catch (e) { $('status').textContent = `Couldn't load the resort list: ${e.message}`; $('refresh').classList.remove('spin'); return; }
+  try { resorts = await loadResorts(); } catch (e) { $('status').textContent = `Couldn't load the forecast points: ${e.message}`; $('refresh').classList.remove('spin'); return; }
   if (force) resorts.forEach(r => delete got[r.id]);
   render();
   // A saved forecast too old to reuse is drawn at once and replaced when the fresh one arrives; if
