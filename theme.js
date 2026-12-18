@@ -132,7 +132,13 @@
   // Offline copy (sw.js): registered once the page has loaded, so its download doesn't hold the page
   // up. A new version taking over in the first seconds after opening (a deploy since last time)
   // reloads the page once so it's the new one; later than that, the next page picks it up.
-  if ('serviceWorker' in navigator) {
+  // Not on a local dev server (wrangler dev): there sw.js has no deploy version to rename its cache by,
+  // so edited files would never replace the saved ones. Drop any offline copy left from earlier instead.
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if (local && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+    if (self.caches) caches.keys().then(ks => ks.filter(k => k.startsWith('nco-atlas-shell')).forEach(k => caches.delete(k))).catch(() => {});
+  } else if ('serviceWorker' in navigator) {
     const updating = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (updating && performance.now() < 15000) location.reload(); });
     addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
