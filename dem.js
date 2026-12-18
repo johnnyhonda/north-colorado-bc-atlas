@@ -5,10 +5,17 @@
 
 const DEM_URL = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const DEM_MAX_Z = 15;
-const SAMPLE_Z = 14;            // point sampling zoom (~7 m/px in the Wasatch)
+const SAMPLE_Z = 14;            // point sampling zoom (~7 m/px at 40°N)
 const EARTH_CIRC = 40075016.686;
 const FT = 3.28084;
-const BAND_FT = [8000, 9500];  // UAC Salt Lake elevation bands
+// CAIC rates danger below, near and above treeline. Treeline here is read off the data the terrain
+// tiles use (tools/terrain_colorado.py: USFS/NLCD Tree Canopy Cover 2025 over USGS 3DEP, Cameron Pass
+// region, 250 ft bins): mean canopy holds near 40% to 10,750 ft, then thins to under 10% (AutoATES
+// "open") by 11,500 ft. Rabbit Ears barely reaches treeline; its canopy thins from about 10,500 ft.
+const BAND_FT = [10750, 11500];
+const BAND_NAMES = ['Below treeline (<10,750′)', 'Near treeline (10,750–11,500′)', 'Above treeline (>11,500′)'];
+const BAND_RING = ['10.75k', '11.5k'];               // the rose's ring labels
+const BAND_RING_LABEL = 'BTL · NTL · ATL';           // the route row: miles in each band
 const ASPECTS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 
 /* ---------- DEM tile cache ---------- */
@@ -155,8 +162,9 @@ function slopeColor(s) {
   return null;
 }
 
-/* ---------- avalanche terrain tiles (tools/terrain_wasatch.py) ----------
- * One byte per pixel = runout class × 8 + ATES class, zooms 11–14, Central Wasatch only.
+/* ---------- avalanche terrain tiles (tools/terrain_colorado.py) ----------
+ * One byte per pixel = runout class × 8 + ATES class, zooms 11–14, Cameron Pass and Rabbit Ears /
+ * Buffalo Pass / Steamboat only (tiles/runout/meta.json regions).
  * runout: 0 none · 1 extended reach (alpha 18°) · 2 typical reach (24°) · 3 start zone
  * ATES:   0 non-avalanche · 1 simple · 2 challenging · 3 complex · 4 extreme (AutoATES v2.0 method)
  */

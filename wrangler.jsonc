@@ -1,7 +1,7 @@
-// Cloudflare Worker config: static site plus the nightly Alta scorecard (worker/index.js).
+// Cloudflare Worker config: static site plus the nightly Steamboat scorecard (worker/index.js).
 // Deploy with: npx wrangler@4 deploy
 {
-  "name": "wasatch-bc-atlas",
+  "name": "north-colorado-bc-atlas",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-19",
   "assets": {
@@ -11,7 +11,7 @@
   },
   "version_metadata": { "binding": "VERSION" },
   "kv_namespaces": [
-    { "binding": "SCORE", "id": "3407791d6d9949d6a20062d10d564e40" }
+    { "binding": "SCORE", "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }
   ],
   // 12:30 UTC = 5:30 am MST / 6:30 am MDT, after the overnight model runs and SNOTEL's midnight reading
   "triggers": { "crons": ["30 12 * * *"] }

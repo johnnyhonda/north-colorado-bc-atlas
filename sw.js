@@ -6,19 +6,19 @@
 // Map tiles and map fonts go in a second cache, cache-first, so a tour viewed (or saved with "Save
 // this tour's map") at home still draws with no signal on the skin track. The app's own terrain-class
 // tiles (/tiles/) go in a third, kept across deploys too (in the shell cache a deploy wiped them):
-// bump TERRAIN when tools/terrain_wasatch.py rebuilds them, so phones drop the old ones.
-const CACHE = 'atlas-shell-v32';
-const TILES = 'atlas-tiles-v1';
-const TERRAIN = 'atlas-terrain-v1';
+// bump TERRAIN when tools/terrain_colorado.py rebuilds them, so phones drop the old ones.
+const CACHE = 'nco-atlas-shell-v1';
+const TILES = 'nco-atlas-tiles-v1';
+const TERRAIN = 'nco-atlas-terrain-v1';
 const TILE_MAX = 12000;          // entries kept; the oldest go first past this
 const SHELL = [
   './', 'index.html', 'home.css', 'backcountry.html', 'backcountry.css', 'app.css', 'app.js', 'dem.js', 'tile-worker.js',
   'risk.js', 'avalanche.js', 'forecast.html', 'forecast.css', 'forecast.js', 'forecast-data.js', 'snow.js',
   'snowbars.js', 'theme.js', 'resorts.html', 'resorts.css', 'resorts.js', 'data/resorts.json',
   'resorts', 'forecast', 'backcountry', 'scorecard',   // the short addresses the links use
-  'scorecard.html', 'scorecard.js', 'badge.svg', 'alta-mountain.svg', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
-  'data/alta_calibration.json', 'data/snowbird_calibration.json', 'data/brighton_calibration.json', 'data/solitude_calibration.json', 'data/palisades_calibration.json',
-  'data/avalanche_paths.geojson', 'data/uac_zones.geojson', 'data/uac_routes.json',
+  'scorecard.html', 'scorecard.js', 'badge.svg', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
+  'data/steamboat_calibration.json', 'data/cameron-pass_calibration.json', 'data/rabbit-ears_calibration.json',
+  'data/avalanche_paths.geojson', 'data/caic_zones.geojson',
   'data/tours.geojson', 'data/nhd_streams.geojson', 'lib/maplibre-gl-5.24.0.js', 'lib/maplibre-gl-5.24.0.css',
 ];
 const isTile = u => u.hostname === 'basemap.nationalmap.gov' || u.hostname === 'demotiles.maplibre.org'
@@ -60,7 +60,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin !== location.origin || u.pathname.startsWith('/api/')) return;
-  // A page's address can carry ?r=alta etc., so pages match their cached copy without it; a page is
+  // A page's address can carry ?r=steamboat etc., so pages match their cached copy without it; a page is
   // handed over as a fresh response so the address bar keeps the address asked for
   const nav = e.request.mode === 'navigate';
   e.respondWith((async () => {

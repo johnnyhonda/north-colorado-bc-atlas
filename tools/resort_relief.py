@@ -32,7 +32,7 @@ def tile(x, y):
     f = CACHE / str(Z) / str(x) / f'{y}.png'
     if not f.exists():
         f.parent.mkdir(parents=True, exist_ok=True)
-        req = urllib.request.Request(URL.format(z=Z, x=x, y=y), headers={'User-Agent': 'wasatch-bc-atlas'})
+        req = urllib.request.Request(URL.format(z=Z, x=x, y=y), headers={'User-Agent': 'north-colorado-bc-atlas'})
         with urllib.request.urlopen(req, timeout=60) as r:
             f.write_bytes(r.read())
     a = np.asarray(Image.open(f).convert('RGB'), dtype=np.float64)

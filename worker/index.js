@@ -1,25 +1,33 @@
-// Cloudflare Worker for the atlas: serves the static site, and every morning saves the Alta
-// forecast and what actually happened so /scorecard can show how accurate it has been.
+// Cloudflare Worker for the atlas: serves the static site, and every morning saves the primary
+// resort's (Steamboat's) forecast and what actually happened so /scorecard can show how accurate it has been.
 //
 // KV keys (binding SCORE):
 //   snap:<date>  forecast made that morning: per-day water/snow (as the page shows it: corrected blend,
 //                ensemble average from day 5 since 2026-11-13, `ensemble` false if it fell back; raw models),
-//                Atwater high/low (corrected and raw), and hourly raw wind for the next 8 days
-//   obs:<date>   Atwater SNOTEL: water, depth gain, and high/low from the hourly readings (the same
+//                the primary SNOTEL high/low (corrected and raw), and hourly raw wind for the next 8 days
+//   obs:<date>   the primary SNOTEL: water, depth gain, and high/low from the hourly readings (the same
 //                on-the-hour sampling as the forecast; SNOTEL's own daily TMAX runs ~1°F higher)
-//   wind:<date>  Hidden Peak hourly wind and gust (mph), kept because NWS only holds about a week
+//   wind:<station>:<date>  ridgetop hourly wind and gust (mph) per WIND_STATIONS, kept because NWS only holds about a week
 //   (wind entries are [mean speed, max gust, mean direction°]; direction added 2026-10-26)
-//   corrections  { temperature: rolling 14-day bias at Atwater, wind: factors learned from snap + wind },
+//   corrections  { temperature: rolling 14-day bias at the primary SNOTEL, wind: factors learned from snap + wind },
 //                read by the forecast page and by tomorrow's snapshot
 
 import '../snow.js';
 import '../forecast-data.js';
-import calib from '../data/alta_calibration.json';
+import calib from '../data/steamboat_calibration.json';
 import resortsCfg from '../data/resorts.json';
 
-const { MODELS, ENSEMBLES, POINT, ATWATER, TZ, HOURLY_VARS, omQuery, getJSON, getForecast, build, rollingTempBias, localKey, dateOf, addDays, skiDay } = globalThis;
+const { MODELS, ENSEMBLES, POINT, STATION, PRIMARY, TZ, HOURLY_VARS, omQuery, getJSON, getForecast, build, rollingTempBias, localKey, dateOf, addDays, skiDay } = globalThis;
 const LEADS = [1, 2, 3, 4, 5, 6, 7];
-const WIND_STATION = 'HDP';     // Hidden Peak, 11,000 ft, the nearest ridgetop wind in the NWS feed
+// Ridgetop wind, saved nightly (NWS keeps about a week). STORM (Storm Peak Laboratory, 10,531 ft, top of
+// Steamboat) is the primary resort's, used for its wind correction and for Rabbit Ears and Buffalo Pass,
+// which have no ridgetop wind of their own in either feed; CACMP (Cameron Pass, 10,574 ft) comes from
+// CAIC's station API, as its NWS listing returns no observations.
+const WIND_STATIONS = [
+  { id: 'STORM', name: 'Storm Peak Laboratory (STORM), 10,531 ft', feed: 'nws', lat: 40.4551, lon: -106.7443 },
+  { id: 'CACMP', name: 'Cameron Pass (CACMP, CAIC), 10,574 ft', feed: 'caic', lat: 40.4937, lon: -105.908 },
+];
+const WIND_STATION = WIND_STATIONS[0];
 const WIND_MIN_DAYS = 14;       // matched days before the wind correction switches on
 const KMH_TO_MPH = 0.621371;
 
@@ -34,15 +42,21 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/sw.js') return stampedServiceWorker(request, env);
     if (url.pathname === '/api/scorecard') return json(await scorecard(env), 600);
-    if (url.pathname === '/api/avalanche') return avalancheCached(request, env, url.searchParams.get('asOf'));
-    if (url.pathname === '/api/uphill') return uphillCached(request);
+    if (url.pathname === '/api/avalanche') {
+      const lat = +url.searchParams.get('lat') || POINT.lat, lon = +url.searchParams.get('lon') || POINT.lon;
+      if (Math.abs(lat - 39) > 2.5 || Math.abs(lon + 105.5) > 4) return json({ error: 'Point outside Colorado' });
+      return avalancheCached(request, env, url.searchParams.get('asOf'), round(lat, 3), round(lon, 3));
+    }
+    if (url.pathname === '/api/caic-zones') {
+      const day = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('day') || '') ? url.searchParams.get('day') : dateOf(localKey(new Date()));
+      return edgeCached(request, `/api/caic-zones?day=${day}`, 1800, () => caicZones(day));
+    }
     if (url.pathname === '/api/corrections') return json((await env.SCORE.get('corrections', 'json')) || {}, 1800);
     const om = url.pathname.match(/^\/api\/om\/(forecast|ensemble|previous)$/);
     if (om) return openMeteo(request, url, om[1]);
     const ph = url.pathname.match(/^\/photo\/(\d+)\/(\d+)\/(\d+)\.jpg$/);
     if (ph) return photoTile(request, +ph[1], +ph[2], +ph[3]);
-    const resort = RESORTS[url.searchParams.get('r') || 'alta'];
-    if (url.pathname === '/api/report') return edgeCached(request, '/api/report', 900, altaReport);
+    const resort = RESORTS[url.searchParams.get('r') || PRIMARY];
     if (url.pathname === '/api/widget') return edgeCached(request, '/api/widget', 1800, () => widgetData(env));
     if (url.pathname === '/api/camtimes' && resort) return edgeCached(request, `/api/camtimes?r=${resort.id}`, 60, () => camTimes(resort));
     if (url.pathname === '/api/video' && resort?.video) return edgeCached(request, `/api/video?r=${resort.id}`, 1800, () => latestVideos(resort.video));
@@ -88,7 +102,7 @@ async function snapshot(env, today) {
   // if they don't answer the day still gets saved, from the blend, and says so
   const [det, detAtw, ens] = await Promise.all([
     getForecast(omQuery({ hourly: HOURLY_VARS.join(','), models, forecast_days: 9 })),
-    getForecast(omQuery({ hourly: 'temperature_2m', models, forecast_days: 9 }, ATWATER)),
+    getForecast(omQuery({ hourly: 'temperature_2m', models, forecast_days: 9 }, STATION)),
     getJSON('https://ensemble-api.open-meteo.com/v1/ensemble?' + omQuery({ hourly: 'precipitation,temperature_2m', models: ENSEMBLES.map(e => e.id).join(','), forecast_days: 9 })).catch(() => null),
   ]);
   const b = build({ data: { calib, det, ens, corrections } });
@@ -129,12 +143,12 @@ async function snapshot(env, today) {
   return { days: days.length, windHours: windHours.length };
 }
 
-// Atwater SNOTEL readings for the last 10 days (rewritten each night in case of late fixes)
+// the primary SNOTEL readings for the last 10 days (rewritten each night in case of late fixes)
 async function observed(env, today) {
   const [d, h] = await Promise.all([
-    getJSON('https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=1308:UT:SNTL'
+    getJSON(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=${STATION.triplet}`
       + `&elements=PREC,SNWD&duration=DAILY&beginDate=${addDays(today, -11)}&endDate=${addDays(today, -1)}`),
-    getJSON('https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=1308:UT:SNTL'
+    getJSON(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=${STATION.triplet}`
       + `&elements=TOBS&duration=HOURLY&beginDate=${addDays(today, -11)}%2000:00&endDate=${today}%2001:00`),
   ]);
   const series = code => Object.fromEntries((d[0].data.find(e => e.stationElement.elementCode === code)?.values || [])
@@ -156,23 +170,25 @@ async function observed(env, today) {
   return { days: n };
 }
 
-// Hidden Peak hourly wind, merged into per-day keys
+// Ridgetop hourly wind for each station, merged into per-day keys
 async function windObs(env) {
-  // The NWS refuses requests without a User-Agent, which Workers don't send by default
-  const r = await fetch(`https://api.weather.gov/stations/${WIND_STATION}/observations?limit=200`, {
-    headers: { 'User-Agent': 'wasatch-bc-atlas (https://wasatch-bc-atlas.mattsanford.workers.dev)', Accept: 'application/geo+json' },
-  });
-  if (!r.ok) throw new Error(`${r.status} from api.weather.gov`);
-  const d = await r.json();
+  const out = {};
+  for (const st of WIND_STATIONS) {
+    try { out[st.id] = await (st.feed === 'nws' ? nwsWind(env, st) : caicWind(env, st)); }
+    catch (e) { out[st.id] = `failed: ${e.message || e}`; }
+  }
+  return out;
+}
+// obs: [{ t: Date, ws, wg, wd }] in mph and degrees
+async function saveWind(env, st, obs) {
   const hours = {};
-  for (const f of d.features || []) {
-    const p = f.properties, ws = p.windSpeed?.value, wg = p.windGust?.value, wd = p.windDirection?.value;
-    if (ws == null) continue;
-    const k = localKey(new Date(p.timestamp));
+  for (const o of obs) {
+    if (o.ws == null) continue;
+    const k = localKey(o.t);
     const h = (hours[k] ||= { ws: [], wg: [], x: 0, y: 0 });
-    h.ws.push(ws * KMH_TO_MPH);
-    if (wg != null) h.wg.push(wg * KMH_TO_MPH);
-    if (wd != null) { h.x += ws * Math.sin(wd * Math.PI / 180); h.y += ws * Math.cos(wd * Math.PI / 180); }
+    h.ws.push(o.ws);
+    if (o.wg != null) h.wg.push(o.wg);
+    if (o.wd != null) { h.x += o.ws * Math.sin(o.wd * Math.PI / 180); h.y += o.ws * Math.cos(o.wd * Math.PI / 180); }
   }
   const byDay = {};
   for (const [k, v] of Object.entries(hours)) {
@@ -180,27 +196,45 @@ async function windObs(env) {
     (byDay[dateOf(k)] ||= {})[k] = [round(mean(v.ws), 1), v.wg.length ? round(Math.max(...v.wg), 1) : null, wd];
   }
   for (const [day, hrs] of Object.entries(byDay)) {
-    const old = (await env.SCORE.get(`wind:${day}`, 'json')) || {};
-    await env.SCORE.put(`wind:${day}`, JSON.stringify({ ...old, ...hrs }));
+    const old = (await env.SCORE.get(`wind:${st.id}:${day}`, 'json')) || {};
+    await env.SCORE.put(`wind:${st.id}:${day}`, JSON.stringify({ ...old, ...hrs }));
   }
   return { hours: Object.keys(hours).length };
 }
+async function nwsWind(env, st) {
+  // The NWS refuses requests without a User-Agent, which Workers don't send by default
+  const r = await fetch(`https://api.weather.gov/stations/${st.id}/observations?limit=500`, { headers: { ...UA, Accept: 'application/geo+json' } });
+  if (!r.ok) throw new Error(`${r.status} from api.weather.gov`);
+  const d = await r.json();
+  return saveWind(env, st, (d.features || []).map(f => {
+    const p = f.properties, k = v => v == null ? null : v * KMH_TO_MPH;
+    return { t: new Date(p.timestamp), ws: k(p.windSpeed?.value), wg: k(p.windGust?.value), wd: p.windDirection?.value ?? null };
+  }));
+}
+async function caicWind(env, st) {
+  const to = new Date(), from = new Date(to - 3 * 864e5);
+  const d = await getJSON(`https://api.avalanche.state.co.us/api/v2/weather_stations/${st.id}/measurements?measured_after=${from.toISOString().slice(0, 19)}Z&measured_before=${to.toISOString().slice(0, 19)}Z&units=imperial`);
+  return saveWind(env, st, (Array.isArray(d) ? d : []).map(m => ({
+    t: new Date(m.measured_at), ws: m.wind_speed_avg?.value ?? null, wg: m.wind_speed_gust?.value ?? null, wd: m.wind_dir_avg?.value ?? null,
+  })));
+}
 
-// Rolling 14-day temperature bias at Atwater: each model's forecasts 1–7 days ahead vs the sensor
+// Rolling 14-day temperature bias at the primary SNOTEL: each model's forecasts 1–7 days ahead vs the sensor
 async function learnTemp(env, today) {
   const start = addDays(today, -16);
   const [prev, tobs] = await Promise.all([
     getJSON('https://previous-runs-api.open-meteo.com/v1/forecast?' + new URLSearchParams({
-      latitude: ATWATER.lat, longitude: ATWATER.lon, elevation: ATWATER.elevM, start_date: start, end_date: today,
+      latitude: STATION.lat, longitude: STATION.lon, elevation: STATION.elevM, start_date: start, end_date: today,
       hourly: [1, 2, 3, 4, 5, 6, 7].map(n => `temperature_2m_previous_day${n}`).join(','),
       models: MODELS.map(m => m.id).join(','), temperature_unit: 'fahrenheit', timezone: 'GMT',
-    })),
-    getJSON('https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=1308:UT:SNTL&elements=TOBS&duration=HOURLY'
-      + `&beginDate=${start}%2000:00&endDate=${today}%2023:00`),
+    }), 60000),
+    // both are slow (16 days × 7 lead days × 4 models; USDA's hourly series): give them a minute
+    getJSON(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=${STATION.triplet}&elements=TOBS&duration=HOURLY`
+      + `&beginDate=${start}%2000:00&endDate=${today}%2023:00`, 60000),
   ]);
   const obs = snotelHourlyUtc(tobs[0].data[0].values);
   const bias = rollingTempBias(prev.hourly, obs, Date.now());
-  await mergeCorrections(env, { temperature: { bias, days: 14, station: 'Atwater SNOTEL', updated: new Date().toISOString() } });
+  await mergeCorrections(env, { temperature: { bias, days: 14, station: STATION.name, updated: new Date().toISOString() } });
   return { hours: Object.keys(obs).length };
 }
 
@@ -230,10 +264,10 @@ async function mergeCorrections(env, patch) {
   await env.SCORE.put('corrections', JSON.stringify({ ...c, ...patch }));
 }
 
-// Compare stored raw forecast wind (1–7 days ahead) with what Hidden Peak measured
+// Compare stored raw forecast wind (1–7 days ahead) with what the ridgetop wind station measured
 async function learnWind(env) {
   const snaps = await getAll(env, 'snap:');
-  const winds = await getAll(env, 'wind:');
+  const winds = await getAll(env, `wind:${WIND_STATION.id}:`);
   const obs = Object.assign({}, ...Object.values(winds));
   let so = 0, sf = 0, go = 0, gf = 0, hours = 0;
   const days = new Set();
@@ -251,7 +285,7 @@ async function learnWind(env) {
     });
   }
   const wind = {
-    station: 'Hidden Peak (HDP), 11,000 ft', days: days.size, hours,
+    station: WIND_STATION.name, days: days.size, hours,
     active: days.size >= WIND_MIN_DAYS && sf > 0,
     speed: sf ? round(so / sf, 3) : null, gust: gf ? round(go / gf, 3) : null,
     needDays: WIND_MIN_DAYS, updated: new Date().toISOString(),
@@ -330,18 +364,18 @@ async function scorecard(env) {
 }
 const pick = d => d ? { water: d.water, snow: d.snow, hi: d.hi, lo: d.lo, reconstructed: d.reconstructed } : null;
 
-// ---------- resort extras: Alta's own report, cam picture times, weather video ----------
+// ---------- resort extras: cam picture times, weather video ----------
 const RESORTS = Object.fromEntries(resortsCfg.resorts.map(r => [r.id, r]));
-const UA = { 'User-Agent': 'wasatch-bc-atlas (https://wasatch-bc-atlas.mattsanford.workers.dev)' };
+const UA = { 'User-Agent': 'north-colorado-bc-atlas (https://github.com/mkabatek/north-colorado-bc-atlas)' };
 
 // Aerial photo for the backcountry map's deep zooms: USGS NAIP Plus, the National Map's mosaic of NAIP
-// and high-resolution orthoimagery (public domain; over the Cottonwoods a winter, snow-on flight). Its
+// and high-resolution orthoimagery (public domain). Its
 // image server draws each image on request in about 5 s whatever the size, so each tile is one
 // 1024 px image (the map shows it as a sharp 512 px tile; zoom 17 is about 0.25 m a pixel, past the
 // photo's own detail), and a drawn tile is kept in Cloudflare's cache for 30 days. Zooms 15-17, over
-// the Central Wasatch only.
+// the two terrain regions only (Cameron Pass; Rabbit Ears, Buffalo Pass and Steamboat).
 const PHOTO = 'https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage';
-const PHOTO_Z = [15, 17], PHOTO_PX = 1024, PHOTO_BOX = [-111.95, 40.45, -111.45, 40.75];   // W S E N
+const PHOTO_Z = [15, 17], PHOTO_PX = 1024, PHOTO_BOX = [-106.95, 40.3, -105.7, 40.7];   // W S E N
 const MERC = 20037508.342789244;
 async function photoTile(request, z, x, y) {
   const n = 2 ** z, lon = (x + 0.5) / n * 360 - 180, lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + 0.5) / n))) * 180 / Math.PI;
@@ -395,59 +429,25 @@ async function edgeCached(request, path, maxAge, make) {
   return res;
 }
 
-// Alta's snow report, from the data alta.com/weather builds its page from (window.Alta): snow in the
-// last 12 and 24 h, storm total, base depth and season total, the temperatures and wind at report
-// time (base 8,560 ft, mid 9,662 ft, top of Collins 10,443 ft), Alta's road status, lifts and runs
-// open, its daily snow history (new snow and water per day, the last 17 days), and the mid-mountain plot's last day
-// hour by hour (new snow and water in each hour, ending at t, Alta's local time)
-const ALTA_WEATHER = 'https://www.alta.com/weather';
-async function altaReport() {
-  const r = await fetch(ALTA_WEATHER, { headers: UA });
-  if (!r.ok) throw new Error(`${r.status} from alta.com`);
-  const html = await r.text();
-  const i = html.indexOf('window.Alta =');
-  if (i < 0) throw new Error('No report on alta.com/weather');
-  const s = html.indexOf('{', i);
-  const A = JSON.parse(html.slice(s, html.indexOf('</script>', s)).trim().replace(/;$/, ''));
-  const c = A.conditions || {};
-  const num = v => v == null || v === '' || isNaN(+v) ? null : +v;
-  const road = (A.alerts || []).find(a => a.type === 'road-status' || /road/i.test(a.name || ''));
-  return {
-    at: c.dated_at || null,                       // Alta's local time, e.g. 2026-12-02 15:00:00
-    last12: num(c.last12), last24: num(c.last24), storm: num(c.storm_total), base: num(c.base_depth), season: num(c.year_to_date),
-    temp: { base: num(c.base_temp), mid: num(c.mid_temp), top: num(c.top_temp) },
-    wind: { dir: num(c.wind_direction), mph: num(c.wind_speed) },
-    sky: c.sky_cover || null,
-    road: road ? { status: road.status || null, message: road.message ? String(road.message).replace(/<[^>]+>/g, '') : null } : null,
-    lifts: A.operations?.lifts || null, runs: A.operations?.runs || null,
-    history: (A.weather?.snowfall?.history || []).slice(-17).map(h => ({ date: h.reported_at, snow: num(h.new_snow), water: num(h.new_water) })),
-    hourly: (A.weather?.observation?.weather || []).filter(o => o.location?.slug === 'mid_mountain' && /^\d{4}-\d\d-\d\d \d\d:00/.test(o.dated_at || ''))
-      .map(o => ({ t: o.dated_at.slice(0, 16).replace(' ', 'T'), snow: num(o.snow), water: num(o.water), temp: num(o.temperature) })),
-    url: ALTA_WEATHER,
-  };
-}
-
-// For the iPhone widget, in one small reply: Alta's ski days (6 pm to 6 pm) from the one under way,
-// built as the Alta page builds them (same models, nightly corrections and mid-mountain plot hours,
-// minus the NWS grids, which only add their own line on the page), Alta's report and the Salt Lake
+// For the iPhone widget, in one small reply: the primary resort's ski days (6 pm to 6 pm) from the one
+// under way, built as its page builds them (same models and nightly corrections, minus the NWS grids,
+// which only add their own line on the page), and the CAIC
 // avalanche rating
 async function widgetData(env) {
   const models = MODELS.map(m => m.id).join(',');
-  const [corrections, report, det, ens, avy] = await Promise.all([
+  const [corrections, det, ens, avy] = await Promise.all([
     env.SCORE.get('corrections', 'json').catch(() => null),
-    altaReport().catch(() => null),
     getForecast(omQuery({ hourly: HOURLY_VARS.join(','), models, past_days: 1 })),
     getJSON('https://ensemble-api.open-meteo.com/v1/ensemble?' + omQuery({ hourly: 'precipitation,temperature_2m', models: ENSEMBLES.map(e => e.id).join(','), past_days: 1 })).catch(() => null),
     avalanche(env).catch(() => null),
   ]);
-  const b = build({ data: { calib, det, ens, corrections: corrections || {}, report } });
+  const b = build({ data: { calib, det, ens, corrections: corrections || {} } });
   const from = b.days.findIndex(d => d.date === skiDay(b.nowKey));
   const z = avy?.zone;
   return {
     at: new Date().toISOString(), today: b.today,
     days: b.days.slice(Math.max(0, from), Math.max(0, from) + 8)
       .map(d => ({ date: d.date, snow: round(d.snow, 1), water: round(d.water) })),
-    report: report && { at: report.at, last24: report.last24, storm: report.storm, base: report.base, season: report.season },
     avy: z && { level: z.level ?? null, danger: z.danger || null, end: z.end || null, link: z.link || null, offSeason: !!z.offSeason },
   };
 }
@@ -483,91 +483,107 @@ async function latestVideos(v) {
 }
 
 // ---------- avalanche ----------
-// UAC Salt Lake zone danger from avalanche.org's public API (today's rating, travel advice, and the
-// daily overall rating history), plus Hidden Peak wind history from KV for the wind-loading view.
-// UAC's own feed (danger rose, problems, bottom line) needs an API token; avalanche.org only
-// carries UAC's overall rating per day.
-const AVY_ZONE = 'Salt Lake';
+// CAIC (Colorado Avalanche Information Center) danger at a point, from avalanche.org's public API.
+// CAIC regroups its fixed sub-zones into different forecast areas each day, so the area holding the
+// point is found again for every day: the day's map layer (map-layer/CAIC?day=) has one polygon per
+// area with its overall rating; the area's forecast product (matched by the layer feature's id among
+// the product's forecast_zone ids, and by the day it ends) adds the ratings below, near and above
+// treeline and the zones' names. Plus ridgetop wind history from KV for the wind-loading view.
 const WIND_LOADING_MPH = 15;   // Avalanche Canada: moderate winds, 25–40 km/h (~15–25 mph), build wind slabs best
+const HISTORY_DAYS = 8;
+const AVY_LAYER = day => `https://api.avalanche.org/v2/public/products/map-layer/CAIC?day=${day}`;
+const CAIC_LINK = (lat, lon, day) => `https://avalanche.state.co.us/?lat=${lat}&lng=${lon}${day ? `&date=${day}` : ''}`;
 
-// Alta's uphill-travel status, read off alta.com/uphill-travel (the page's own wording, plus its "Updated" stamp)
-const ALTA_UPHILL = 'https://www.alta.com/uphill-travel';
-async function uphillCached(request) {
-  const cache = caches.default;
-  const key = new Request(new URL('/api/uphill', request.url));
+// A day's layer, kept in Cloudflare's cache: 30 minutes for today, a day for past days
+async function avyLayer(day, today) {
+  const cache = caches.default, key = new Request(`https://cache.internal/caic-layer/${day}`);
   const hit = await cache.match(key);
-  if (hit) return hit;
-  let body;
-  try {
-    const r = await fetch(ALTA_UPHILL, { headers: { 'User-Agent': 'wasatch-bc-atlas (https://wasatch-bc-atlas.mattsanford.workers.dev)' } });
-    if (!r.ok) throw new Error(`${r.status} from alta.com`);
-    const text = (await r.text()).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')
-      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;/g, "'").replace(/\s+/g, ' ');
-    const status = text.match(/Alta Ski Area is (?:currently )?(open|closed) (?:to|for) Uphill Travel[^.]*\./i);
-    const updated = text.match(/Updated\s+([0-9/]+\s*@?\s*[0-9:]+\s*[ap]m)/i);
-    const road = text.match(/The Summer Road is[^.]*\./i);
-    body = { status: status ? status[1].toLowerCase() : 'unknown', text: status?.[0] || null, updated: updated?.[1] || null,
-             summerRoad: road?.[0] || null, url: ALTA_UPHILL, fetched: new Date().toISOString() };
-  } catch (e) {
-    return json({ status: 'unknown', error: String(e.message || e), url: ALTA_UPHILL });
+  if (hit) return hit.json();
+  const body = await getJSON(AVY_LAYER(day));
+  await cache.put(key, new Response(JSON.stringify(body), { headers: { 'cache-control': `public, max-age=${day === today ? 1800 : 86400}` } }));
+  return body;
+}
+// The CAIC forecasts that end on `day` (issued the afternoon before), keyed by every forecast_zone id
+async function avyProducts(day) {
+  const list = await getJSON(`https://api.avalanche.org/v2/public/products?avalanche_center_id=CAIC&date_start=${addDays(day, -1)}&date_end=${addDays(day, 1)}`);
+  const byZone = {};
+  for (const p of list || []) {
+    if (p.product_type !== 'forecast' || !p.end_date || dateOf(localKey(new Date(p.end_date))) !== day) continue;
+    for (const z of p.forecast_zone || []) byZone[z.id] = p;
   }
-  const res = json(body, 1800);
-  await cache.put(key, res.clone());
-  return res;
+  return byZone;
+}
+// The most common zone name in a product (an area spans several CAIC sub-zones, often of one range)
+function areaName(p) {
+  const n = {};
+  for (const z of p?.forecast_zone || []) n[z.name] = (n[z.name] || 0) + 1;
+  return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || 'CAIC area';
+}
+function inRings(pt, geom) {
+  const polys = geom?.type === 'Polygon' ? [geom.coordinates] : geom?.type === 'MultiPolygon' ? geom.coordinates : [];
+  const inRing = ring => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  };
+  return polys.some(p => inRing(p[0]) && !p.slice(1).some(inRing));
+}
+const bandsOf = p => { const d = p?.danger?.find(x => x.valid_day === 'current') || p?.danger?.[0]; return d ? { below: d.lower ?? null, near: d.middle ?? null, above: d.upper ?? null } : null; };
+
+// Today's areas for the map: the layer's polygons with each area's name and ratings by band
+async function caicZones(day) {
+  const today = dateOf(localKey(new Date()));
+  const [layer, prods] = await Promise.all([avyLayer(day, today), avyProducts(day)]);
+  return {
+    type: 'FeatureCollection', day,
+    features: (layer?.features || []).map(f => {
+      const p = prods[f.id];
+      return { type: 'Feature', geometry: f.geometry, properties: {
+        id: f.id, name: areaName(p), level: f.properties.danger_level >= 1 ? f.properties.danger_level : null,
+        danger: f.properties.danger || null, bands: bandsOf(p), start: f.properties.start_date, end: f.properties.end_date,
+      } };
+    }),
+    source: 'Colorado Avalanche Information Center via avalanche.org public API (map-layer/CAIC and products), areas regrouped daily',
+  };
 }
 
-async function avalancheCached(request, env, asOf) {
+async function avalancheCached(request, env, asOf, lat, lon) {
   const cache = caches.default;
-  const key = new Request(new URL(`/api/avalanche${asOf ? '?asOf=' + asOf : ''}`, request.url));
+  const key = new Request(new URL(`/api/avalanche?lat=${lat}&lon=${lon}${asOf ? '&asOf=' + asOf : ''}`, request.url));
   const hit = await cache.match(key);
   if (hit) return hit;
   let body;
-  try { body = await avalanche(env, asOf); } catch (e) { return json({ error: String(e.message || e) }); }
+  try { body = await avalanche(env, asOf, lat, lon); } catch (e) { return json({ error: String(e.message || e) }); }
   const res = json(body, 1800);
   await cache.put(key, res.clone());
   return res;
 }
 
-async function avalanche(env, asOf) {
+// lat/lon default to the primary resort's point; asOf picks a past day (YYYY-MM-DD)
+async function avalanche(env, asOf, lat = POINT.lat, lon = POINT.lon) {
   const today = dateOf(localKey(new Date()));
   const end = asOf && /^\d{4}-\d{2}-\d{2}$/.test(asOf) && asOf <= today ? asOf : today;
-  const start = addDays(end, -30);
-  const [layer, list] = await Promise.all([
-    end === today ? getJSON('https://api.avalanche.org/v2/public/products/map-layer/UAC') : null,
-    // date_end is exclusive
-    getJSON(`https://api.avalanche.org/v2/public/products?avalanche_center_id=UAC&date_start=${start}&date_end=${addDays(end, 1)}`),
-  ]);
-  const byDate = {};
-  for (const p of list || []) {
-    if (p.product_type !== 'forecast' || !p.forecast_zone?.some(z => z.name === AVY_ZONE) || !p.start_date) continue;
-    const date = dateOf(localKey(new Date(p.start_date)));
-    if (date < start || date > end) continue;
-    const prev = byDate[date];
-    if (!prev || p.published_time > prev.published) {
-      byDate[date] = { date, rating: p.danger_rating >= 1 && p.danger_rating <= 5 ? p.danger_rating : null, published: p.published_time, id: p.id };
-    }
-  }
-  const history = [];
-  for (let d = start; d <= end; d = addDays(d, 1)) history.push(byDate[d] || { date: d, rating: null });
+  const days = Array.from({ length: HISTORY_DAYS }, (_, i) => addDays(end, i - HISTORY_DAYS + 1));
+  const pt = [lon, lat];
+  const [layers, prods] = await Promise.all([Promise.all(days.map(d => avyLayer(d, today).catch(() => null))), avyProducts(end).catch(() => ({}))]);
+  const at = layers.map(l => l?.features?.find(f => inRings(pt, f.geometry)) || null);
+  const history = days.map((date, i) => ({ date, rating: at[i]?.properties.danger_level >= 1 ? at[i].properties.danger_level : null }));
 
-  let zone = null;
-  const f = layer?.features?.find(x => x.properties?.name === AVY_ZONE);
-  if (f) {
-    const p = f.properties;
-    zone = {
-      name: p.name, danger: p.danger, level: p.danger_level >= 1 ? p.danger_level : null, color: p.color,
-      travelAdvice: p.travel_advice, link: p.link, start: p.start_date, end: p.end_date, offSeason: p.off_season,
-      warning: p.warning?.product || null,
-    };
-  } else {
-    const h = byDate[end];
-    zone = { name: AVY_ZONE, level: h?.rating ?? null, link: 'https://utahavalanchecenter.org/forecast/salt-lake', historical: true };
-  }
+  const f = at.at(-1), p = f ? prods[f.id] : null;
+  const zone = f ? {
+    name: areaName(p), danger: f.properties.danger, level: f.properties.danger_level >= 1 ? f.properties.danger_level : null,
+    bands: bandsOf(p), travelAdvice: f.properties.travel_advice, link: CAIC_LINK(lat, lon, end === today ? null : end),
+    start: f.properties.start_date, end: f.properties.end_date, offSeason: f.properties.off_season,
+    warning: f.properties.warning?.product || null, areaId: f.id,
+  } : { name: 'CAIC', level: null, link: CAIC_LINK(lat, lon) };
 
-  // Hidden Peak: daily max wind, max gust, hours at or above the loading speed and their mean direction
+  // The nearest ridgetop station: daily max wind, max gust, hours at or above the loading speed and their mean direction
+  const st = WIND_STATIONS.reduce((a, b) => Math.hypot(b.lat - lat, b.lon - lon) < Math.hypot(a.lat - lat, a.lon - lon) ? b : a);
   const wind = [];
-  const days = history.map(h => h.date);
-  const stored = await Promise.all(days.map(d => env.SCORE.get(`wind:${d}`, 'json')));
+  const stored = await Promise.all(days.map(d => env.SCORE.get(`wind:${st.id}:${d}`, 'json')));
   days.forEach((d, i) => {
     const hrs = Object.values(stored[i] || {});
     if (!hrs.length) { wind.push({ date: d, hours: 0 }); return; }
@@ -587,10 +603,10 @@ async function avalanche(env, asOf) {
   });
 
   return {
-    asOf: end, zone, history, wind,
+    asOf: end, point: { lat, lon }, zone, history, wind, windStation: st.name,
     sources: {
-      danger: 'Utah Avalanche Center via avalanche.org public API',
-      wind: 'NWS station HDP (Hidden Peak, 11,000 ft), saved nightly',
+      danger: 'Colorado Avalanche Information Center via avalanche.org public API',
+      wind: `${st.name}, saved nightly`,
       windLoading: `${WIND_LOADING_MPH} mph+ (Avalanche Canada glossary, wind transport)`,
     },
   };

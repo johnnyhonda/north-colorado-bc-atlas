@@ -1,19 +1,22 @@
 // Resort forecast data: fetches public model, ensemble, NWS and SNOTEL data and runs the snow maths
-// in snow.js. Used by forecast.html (full page), resorts.html (the four resorts), index.html (home),
-// backcountry.html (map panel) and the nightly scorecard worker (worker/index.js), which imports this
-// file as a module and reads the globals it sets. Alta is the default; data/resorts.json has the others.
+// in snow.js. Used by forecast.html (full page), resorts.html (all points), backcountry.html (map
+// markers, route checks, avalanche sheet) and the nightly scorecard worker (worker/index.js), which
+// imports this file as a module and reads the globals it sets. Steamboat is the primary point (the
+// scorecard and the nightly corrections); data/resorts.json has it and the two passes.
 
-const POINT = { lat: 40.5884, lon: -111.6386, elevM: 3016, ft: 9895 };
-// Where the temperature correction was measured, and where the scorecard checks temperatures
-const ATWATER = { lat: 40.5912, lon: -111.6378, elevM: 2667, ft: 8750 };
+const PRIMARY = 'steamboat';
+// Steamboat's forecast point (data/resorts.json)
+const POINT = { name: 'Steamboat', lat: 40.4562, lon: -106.7657, elevM: 2663, ft: 8737 };
+// Where the temperature correction is measured, and where the scorecard checks: Dry Lake SNOTEL
+const STATION = { name: 'Dry Lake SNOTEL', triplet: '457:CO:SNTL', lat: 40.5337, lon: -106.7814, elevM: 2512, ft: 8240 };
 const TZ = 'America/Denver';
 const DAYS = 15;
 const POWDER_IN = 6;
 // From this day on, snow and water are the average of all ensemble runs (see build())
 const ENSEMBLE_FROM_DAY = 5;
-// How far off the corrected temperature typically is while it falls: tools/backtest_snow.mjs found
-// the blend 2.1°F off on average in 1,506 wet hours at Atwater (winters 2024-25 and 2025-26, and
-// Nov 2026, 1 day ahead). The middle half of normal errors spans ±0.85 of that average miss, so
+// How far off the corrected temperature typically is while it falls: measured in the Utah original
+// of this app (its tools/backtest_snow.mjs: the blend 2.1°F off on average in 1,506 wet hours at
+// Alta's Atwater SNOTEL, 1 day ahead); not yet re-measured in Colorado. The middle half of normal errors spans ±0.85 of that average miss, so
 // ±1.8°F. Near freezing that decides rain or snow, so the likely range also runs the forecast this
 // much warmer and colder.
 const TEMP_SPREAD_F = 1.8;
@@ -36,7 +39,7 @@ const leadOf = hoursAhead => Math.min(7, Math.max(1, Math.ceil((hoursAhead + 1) 
 const factorAt = (calib, model, lead) => calib?.factors?.[model]?.[lead] ?? 1;
 const weightsAt = (calib, lead) => Object.fromEntries(MODELS.map(m => [m.id, calib?.blend_weights?.[m.id]?.[lead] ?? 1]));
 // Temperature correction (°F to add), measured at the resort's SNOTEL in 3-hour blocks of local
-// standard time (SNOTEL's clock: MST in Utah, PST at Palisades Tahoe; mstOf gives either, as US
+// standard time (SNOTEL's clock: MST in Colorado; mstOf also gives PST, as US
 // daylight-saving rules are the same in both). Two parts, averaged: a by-month table from the calibration, and a rolling
 // 14-day bias per lead day that the nightly worker re-measures (absent locally: table only).
 // The bias swings with the season and snow cover, so neither works well alone.
@@ -60,8 +63,8 @@ function tempBiasAt(calib, roll, model, lead, key, wet = false) {
   return (b == null ? a : (a + b) / 2) + (wet ? calib?.temperature_wet_adjust?.[model]?.adjust ?? 0 : 0);
 }
 // Rolling bias: mean observed − forecast over the 14 days before `asOf`, per model, lead day and
-// 3-hour MST block. `prev` is Open-Meteo Previous Runs hourly data at Atwater (timezone GMT);
-// `obs` maps UTC hour keys to Atwater °F. Shared by the worker and tools/backfill_scorecard.mjs.
+// 3-hour MST block. `prev` is Open-Meteo Previous Runs hourly data at the primary SNOTEL (timezone GMT);
+// `obs` maps UTC hour keys to its °F. Shared by the worker and tools/backfill_scorecard.mjs.
 function rollingTempBias(prev, obs, asOf, days = 14) {
   const out = {}, from = asOf - days * 864e5;
   for (const m of MODELS) {
@@ -95,7 +98,7 @@ const HOURLY_VARS = ['precipitation', 'temperature_2m', 'temperature_700hPa', 'a
 
 
 // ---------- time ----------
-// Hour keys ('2026-11-14T06:00') are local time at the resort: Mountain, or Pacific at Palisades Tahoe
+// Hour keys ('2026-11-14T06:00') are local time at the point (Mountain for all three)
 const keyFmts = {};
 function localKey(date, tz = TZ) {
   keyFmts[tz] ||= new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' });
@@ -147,6 +150,8 @@ async function loadResorts() {
   return resortsP;
 }
 const resortById = async id => { const rs = await loadResorts(); return rs.find(r => r.id === id) || rs[0]; };
+// Two letters for a point's badge: resorts.json `initials`, else the first two of its name
+const initialsOf = r => r.initials || r.name.slice(0, 2).toUpperCase();
 
 // ---------- fetching ----------
 const CACHE_MIN = 20;
@@ -196,11 +201,10 @@ async function getEnsemble(query) {
 // onSaved(forecast): called first with the last saved forecast when it's too old to use as is but
 // under SAVED_MAX_H, so the page can draw it at once (marked saved: true): on one bar of signal the
 // fresh fetch can take 20 s or fail.
-async function fetchAll(force, resortId = 'alta', onSaved) {
+async function fetchAll(force, resortId = PRIMARY, onSaved) {
   const r = await resortById(resortId);
-  // v6: the calibration gained the measured snow ratio; v7: it moved to Alta's mid-mountain plot.
-  // A saved copy carries its calibration, so a new one makes old copies go
-  const cacheKey = `${r.id}-forecast-v7`;
+  // A saved copy carries its calibration, so a new version makes old copies go
+  const cacheKey = `${r.id}-forecast-co1`;
   if (!force) {
     let c = null;
     try { c = JSON.parse(localStorage.getItem(cacheKey)); } catch { /* storage unavailable: fetch fresh */ }
@@ -211,15 +215,15 @@ async function fetchAll(force, resortId = 'alta', onSaved) {
   const pt = r.point;
   const jobs = {
     calib: getJSON(`data/${r.id}_calibration.json`),
-    // Temperature and wind corrections re-learned nightly by the scorecard worker, for Alta only
-    // (absent when running locally), and Alta's report with the mid-mountain plot's hourly readings
-    ...(r.id === 'alta' ? { corrections: getJSON('api/corrections'), report: getJSON('api/report') } : {}),
+    // Temperature and wind corrections re-learned nightly by the scorecard worker, for the primary
+    // resort only (absent when running locally)
+    ...(r.id === PRIMARY ? { corrections: getJSON('api/corrections') } : {}),
     // From yesterday, so today's ski day has its evening before (6 pm to midnight) too
     det: getForecast(omQuery({ hourly: HOURLY_VARS.join(','), models: MODELS.map(m => m.id).join(','), past_days: 1 }, pt)),
     ens: getEnsemble(omQuery({ hourly: 'precipitation,temperature_2m', models: ENSEMBLES.map(e => e.id).join(','), past_days: 1 }, pt)),
     nws: getJSON(`https://api.weather.gov/gridpoints/${r.nws}`),
     alerts: getJSON(`https://api.weather.gov/alerts/active?point=${pt.lat},${pt.lon}`),
-    // Forecast discussion from the resort's NWS office (SLC, or REV for Palisades Tahoe)
+    // Forecast discussion from the point's NWS office (GJT for Steamboat and Rabbit Ears, BOU for Cameron Pass)
     afd: getJSON(`https://api.weather.gov/products/types/AFD/locations/${r.nws.split('/')[0]}`).then(l => getJSON(l['@graph'][0]['@id'])),
     snotel: getJSON(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=${r.snotel.triplet}&elements=SNWD,WTEQ,PREC,TOBS&duration=DAILY`
       + `&beginDate=${addDays(today, -31)}&endDate=${today}`, 8000),
@@ -279,11 +283,12 @@ function build({ data, errors }) {
   const nowIdx = Math.max(0, det.time.indexOf(nowKey));
   const windFactor = data.corrections?.wind?.active ? data.corrections.wind : null;
   const roll = data.corrections?.temperature?.bias || null;
-  // Measured snow-to-water ratios (Utah resorts; Palisades Tahoe has none yet and keeps Kuchera)
+  // Measured snow-to-water ratios, where a calibration has one (none of the Colorado points does yet,
+  // so they use Kuchera)
   const table = calib?.snow_ratio || null;
-  // Hours already measured on Alta's mid-mountain plot (9,662 ft) count what fell, for every model,
+  // Hours already measured by a point's own report (data.report.hourly; none of the Colorado points has one) count what fell, for every model,
   // ensemble run and NWS alike, so a day under way is what fell so far plus the forecast for the
-  // rest. Open-Meteo's hours and Alta's both end at their time.
+  // rest. Open-Meteo's hours and the report's both end at their time.
   const measured = {};
   for (const o of data.report?.hourly || []) if (o.t <= nowKey && o.snow != null && o.water != null) measured[o.t] = o;
 
@@ -331,7 +336,7 @@ function build({ data, errors }) {
 
     const ei = ensIndex[t];
     // From day 5 a single run is too noisy to lean on: its correction factor grows (GFS ×1.9–5,
-    // ECMWF ×2.9 at Alta), so one run's extreme storm became 30"+ days the ensembles didn't back.
+    // ECMWF ×2.9 at Alta, in the Utah original), so one run's extreme storm became 30"+ days the ensembles didn't back.
     // Snow and water come from the average of all ensemble runs instead, each corrected the same
     // way as the "likely range" below (hours where no run reports anything count as dry, never as
     // a single-run fallback)
@@ -494,6 +499,6 @@ function build({ data, errors }) {
 
 // When imported as a module (the worker), these become globals as they already are in the browser
 Object.assign(globalThis, {
-  POINT, ATWATER, loadResorts, resortById, TZ, DAYS, POWDER_IN, ENSEMBLE_FROM_DAY, TEMP_SPREAD_F, MODELS, ENSEMBLES, HOURLY_VARS, leadOf, tempBiasAt, rollingTempBias, mstOf, flowSector,
+  POINT, STATION, PRIMARY, loadResorts, resortById, initialsOf, TZ, DAYS, POWDER_IN, ENSEMBLE_FROM_DAY, TEMP_SPREAD_F, MODELS, ENSEMBLES, HOURLY_VARS, leadOf, tempBiasAt, rollingTempBias, mstOf, flowSector,
   localKey, dateOf, hourOf, addDays, dow, dom, skiDay, getJSON, omQuery, getForecast, fetchAll, build,
 });

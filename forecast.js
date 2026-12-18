@@ -1,4 +1,4 @@
-// Resort snow forecast page (forecast.html?r=alta|snowbird|brighton|solitude): renders the summary,
+// Snow forecast page for a resort or pass (forecast.html?r=steamboat|cameron-pass|rabbit-ears): renders the summary,
 // day/night, cams, hourly, model and observed views. Data and maths come from forecast-data.js.
 
 // ---------- shared bits ----------
@@ -8,7 +8,7 @@ const r0 = v => v == null ? '–' : Math.round(v).toString();
 const in2 = v => v == null ? '–' : v.toFixed(2);
 const isPowder = v => v != null && v >= POWDER_IN - 0.5;
 const ft = v => Math.round(v).toLocaleString('en-US');
-const RESORT_ID = new URLSearchParams(location.search).get('r') || 'alta';
+const RESORT_ID = new URLSearchParams(location.search).get('r') || PRIMARY;
 let R = null;   // this page's resort, from data/resorts.json
 const wind = (dir, spd) => spd == null ? '–' : `${SNOW.compass(dir)}${Math.round(spd)}`;
 // Colour ramp for precip chance and snow cells (one hue, light to dark)
@@ -241,7 +241,7 @@ function renderObserved(data) {
   `;
 }
 
-const NWS_OFFICE = { SLC: 'Salt Lake City', REV: 'Reno' };
+const NWS_OFFICE = { GJT: 'Grand Junction', BOU: 'Boulder' };
 function renderNws(data) {
   const al = (data.alerts?.features || []).filter(f => !SNOW_ALERT.test(f.properties.event));   // winter storm alerts are left out
   const until = t => t ? ` <span class="muted">until ${new Date(t).toLocaleString('en-US', { timeZone: R.tz, weekday: 'short', hour: 'numeric', minute: '2-digit' })}</span>` : '';
@@ -256,7 +256,7 @@ function renderNws(data) {
 }
 
 
-// Weather video (Alta): the channel's newest upload as a still frame that starts YouTube's player
+// Weather video (a point with resorts.json video): the channel's newest upload as a still frame that starts YouTube's player
 // when tapped
 function renderVideo(v) {
   const x = v.videos?.[0];
@@ -270,7 +270,7 @@ function renderVideo(v) {
     <div class="vid-meta"><b>${esc(x.title.replace(name, ''))}</b></div>`;
 }
 
-// Trail map (Alta): pinch or wheel to zoom, drag to pan, double tap to zoom in. Opens zoomed out
+// Trail map (a point with resorts.json trailMap): pinch or wheel to zoom, drag to pan, double tap to zoom in. Opens zoomed out
 // (most of the map's height on screen, centred); it never zooms out past the whole map.
 const tm = { s: 0, x: 0, y: 0, min: 0, max: 0, ready: false };
 function openMap() {
@@ -347,28 +347,25 @@ function mapZoomAt(k, px, py) {
 }
 window.addEventListener('resize', () => { if (!$('t-map').hidden && tm.ready) mapFit(false); });
 
-// Extras from the worker: Alta's report (its 24 h snow, on What fell) and the weather video (Alta
-// only). Each draws on its own; one that fails leaves its part out.
+// Extras from the worker: the weather video, for a point with one in resorts.json. Each draws on its
+// own; one that fails leaves its part out.
 function loadExtras() {
   renderSocial();
-  if (R.id === 'alta') getJSON('api/report').then(r => {
-    if (r.error || r.last24 == null) return;
-    $('alta24').innerHTML = `Alta 24 h <b>${Math.round(r.last24)}"</b>`;
-    $('alta24').hidden = false;
-  }).catch(() => {});
   if (R.video) getJSON(`api/video?r=${R.id}`).then(v => { if (!v.error) renderVideo(v); }).catch(() => {});
 }
 
-// UDOT Cottonwoods on Instagram (Alta): Instagram's own profile embed, cut down to its row of newest
+// A point's Instagram account (resorts.json instagram: { url, name, handle }): Instagram's own profile embed, cut down to its row of newest
 // posts. Laid out 360 px wide, the embed's header is 146 px tall and each post 120 px square
 // (measured 2026-12-02, steady from 325 to 390 px); the frame is scaled to the card's width.
 const IG_W = 360, IG_HEAD = 146, IG_ROW = 120;
 function renderSocial() {
   if (!R.instagram) return;
-  const box = $('ig-strip');
+  const box = $('ig-strip'), ig = R.instagram;
   $('s-social').hidden = false;
-  $('ig-src').href = R.instagram;
-  box.innerHTML = `<iframe src="${esc(R.instagram)}embed/" title="UDOT Cottonwoods on Instagram" loading="lazy" scrolling="no"></iframe>`;
+  $('ig-src').href = ig.url;
+  $('ig-title').textContent = ig.name;
+  $('ig-handle').textContent = '@' + ig.handle;
+  box.innerHTML = `<iframe src="${esc(ig.url)}embed/" title="${esc(ig.name)} on Instagram" loading="lazy" scrolling="no"></iframe>`;
   new ResizeObserver(fitSocial).observe(box);
   fitSocial();
 }
@@ -384,19 +381,19 @@ function renderHeader() {
   document.title = `${R.name} Snow Forecast`;
   $('rname').textContent = R.name;
   $('badge').innerHTML = resortBadge(R);
-  $('social').innerHTML = R.instagram ? `<a class="ig" href="${esc(R.instagram)}" target="_blank" rel="noopener" aria-label="UDOT Cottonwoods on Instagram" title="@udotcottonwoods">${ICON.instagram}</a>` : '';
+  $('social').innerHTML = R.instagram ? `<a class="ig" href="${esc(R.instagram.url)}" target="_blank" rel="noopener" aria-label="${esc(R.instagram.name)} on Instagram" title="@${esc(R.instagram.handle)}">${ICON.instagram}</a>` : '';
   const today = localKey(new Date(), R.tz).slice(0, 10);
   $('opening').innerHTML = R.opening && R.opening > today
     ? `<span class="pill warn">Opens ${new Date(R.opening + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</span>`
-    : R.opening ? '' : '<span class="pill">Opening TBA</span>';
+    : R.opening || R.kind === 'pass' ? '' : '<span class="pill">Opening TBA</span>';
   renderCams();
   document.querySelector('.tabs [data-tab="map"]').hidden = !R.trailMap;
   if (R.trailMap) { $('tm-pdf').href = R.trailMap.pdf; $('tm-pdf').innerHTML = ICON.external; Object.assign($('tm-img'), { alt: `${R.name} trail map`, width: R.trailMap.w, height: R.trailMap.h }); }
   if (location.hash === '#map') showTab('map');
 }
 
-// Cams. Pictures (Alta, Snowbird) sit right on the page, reload every minute while the Cams tab is
-// open, and open full screen on a tap. YouTube streams (Brighton, Solitude) show a still frame and
+// Cams. Pictures sit right on the page, reload every minute while the Cams tab is
+// open, and open full screen on a tap. YouTube streams show a still frame and
 // start the player when tapped, so the page stays light. A resort with neither links to its page.
 const CAM_REFRESH_MS = 60e3;
 const camSrc = src => `${src}${src.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / CAM_REFRESH_MS)}`;

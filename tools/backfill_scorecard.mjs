@@ -6,7 +6,7 @@
 // Differences from a live snapshot, all stated on the scorecard page:
 //   - storm direction comes from the archived short-range GFS 700 mb wind (what happened), since
 //     past forecasts of upper-air wind aren't archived
-//   - no 700 mb temperature, so the snow ratio uses the 9,895 ft temperature alone
+//   - no 700 mb temperature, so the snow ratio uses the forecast point's temperature alone
 //   - no wind, so reconstructed days never feed the wind correction
 //
 // Run:  node tools/backfill_scorecard.mjs 2026-09-21 2026-10-21 > /path/to/bulk.json
@@ -31,13 +31,13 @@ globalThis.Date = class extends RealDate {
 
 await import(pathToFileURL(path.join(root, 'snow.js')));
 await import(pathToFileURL(path.join(root, 'forecast-data.js')));
-const { MODELS, POINT, ATWATER, TZ, build, leadOf, dateOf, addDays, rollingTempBias } = globalThis;
-const calib = JSON.parse(fs.readFileSync(path.join(root, 'data/alta_calibration.json'), 'utf8'));
+const { MODELS, POINT, STATION, PRIMARY, TZ, build, leadOf, dateOf, addDays, rollingTempBias } = globalThis;
+const calib = JSON.parse(fs.readFileSync(path.join(root, `data/${PRIMARY}_calibration.json`), 'utf8'));
 const ids = MODELS.map(m => m.id);
 const round = (v, d = 2) => v == null || Number.isNaN(v) ? null : Math.round(v * 10 ** d) / 10 ** d;
 
 async function get(url) {
-  const r = await fetch(url, { headers: { 'User-Agent': 'wasatch-bc-atlas' } });
+  const r = await fetch(url, { headers: { 'User-Agent': 'north-colorado-bc-atlas' } });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
   return r.json();
 }
@@ -46,24 +46,24 @@ const prev = (point, v, unit) => get('https://previous-runs-api.open-meteo.com/v
   latitude: point.lat, longitude: point.lon, elevation: point.elevM, start_date: first, end_date: end, timezone: TZ,
   hourly: [1, 2, 3, 4, 5, 6, 7].map(n => `${v}_previous_day${n}`).join(','), models: ids.join(','), ...unit,
 }));
-// Atwater temperatures and past forecasts there, from 16 days before the first morning, for the
+// The primary resort's SNOTEL temperatures and past forecasts there, from 16 days before the first morning, for the
 // rolling temperature correction each morning would have had
 const rollStart = addDays(first, -16);
 const prevAtw = get('https://previous-runs-api.open-meteo.com/v1/forecast?' + new URLSearchParams({
-  latitude: ATWATER.lat, longitude: ATWATER.lon, elevation: ATWATER.elevM, start_date: rollStart, end_date: last, timezone: 'GMT',
+  latitude: STATION.lat, longitude: STATION.lon, elevation: STATION.elevM, start_date: rollStart, end_date: last, timezone: 'GMT',
   hourly: [1, 2, 3, 4, 5, 6, 7].map(n => `temperature_2m_previous_day${n}`).join(','), models: ids.join(','), temperature_unit: 'fahrenheit',
 }));
-const tobsRaw = get('https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=1308:UT:SNTL&elements=TOBS&duration=HOURLY'
+const tobsRaw = get(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=${STATION.triplet}&elements=TOBS&duration=HOURLY`
   + `&beginDate=${rollStart}%2000:00&endDate=${addDays(last, 1)}%2001:00`);
 const [precip, temp, tempAtw, flow, obsRaw, prevAtwData, tobsData] = await Promise.all([
   prev(POINT, 'precipitation', { precipitation_unit: 'inch' }),
   prev(POINT, 'temperature_2m', { temperature_unit: 'fahrenheit' }),
-  prev(ATWATER, 'temperature_2m', { temperature_unit: 'fahrenheit' }),
+  prev(STATION, 'temperature_2m', { temperature_unit: 'fahrenheit' }),
   get('https://historical-forecast-api.open-meteo.com/v1/forecast?' + new URLSearchParams({
     latitude: POINT.lat, longitude: POINT.lon, start_date: first, end_date: end, timezone: TZ,
     hourly: 'wind_direction_700hPa,wind_speed_700hPa', models: 'gfs_global',
   })),
-  get('https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=1308:UT:SNTL'
+  get(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=${STATION.triplet}`
     + `&elements=PREC,SNWD&duration=DAILY&beginDate=${addDays(first, -1)}&endDate=${last}`),
   prevAtw, tobsRaw,
 ]);
@@ -121,7 +121,7 @@ for (let made = first; made <= last; made = addDays(made, 1)) {
   out.push({ key: `snap:${made}`, value: JSON.stringify({ made, reconstructed: true, at: new RealDate().toISOString(), days }) });
 }
 
-// Atwater readings for the same stretch, in the worker's format
+// The primary SNOTEL's readings for the same stretch, in the worker's format
 const series = code => Object.fromEntries((obsRaw[0].data.find(e => e.stationElement.elementCode === code)?.values || [])
   .map(v => [v.date.slice(0, 10), v.value]));
 const P = series('PREC'), D = series('SNWD');

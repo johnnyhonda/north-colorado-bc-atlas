@@ -45,7 +45,7 @@ a.map-btn { padding: 0; width: 48px; }
 .maplibregl-ctrl-top-right .maplibregl-ctrl { margin: 10px 10px 0 0; }
 .maplibregl-ctrl-scale { background: var(--panel); color: var(--text); border-color: var(--text); font-weight: 600; }
 .am-mono { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: #2c5a94; color: #fff; font-size: 10px; font-weight: 800; }
-.alta-marker { background: var(--surface) !important; color: var(--text) !important; border-color: var(--line-strong) !important; padding: 3px 10px 3px 3px !important; font-size: 13px !important; box-shadow: var(--shadow); }
+.pt-marker { background: var(--surface) !important; color: var(--text) !important; border-color: var(--line-strong) !important; padding: 3px 10px 3px 3px !important; font-size: 13px !important; box-shadow: var(--shadow); }
 
 /* ---------- map couldn't draw ---------- */
 .map-error {
@@ -172,21 +172,12 @@ body.bc.full .offline-bar { top: auto; bottom: calc(env(safe-area-inset-bottom) 
 .tour.selected { border-color: #ffcf4a; border-left-color: #ffcf4a; box-shadow: 0 0 0 1px #ffcf4a inset; }
 .tour-top { display: flex; align-items: baseline; gap: 8px; }
 .tour-top b { font-size: var(--fs-lg); }
-.tour-top .uac-chip { margin-left: auto; }
 .tour-stats { display: flex; gap: 6px 14px; font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
 .tour-stats span b { font-size: var(--fs-md); color: var(--text); }
 .ates-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 8px; background: #2a3440; }
 .ates-bar i { display: block; height: 100%; }
 .ates-key { display: flex; gap: 10px; font-size: 11px; color: var(--muted); margin-top: 4px; flex-wrap: wrap; }
 .ates-key i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 3px; vertical-align: -1px; }
-.uac-chip { font-size: 11px; padding: 2px 7px; border-radius: 10px; white-space: nowrap; font-weight: 600; }
-.uac-chip.Green { background: var(--green); color: #06170a; }
-.uac-chip.Yellow { background: var(--yellow); color: #1d1700; }
-.uac-chip.Orange { background: var(--orange); color: #1f0f00; }
-.uac-chip.Red { background: var(--red); color: #fff; }
-.uac-chip.part { background: transparent; border: 1.5px solid; }
-.uac-chip.part.Green { color: var(--green); } .uac-chip.part.Yellow { color: var(--yellow); }
-.uac-chip.part.Orange { color: var(--orange); } .uac-chip.part.Red { color: #ff7a6e; }
 .tour-group { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
 .tour-group:first-child { margin-top: 4px; }
 .linkish { background: none; border: 0; color: var(--accent); padding: 0; cursor: pointer; font: inherit; text-align: left; }
@@ -257,6 +248,11 @@ html.avy-open .tabbar { visibility: hidden; }
 .avy-warn { display: flex; align-items: center; gap: 8px; padding: 10px 14px; margin: 0 0 12px; border-radius: 14px; background: rgba(237, 28, 36, 0.16); border: 1px solid #ed1c24; color: #ff8a8f; }
 .avy-warn svg { width: 18px; height: 18px; }
 
+/* CAIC's three ratings: above, near and below treeline */
+.avy-bands { display: grid; gap: 6px; margin: 0 0 12px; }
+.avy-bands div { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; font-size: var(--fs-sm); }
+.avy-bands i { display: grid; place-items: center; height: 28px; border-radius: 8px; font-style: normal; font-weight: 800; background: var(--surface-3); color: var(--muted); }
+.avy-bands span { color: var(--muted); }
 .avy-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 0 0 12px; }
 .avy-week div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: var(--fs-xs); font-weight: 700; color: var(--muted); }
 .avy-week i { display: grid; place-items: center; width: 100%; max-width: 44px; aspect-ratio: 1; border-radius: 12px; font-style: normal; font-weight: 800; font-size: var(--fs-md); background: var(--surface-3); color: var(--muted); }
@@ -316,8 +312,7 @@ html.avy-open .tabbar { visibility: hidden; }
 .tc-empty i { display: grid; } .tc-empty svg { width: 34px; height: 34px; opacity: 0.6; }
 .tc-head { display: flex; align-items: center; gap: 8px; margin: 6px 0 8px; }
 .tc-head h3 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
-.tc-head .uac-chip { margin-left: auto; }
-#tc-status:empty { display: none; }
+.tc-head #tc-status:empty { display: none; }
 .tc-pill { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 5px 12px; border-radius: 999px; font-size: var(--fs-sm); font-weight: 700; text-decoration: none; background: var(--surface-3); color: var(--text); }
 .tc-pill svg { width: 13px; height: 13px; }
 .tc-pill.ok { background: color-mix(in srgb, var(--green) 20%, transparent); color: var(--green); }

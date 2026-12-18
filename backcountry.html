@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#05080d">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Backcountry · Wasatch BC Atlas</title>
+  <title>Backcountry · North Colorado BC Atlas</title>
   <style>@view-transition{navigation:auto}</style>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="lib/maplibre-gl-5.24.0.css">
   <link rel="icon" href="badge.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="logos/app-icon-180.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="backcountry.css">
@@ -122,10 +122,9 @@
 
     <section id="pg-layers" class="tab" hidden>
       <div class="mlist" aria-label="Layers">
-        <button class="mrow opt" data-layer="avypaths" aria-pressed="true"><span>Slide paths</span><b class="sw"></b></button>
         <button class="mrow opt" data-layer="ates" aria-pressed="false"><span>ATES</span><b class="sw"></b></button>
         <button class="mrow opt" data-layer="runout" aria-pressed="false"><span>Runout</span><b class="sw"></b></button>
-        <button class="mrow opt" data-layer="zones" aria-pressed="true"><span>UAC zones</span><b class="sw"></b></button>
+        <button class="mrow opt" data-layer="zones" aria-pressed="true"><span>CAIC zones</span><b class="sw"></b></button>
       </div>
     </section>
   </aside>
@@ -134,12 +133,12 @@
     <div class="avy-inner">
       <header class="avy-head">
         <h2 id="avy-title">Avalanche</h2>
-        <span class="muted">UAC · Salt Lake</span>
+        <span class="muted" id="avy-zone">CAIC</span>
         <button id="avy-close" class="icon-btn" aria-label="Close"><i data-icon="close"></i></button>
       </header>
       <div id="avy-body" class="avy-body"><div class="skeleton" style="height:120px"></div></div>
-      <section class="avy-video" aria-label="Utah Avalanche Center videos">
-        <div class="avy-vhead"><span class="yt-mark"><i data-icon="youtube"></i></span><b>UAC videos</b><a id="uac-yt-link" target="_blank" rel="noopener">YouTube <i data-icon="external"></i></a></div>
+      <section class="avy-video" aria-label="Colorado Avalanche Information Center videos">
+        <div class="avy-vhead"><span class="yt-mark"><i data-icon="youtube"></i></span><b>CAIC videos</b><a id="uac-yt-link" target="_blank" rel="noopener">YouTube <i data-icon="external"></i></a></div>
         <div class="yt-frame" id="uac-yt"></div>
       </section>
     </div>

@@ -1,10 +1,18 @@
 {
- "bbox": [
-  -111.86,
-  40.48,
-  -111.5,
-  40.72
- ],
+ "regions": {
+  "Cameron Pass": [
+   -106.0,
+   40.42,
+   -105.78,
+   40.62
+  ],
+  "Rabbit Ears / Buffalo Pass / Steamboat": [
+   -106.88,
+   40.35,
+   -106.55,
+   40.58
+  ]
+ },
  "zooms": [
   11,
   12,
@@ -26,8 +34,8 @@
   "3": "complex",
   "4": "extreme"
  },
- "method": "AutoATES v2.0 default thresholds (SAT01-34, AAT1-3, TREE1-3, CC1-2) and forest table; simplified start zones (slope + canopy only), energy-line runout along steepest descent \u00b1 one direction, feed counts by steepest descent. Not validated for the Wasatch.",
+ "method": "AutoATES v2.0 default thresholds (SAT01-34, AAT1-3, TREE1-3, CC1-2) and forest table; simplified start zones (slope + canopy only), energy-line runout along steepest descent \u00b1 one direction, feed counts by steepest descent. Not validated for Colorado.",
  "elevation": "AWS Terrain Tiles (Terrarium), USGS 3DEP, zoom 13",
  "canopy": "USFS/NLCD Tree Canopy Cover 2025 (raster id 80), 30 m",
- "built": "2026-10-26"
+ "built": "2026-12-17"
 }

@@ -1,17 +1,14 @@
 // Review the snow forecast at every resort: replays each morning's forecast with the site's own code
-// (snow.js, forecast-data.js, as backtest_snow.mjs does for Alta), the clock set back and fed with
+// (snow.js, forecast-data.js), the clock set back and fed with
 // what each model forecast then (Open-Meteo Previous Runs) at the resort's own forecast point, and
 // scores the days 1 and 3 ahead against what was measured on the same 6 pm-to-6 pm days.
 //
 // Measured:
 //   every resort  its SNOTEL (data/resorts.json): water from the hourly precipitation gauge, and the
 //                 depth's rise over the day (a floor for new snow: fresh snow settles as it falls)
-//   Alta          also NWS co-op ALTA (420072, 8,710 ft) via ACIS, new snow and water at 6 pm
-// Alta's mid-mountain plot (what Alta reports) dates its days differently, so it's scored by storm
-// in the private forecast log rather than here.
 //
 // The replay uses today's code, so it scores the method as it stands, not what the site said then.
-// Alta gets its nightly temperature correction (rollingTempBias, as live); the others have none, as live.
+// The primary resort (Steamboat) gets its nightly temperature correction (rollingTempBias, as live); the others have none, as live.
 //
 // Run:  node tools/review_resorts.mjs 2026-11-29 2026-12-12 [out.json]
 // (first and last morning; the measurements must reach 3 days past the last)
@@ -32,7 +29,7 @@ globalThis.Date = class extends RealDate {
 };
 await import(pathToFileURL(path.join(root, 'snow.js')));
 await import(pathToFileURL(path.join(root, 'forecast-data.js')));
-const { MODELS, ATWATER, TZ, build, leadOf, addDays, rollingTempBias, localKey } = globalThis;
+const { MODELS, STATION, PRIMARY, TZ, build, leadOf, addDays, rollingTempBias, localKey } = globalThis;
 const ids = MODELS.map(m => m.id);
 const { resorts } = JSON.parse(fs.readFileSync(path.join(root, 'data/resorts.json'), 'utf8'));
 const LEADS = [1, 3];
@@ -40,7 +37,7 @@ const LEADS = [1, 3];
 async function get(url, tries = 3) {
   for (let i = 0; ; i++) {
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': 'wasatch-bc-atlas review' }, signal: AbortSignal.timeout(90000) });
+      const r = await fetch(url, { headers: { 'User-Agent': 'north-colorado-bc-atlas review' }, signal: AbortSignal.timeout(90000) });
       if (r.ok) return r.json();
       if (i >= tries - 1) throw new Error(`${r.status} ${url.slice(0, 120)}`);
     } catch (e) { if (i >= tries - 1) throw e; }
@@ -60,7 +57,7 @@ async function snotelDays(triplet) {
   const el = code => Object.fromEntries((j[0].data.find(e => e.stationElement.elementCode === code)?.values || [])
     .filter(v => v.value != null).map(v => [v.date.slice(0, 16), v.value]));
   const P = el('PREC'), D = el('SNWD');
-  // depth sensors glitch (Brighton read +51" in an hour on 2026-12-12): drop readings that jump more
+  // depth sensors glitch (a Utah sensor read +51" in an hour on 2026-12-12): drop readings that jump more
   // than 12" from the last kept one
   { let prev = null; for (const k of Object.keys(D).sort()) { if (prev != null && Math.abs(D[k] - prev) > 12) delete D[k]; else prev = D[k]; } }
   const at = (S, day, hh) => { for (const dh of [0, -1, 1, -2, 2]) { const k = `${day} ${String(hh + dh).padStart(2, '0')}:00`; if (S[k] != null) return S[k]; } return null; };
@@ -78,17 +75,15 @@ async function snotelDays(triplet) {
 }
 
 const num = v => v === 'T' ? 0 : v == null || /[MS]/.test(v) ? null : parseFloat(v);
-const coop = await get(`https://data.rcc-acis.org/StnData?sid=420072&elems=snow,pcpn&sdate=${first}&edate=${addDays(last, 3)}`);
-const coopDays = Object.fromEntries(coop.data.map(([d, s, w]) => [d, { snow: num(s), water: num(w) }]));
 
-// Alta's nightly temperature correction, rebuilt for each morning as the worker does
+// The primary resort's nightly temperature correction, rebuilt for each morning as the worker does
 const rollStart = addDays(first, -16);
 const [prevAtw, tobsData] = await Promise.all([
   get('https://previous-runs-api.open-meteo.com/v1/forecast?' + new URLSearchParams({
-    latitude: ATWATER.lat, longitude: ATWATER.lon, elevation: ATWATER.elevM, start_date: rollStart, end_date: addDays(last, 3), timezone: 'GMT',
+    latitude: STATION.lat, longitude: STATION.lon, elevation: STATION.elevM, start_date: rollStart, end_date: addDays(last, 3), timezone: 'GMT',
     hourly: [1, 2, 3, 4, 5, 6, 7].map(n => `temperature_2m_previous_day${n}`).join(','), models: ids.join(','), temperature_unit: 'fahrenheit',
   })),
-  get('https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=1308:UT:SNTL&elements=TOBS&duration=HOURLY'
+  get(`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=${STATION.triplet}&elements=TOBS&duration=HOURLY`
     + `&beginDate=${rollStart}%2000:00&endDate=${addDays(last, 3)}%2001:00`),
 ]);
 const tobsUtc = {};
@@ -135,12 +130,12 @@ for (const r of resorts) {
   for (let made = first; made <= last; made = addDays(made, 1)) {
     // 5:30 am Mountain (4:30 am Pacific): the morning forecast
     fakeNow = new RealDate(`${made}T12:30:00Z`).getTime();
-    const corrections = r.id === 'alta' ? { temperature: { bias: rollingTempBias(prevAtw.hourly, tobsUtc, fakeNow) } } : undefined;
+    const corrections = r.id === PRIMARY ? { temperature: { bias: rollingTempBias(prevAtw.hourly, tobsUtc, fakeNow) } } : undefined;
     const b = build({ data: { calib, corrections, det: detFor(made) } });
     for (const lead of LEADS) {
       const d = b.days[lead];
       if (!d) continue;
-      const o = days[d.date] ||= { date: d.date, snotel: obs[d.date] || null, ...(r.id === 'alta' ? { coop: coopDays[d.date] || null } : {}) };
+      const o = days[d.date] ||= { date: d.date, snotel: obs[d.date] || null };
       o[`lead${lead}`] = { snow: r1(d.snow), water: r2(d.water), sector: d.sector };
     }
   }
@@ -152,7 +147,6 @@ for (const r of resorts) {
     sum[`lead${lead}`] = {
       snow: tot(lead, x => x[`lead${lead}`].snow), water: tot(lead, x => x[`lead${lead}`].water),
       measuredWater: tot(lead, x => x.snotel.water), measuredDepthRise: tot(lead, x => x.snotel.depthRise),
-      ...(r.id === 'alta' ? { coopSnow: tot(lead, x => x.coop?.snow), coopWater: tot(lead, x => x.coop?.water) } : {}),
     };
   }
   report.resorts[r.id] = { name: r.name, snotel: `${r.snotel.name} ${r.snotel.ft} ft`, point: `${r.point.ft} ft`, totals: sum, days: rows };
@@ -161,11 +155,10 @@ for (const r of resorts) {
 if (outPath) fs.writeFileSync(outPath, JSON.stringify(report, null, 1));
 for (const [id, x] of Object.entries(report.resorts)) {
   console.log(`\n${x.name} (point ${x.point}; SNOTEL ${x.snotel})`);
-  console.log('date        1-day snow/water   3-day snow/water   SNOTEL water / depth rise' + (id === 'alta' ? '   co-op snow/water' : ''));
+  console.log('date        1-day snow/water   3-day snow/water   SNOTEL water / depth rise');
   for (const d of x.days) {
     const f = l => d[l] ? `${String(d[l].snow).padStart(5)}" ${String(d[l].water).padStart(5)} ${(d[l].sector || '').padEnd(2)}` : '      –         ';
-    console.log(`${d.date}  ${f('lead1')}      ${f('lead3')}      ${String(d.snotel?.water ?? '–').padStart(5)} / ${String(d.snotel?.depthRise ?? '–').padStart(3)}"`
-      + (id === 'alta' ? `      ${d.coop?.snow ?? '–'}" / ${d.coop?.water ?? '–'}` : ''));
+    console.log(`${d.date}  ${f('lead1')}      ${f('lead3')}      ${String(d.snotel?.water ?? '–').padStart(5)} / ${String(d.snotel?.depthRise ?? '–').padStart(3)}"`);
   }
   console.log('totals', JSON.stringify(x.totals));
 }

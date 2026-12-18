@@ -1,4 +1,4 @@
-// Snow maths for the Alta forecast: turns model water and temperature into inches of snow.
+// Snow maths for the forecast points: turns model water and temperature into inches of snow.
 // Shared by forecast.js; plain functions with no page state so they can be checked in isolation.
 
 const SNOW = (() => {
@@ -14,8 +14,8 @@ const SNOW = (() => {
     return (ALL_RAIN_F - tempF) / (ALL_RAIN_F - ALL_SNOW_F);
   }
 
-  // Kuchera snow ratio: uses the warmest temperature in the column (here the 2 m temperature at
-  // 9,895 ft and, where the model has it, the 700 hPa temperature, which sits near Alta's ridgeline).
+  // Kuchera snow ratio: uses the warmest temperature in the column (here the 2 m temperature at the
+  // forecast point and, where the model has it, the 700 hPa temperature, roughly 10,000 ft).
   // SLR = 12 + 2(271.16 − T) when T > 271.16 K, else 12 + (271.16 − T). Clamped to 3–25.
   function kuchera(...tempsF) {
     const t = tempsF.filter(v => v != null);
@@ -25,8 +25,8 @@ const SNOW = (() => {
     return Math.min(25, Math.max(3, slr));
   }
 
-  // Measured snow per inch of water (calibration `snow_ratio`, from tools/snow_ratio.py): what Alta
-  // actually got, total new snow ÷ total water, by the air temperature while it fell, so rain counts
+  // Measured snow per inch of water (calibration `snow_ratio`, where a point has one; none of the
+  // Colorado points does yet, so they use Kuchera): what fell, total new snow ÷ total water, by the air temperature while it fell, so rain counts
   // as no snow. Knots are [°F, ratio] at the height they were measured; `offset_f` moves the forecast
   // point's temperature to that height. Straight lines between knots, flat beyond the ends.
   function measuredRatio(table, tempF) {
@@ -40,7 +40,7 @@ const SNOW = (() => {
 
   // One hour of one model: corrected water, how much fell as snow, and inches of snow. With a
   // measured table the snow is water × measured ratio, and `slr` is per inch of the water that fell
-  // as snow; without one (Palisades Tahoe), the rain/snow split and the Kuchera ratio.
+  // as snow; without one (all the Colorado points), the rain/snow split and the Kuchera ratio.
   function hour({ water, tempF, temp700F }, factor, table) {
     if (water == null || tempF == null) return null;
     const w = water * factor;

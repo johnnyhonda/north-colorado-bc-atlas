@@ -34,8 +34,8 @@ function rangeText(d) {
   return d.snow == null ? '–' : `${Math.round(d.snow)}"`;
 }
 
-// What fell on each of the PAST_DAYS ski days before today, oldest first: Alta's mid-mountain plot
-// (its report's daily rows), elsewhere the resort's SNOTEL depth gain, as on What fell. snow is null
+// What fell on each of the PAST_DAYS ski days before today, oldest first: a report's daily rows where
+// a point has one, else its SNOTEL depth gain, as on What fell. snow is null
 // where there's no reading; an empty list when there are none at all.
 const PAST_DAYS = 15;
 function pastDays(raw, b) {
@@ -105,9 +105,9 @@ addEventListener('resize', fitStrips);
 
 // A resort's logo on a white tile, over its initials so the initials show if the file is missing
 // (logos/ is git-ignored: the logos are the resorts' trademarks, so they aren't in the open repo)
-const INITIALS = { alta: 'AL', snowbird: 'SB', brighton: 'BR', solitude: 'SO', palisades: 'PT' };
-const AREA = { 'Little Cottonwood': 'lcc', 'Big Cottonwood': 'bcc' };
-const resortBadge = r => `<span class="rbadge ${AREA[r.canyon] || 'other'}" aria-hidden="true">${INITIALS[r.id] || r.name.slice(0, 2).toUpperCase()}${r.logo ? `<img src="${r.logo}" alt="" onerror="this.remove()">` : ''}</span>`;
+// Badge colour by kind: the resort, or a backcountry pass forecast point
+const AREA = { resort: 'lcc', pass: 'bcc' };
+const resortBadge = r => `<span class="rbadge ${AREA[r.kind] || 'other'}" aria-hidden="true">${initialsOf(r)}${r.logo ? `<img src="${r.logo}" alt="" onerror="this.remove()">` : ''}</span>`;
 
 const snowLegend = () => `<div class="sb-legend"><span><i class="t-snow"></i>Snow</span><span><i class="t-mix"></i>Mix</span><span><i class="t-rain"></i>Rain</span><span><i class="t-pow"></i>${POWDER_IN}"+ day</span><span class="sb-unit">Inches</span></div>`;
 

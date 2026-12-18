@@ -1,7 +1,8 @@
-/* Wasatch BC Atlas — MapLibre GL 5.24
+/* North Colorado BC Atlas — MapLibre GL 5.24
+ * Cameron Pass, Rabbit Ears Pass, Buffalo Pass and Steamboat.
  * Every number shown comes from a cited source: AWS Terrain Tiles (USGS 3DEP)
- * for elevation, slope and aspect; UGRC/SGID for avalanche paths and zones;
- * UAC route pages for route ratings.
+ * for elevation, slope and aspect; CAIC (Colorado Avalanche Information Center) for
+ * forecast zones and danger; OpenStreetMap and cited guide pages for tours.
  */
 'use strict';
 
@@ -125,14 +126,20 @@ const state = {
 };
 
 /* ---------- map ---------- */
-// Two base maps. Topo: USGS topo, tiles to zoom 16. Photo: USGS imagery (over the Cottonwoods a
-// winter, snow-on flight), its cached tiles to zoom 16 asked for one zoom deeper than usual so they're
+// Two base maps. Topo: USGS topo, tiles to zoom 16. Photo: USGS imagery, its cached tiles to zoom 16 asked for one zoom deeper than usual so they're
 // sharp on phone screens, then from zoom 16 the full-resolution aerial photo (USGS NAIP Plus) through
 // the worker's /photo/ route, which keeps each drawn tile (worker/index.js).
 const BASEMAP = `${USGS}/USGSTopo/MapServer/tile/{z}/{y}/{x}`;
 const IMAGERY = `${USGS}/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}`;
 const PHOTO = `${location.origin}/photo/{z}/{x}/{y}.jpg`, PHOTO_MIN_Z = 15, PHOTO_MAX_Z = 17;   // 1024 px images (worker/index.js)
 const BASE_LAYERS = { topo: ['base'], photo: ['imagery', 'photo'] };
+const PHOTO_BOUNDS = [-106.95, 40.3, -105.7, 40.7];   // both terrain regions (worker/index.js PHOTO_BOX)
+// The backcountry areas: where the map opens, and where picking an area in Tours flies to
+const AREAS = {
+  'Cameron Pass': { name: 'Cameron Pass', center: [-105.885, 40.53] },
+  'Rabbit Ears Pass': { name: 'Rabbit Ears Pass', center: [-106.64, 40.385] },
+  'Buffalo Pass': { name: 'Buffalo Pass', center: [-106.69, 40.535] },
+};
 const TERRAIN_EXAG = 1.4, ANALYSIS_OPACITY = 0.6, MAX_ZOOM = 19;
 // Shading tiles are drawn at 512 px on sharp screens so they stay crisp
 const TILE_PX = devicePixelRatio >= 1.5 ? 512 : 256;
@@ -141,7 +148,7 @@ const basemap = () => store.get('basemap', 'photo');
 let map;
 try { map = new maplibregl.Map({
   container: 'map',
-  center: store.get('center', [-111.655, 40.595]),
+  center: store.get('center', AREAS['Cameron Pass'].center),
   zoom: store.get('zoom', 12.3),
   pitch: store.get('pitch', 55),
   bearing: store.get('bearing', 15),
@@ -155,7 +162,7 @@ try { map = new maplibregl.Map({
     sources: {
       base: { type: 'raster', tiles: [BASEMAP], tileSize: 256, maxzoom: 16, attribution: '<a href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank">USGS The National Map</a>' },
       imagery: { type: 'raster', tiles: [IMAGERY], tileSize: 128, maxzoom: 16 },
-      photo: { type: 'raster', tiles: [PHOTO], tileSize: 512, minzoom: PHOTO_MIN_Z, maxzoom: PHOTO_MAX_Z, bounds: [-111.95, 40.45, -111.45, 40.75] },
+      photo: { type: 'raster', tiles: [PHOTO], tileSize: 512, minzoom: PHOTO_MIN_Z, maxzoom: PHOTO_MAX_Z, bounds: PHOTO_BOUNDS },
       dem: { type: 'raster-dem', tiles: [DEM_URL], encoding: 'terrarium', tileSize: 256, maxzoom: DEM_MAX_Z, attribution: '<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank">AWS Terrain Tiles / USGS 3DEP</a>' },
       demhs: { type: 'raster-dem', tiles: [DEM_URL], encoding: 'terrarium', tileSize: 256, maxzoom: DEM_MAX_Z },
     },
@@ -276,7 +283,7 @@ map.once('style.load', async () => {
   // Shading is worked out to zoom 18, past the elevation data's 15, by blending its gradient (dem.js sampleGrad)
   map.addSource('analysis', { type: 'raster', tiles: analysisTiles(), tileSize: 256, minzoom: 11, maxzoom: 18 });
   map.addLayer({ id: 'analysis', type: 'raster', source: 'analysis', paint: { 'raster-opacity': ANALYSIS_OPACITY, 'raster-fade-duration': 0, 'raster-resampling': 'linear' } });
-  // Avalanche terrain tiles from tools/terrain_wasatch.py (data to zoom 14, drawn smooth to 18 by dem.js terrainGrid)
+  // Avalanche terrain tiles from tools/terrain_colorado.py (data to zoom 14, drawn smooth to 18 by dem.js terrainGrid)
   for (const id of ['ates', 'runout']) {
     map.addSource(id, { type: 'raster', tiles: [`wbca://${id}/{z}/{x}/{y}?p=${TILE_PX}`], tileSize: 256, minzoom: RUNOUT_MIN_Z, maxzoom: 18 });
     map.addLayer({ id, type: 'raster', source: id, layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.55, 'raster-fade-duration': 0, 'raster-resampling': 'linear' } });
@@ -284,7 +291,9 @@ map.once('style.load', async () => {
 
   const [paths, zones] = await Promise.all([
     fetch('data/avalanche_paths.geojson').then(r => r.json()),
-    fetch('data/uac_zones.geojson').then(r => r.json()),
+    // today's CAIC areas (regrouped daily) through the worker; the snapshot in data/ when it can't answer
+    fetch('api/caic-zones').then(r => r.ok ? r.json() : Promise.reject()).then(g => g.features?.length ? g : Promise.reject())
+      .catch(() => fetch('data/caic_zones.geojson').then(r => r.json())),
   ]);
   state.avyPaths = paths;
   state.zones = zones;
@@ -294,7 +303,7 @@ map.once('style.load', async () => {
   map.addSource('zones', { type: 'geojson', data: zones });
   map.addLayer({ id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': '#5fb3ff', 'line-width': 2, 'line-dasharray': [3, 2], 'line-opacity': 0.8 } });
   map.addSource('zone-labels', { type: 'geojson', data: { type: 'FeatureCollection', features: zones.features.map(f => ({ type: 'Feature', properties: f.properties, geometry: { type: 'Point', coordinates: labelPoint(f) } })) } });
-  map.addLayer({ id: 'zones-label', type: 'symbol', source: 'zone-labels', layout: { 'text-field': ['get', 'name'], 'text-font': ['Open Sans Semibold'], 'text-size': 13 }, paint: { 'text-color': '#cfe6ff', 'text-halo-color': '#0b1a2a', 'text-halo-width': 1.5 } });
+  map.addLayer({ id: 'zones-label', type: 'symbol', source: 'zone-labels', layout: { 'text-field': ['case', ['has', 'level'], ['concat', ['get', 'name'], ' · ', ['to-string', ['get', 'level']]], ['get', 'name']], 'text-font': ['Open Sans Semibold'], 'text-size': 13 }, paint: { 'text-color': '#cfe6ff', 'text-halo-color': '#0b1a2a', 'text-halo-width': 1.5 } });
 
   map.addSource('avy', { type: 'geojson', data: paths, generateId: true });
   map.addLayer({ id: 'avy-fill', type: 'fill', source: 'avy', paint: { 'fill-color': '#ff3b6b', 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.35, 0.14] } });
@@ -333,9 +342,8 @@ map.once('style.load', async () => {
   refreshAnalysis();
   renderLegend();
   updateRoute();
-  loadUacRoutes();
   loadTours();
-  loadAltaSnow();
+  loadPointSnow();
   fetch('data/nhd_streams.geojson').then(r => r.json()).then(g => {
     state.streams = g.features.flatMap(f => (f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [f.geometry.coordinates])
       .map(line => ({ name: f.properties.name, line, bbox: bboxOf({ coordinates: line }) })));
@@ -402,7 +410,7 @@ map.on('mousemove', e => {
     const s = await sampleAt(e.lngLat.lng, e.lngLat.lat);
     if (seq !== readoutSeq || !s) return;
     const zone = state.zones && state.zones.features.find(f => inBbox([e.lngLat.lng, e.lngLat.lat], f.bbox) && inPolygon([e.lngLat.lng, e.lngLat.lat], f.geometry));
-    readout.textContent = `${fmt(s.elev * FT)} ft · ${fmt(s.slope)}° · ${aspectLabel(s.aspect)}${zone ? ' · UAC ' + zone.properties.name : ''}`;
+    readout.textContent = `${fmt(s.elev * FT)} ft · ${fmt(s.slope)}° · ${aspectLabel(s.aspect)}${zone ? ' · CAIC ' + zone.properties.name : ''}`;
   }, 60);
 });
 map.on('mouseout', () => { readout.textContent = ''; });
@@ -450,7 +458,7 @@ function bindUI() {
    Layers. Back steps up a page; on phones it rises from the bottom and drags down to close. */
 const PAGE_TITLE = { root: 'Menu', tours: 'Tours', plan: 'Tour', base: 'Base map', shade: 'Shading', rose: 'Avalanche rose', layers: 'Layers' };
 const MODE_NAME = { none: 'Off', slope: 'Slope', aspect: 'Aspect', match: 'Rose', safe: 'Low-angle' };
-const LAYER_NAME = { avypaths: 'Slide paths', ates: 'ATES', runout: 'Runout', zones: 'UAC zones' };
+const LAYER_NAME = { avypaths: 'Slide paths', ates: 'ATES', runout: 'Runout', zones: 'CAIC zones' };
 let menuStack = ['root'];
 function showPage() {
   const cur = menuStack.at(-1);
@@ -600,8 +608,7 @@ function setMode(mode) {
 const popcount = m => { let n = 0; while (m) { n += m & 1; m >>>= 1; } return n; };
 
 /* ---------- rose ---------- */
-// 8 aspects × 3 elevation bands (UAC Salt Lake: below 8,000′, 8,000–9,500′, above 9,500′; outer ring
-// lowest). Tap a petal, or slide a finger across several, to mark where today's problems are; the
+// 8 aspects × 3 elevation bands (BAND_FT / BAND_NAMES in dem.js; outer ring lowest). Tap a petal, or slide a finger across several, to mark where today's problems are; the
 // map then shades those slopes (Rose) and the tour card counts the miles in them.
 function buildRose() {
   const svg = document.getElementById('rose');
@@ -613,11 +620,11 @@ function buildRose() {
     for (let s = 0; s < 8; s++) {
       const a0 = s * 45 - 22.5 + 1.2, a1 = s * 45 + 22.5 - 1.2;
       const [x0, y0] = toXY(r1, a0), [x1, y1] = toXY(r1, a1), [x2, y2] = toXY(r0 + 1.5, a1), [x3, y3] = toXY(r0 + 1.5, a0);
-      html += `<path data-bit="${band * 8 + s}" d="M${x0.toFixed(1)},${y0.toFixed(1)} A${r1},${r1} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)} A${r0 + 1.5},${r0 + 1.5} 0 0 0 ${x3.toFixed(1)},${y3.toFixed(1)} Z"><title>${ASPECTS[s]} · ${['<8,000′', '8–9,500′', '>9,500′'][band]}</title></path>`;
+      html += `<path data-bit="${band * 8 + s}" d="M${x0.toFixed(1)},${y0.toFixed(1)} A${r1},${r1} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)} A${r0 + 1.5},${r0 + 1.5} 0 0 0 ${x3.toFixed(1)},${y3.toFixed(1)} Z"><title>${ASPECTS[s]} · ${BAND_NAMES[band]}</title></path>`;
     }
   }
   ASPECTS.forEach((a, s) => { const [x, y] = toXY(117, s * 45); html += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}"${s === 0 ? ' class="n"' : ''}>${a}</text>`; });
-  [['9.5k', 46], ['8k', 78]].forEach(([t, r]) => { const [x, y] = toXY(r, 22.5); html += `<text class="ring" x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}">${t}</text>`; });
+  [[BAND_RING[1], 46], [BAND_RING[0], 78]].forEach(([t, r]) => { const [x, y] = toXY(r, 22.5); html += `<text class="ring" x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}">${t}</text>`; });
   svg.innerHTML = html;
   // tap toggles; a drag paints every petal it crosses the same way as the first one
   let paint = null;
@@ -743,10 +750,11 @@ async function updateRoute() {
   renderProfile(prof);
 
   // Hazard rows, numbers only. Where each comes from:
-  //  terrain class and overhead: AutoATES v2.0 method on 10 m 3DEP (tools/terrain_wasatch.py), typical
-  //  (24° alpha) runout reach outside dense trees; slide paths: Utah SGID Avalanche Paths (1989);
-  //  terrain trap: USGS NHD streams within 25 m under overhead hazard; slope: 3DEP z14, every 15 m;
-  //  SE–SW 28°+: the slopes that warm first; bands: UAC Salt Lake elevation bands; today: Alta blend.
+  //  terrain class and overhead: AutoATES v2.0 method on 10 m 3DEP (tools/terrain_colorado.py), typical
+  //  (24° alpha) runout reach outside dense trees; slide paths: data/avalanche_paths.geojson (none mapped
+  //  in Colorado yet, so the row is left off); terrain trap: USGS NHD streams within 25 m under overhead
+  //  hazard; slope: 3DEP z14, every 15 m; SE–SW 28°+: the slopes that warm first; bands: dem.js BAND_FT;
+  //  today: the blend at the forecast point nearest the tour.
   const rows = [];
   const row = (level, label, value, extra = '') => rows.push(`<div class="hz ${level}"><span>${label}</span><b>${value}</b>${extra}</div>`);
   const binColors = [[110, 120, 130], ...SLOPE_CLASSES.slice(1, 4).map(c => c[2]), [90, 0, 160]];
@@ -757,17 +765,18 @@ async function updateRoute() {
     row(overhead > 400 ? 'bad' : overhead > 15 ? 'warn' : 'ok', 'Overhead hazard', overhead > 15 ? `${mi(overhead)} mi · ${hm(hours * overhead / dist)}` : '0');
     if (trap > 15) row('bad', 'Terrain trap', `${mi(trap)} mi`, trapNames.size ? `<small>${esc([...trapNames].join(', '))}</small>` : '');
   }
-  row(nCrossed ? 'warn' : 'ok', 'Slide paths crossed', String(nCrossed), names.length ? `<small>${esc(names.join(', '))}</small>` : '');
+  if (state.avyPaths?.features.length) row(nCrossed ? 'warn' : 'ok', 'Slide paths crossed', String(nCrossed), names.length ? `<small>${esc(names.join(', '))}</small>` : '');
   row(maxSlope >= 30 ? 'warn' : 'ok', 'Steepest', `${fmt(maxSlope)}° at ${mi(maxSlopeAt)} mi`,
     `<div class="slope-bins">${bins.map((v, k) => v > 0 ? `<i style="width:${100 * v / dist}%;background:rgb(${binColors[k].join(',')})"></i>` : '').join('')}</div>`);
   row(bins[2] + bins[3] + bins[4] > 15 ? 'warn' : 'ok', '30°+', `${mi(bins[2] + bins[3] + bins[4])} mi`);
   if (near30 > 30) row('warn', '27–30°', `${mi(near30)} mi`);
   row(southSteep > 30 ? 'warn' : 'ok', 'SE–SW 28°+', `${mi(southSteep)} mi`);
   if (state.mask) row(roseHit > 15 ? 'bad' : 'ok', 'On your rose', `${mi(roseHit)} mi`);
-  row('info', '<8k · 8–9.5k · >9.5k', `${mi(bandD[0])} · ${mi(bandD[1])} · ${mi(bandD[2])} mi`);
-  const today = await (globalThis.altaToday?.() ?? null);
+  row('info', BAND_RING_LABEL, `${mi(bandD[0])} · ${mi(bandD[1])} · ${mi(bandD[2])} mi`);
+  const near = globalThis.nearestPoint?.(state.route[0]);
+  const today = near ? await (globalThis.pointToday?.(near.id) ?? null) : null;
   if (seq !== routeSeq) return;
-  if (today) row(today.highF > 32 ? 'warn' : 'info', 'Alta today', `${Math.round(today.highF)}°${today.fz ? ` · FzL ${fmt(Math.round(today.fz / 100) * 100)}′` : ''}${today.snow >= 0.5 ? ` · ${Math.round(today.snow)}"` : ''}`);
+  if (today) row(today.highF > 32 ? 'warn' : 'info', `${near.name} today`, `${Math.round(today.highF)}°${today.fz ? ` · FzL ${fmt(Math.round(today.fz / 100) * 100)}′` : ''}${today.snow >= 0.5 ? ` · ${Math.round(today.snow)}"` : ''}`);
   checksEl.innerHTML = rows.join('');
 }
 
@@ -793,18 +802,10 @@ function renderProfile(prof) {
   </svg>`;
 }
 
-/* ---------- UAC route ratings (the chip on a tour) ---------- */
-let uac = null;
-async function loadUacRoutes() {
-  uac = await fetch('data/uac_routes.json').then(r => r.json());
-  renderTours();
-  renderCard();
-}
-
-/* ---------- Tours (data/tours.geojson, built by tools/terrain_wasatch.py from tools/tours.json) ---------- */
-const AREA_ORDER = ['LCC', 'LCC → BCC', 'LCC (Alta)', 'BCC', 'BCC → Summit Co.', 'Mill Creek'];
-const AREA_NAME = { 'LCC': 'Little Cottonwood', 'LCC → BCC': 'From Alta into Big Cottonwood', 'LCC (Alta)': 'Inside Alta Ski Area', 'BCC': 'Big Cottonwood', 'BCC → Summit Co.': 'Big Cottonwood to the Park City ridge', 'Mill Creek': 'Mill Creek' };
-const SRC_SHORT = { wbs: 'WBSkiing', 'wbs-db': 'WBSkiing list', pp: 'Powder Project', uaco: 'UAC', 'uac-route': 'UAC route', 'uac-list': 'UAC list', onx: 'onX', reddit: 'Reddit', whitecloud: 'White Cloud', 'alta-uphill': 'Alta', 'alta-policy': 'Alta policy', 'slco-millcreek': 'SL County', 'trailsutah-millcreek': 'Trails Utah', sgid: 'SGID', osm: 'OSM' };
+/* ---------- Tours (data/tours.geojson, built by tools/terrain_colorado.py from tools/tours.json) ---------- */
+const AREA_ORDER = Object.keys(AREAS);
+const AREA_NAME = Object.fromEntries(Object.entries(AREAS).map(([k, a]) => [k, a.name]));
+const SRC_SHORT = { osm: 'OSM', frsm: 'FR Ski Mtn', cmc: 'CMC', onx: 'onX', fs: 'USFS', '5280': '5280', pp: 'Powder Project', hp: 'Hiking Project', summitpost: 'SummitPost', chamber: 'Steamboat Chamber', caic: 'CAIC' };
 const tourById = id => state.tours?.features.find(x => x.properties.id === id);
 state.tourId = store.get('tourId', null);
 
@@ -825,12 +826,6 @@ async function loadTours() {
   renderCard();
   resumeRecording();
 }
-function uacChip(p) {
-  const u = p.uac && uac?.routes.find(r => r.name === p.uac);
-  if (!u) return '';
-  const part = p.uac_match === 'approach';
-  return `<span class="uac-chip ${u.rating}${part ? ' part' : ''}" title="UAC route rating: ${esc(u.name)}${part ? ' (approach only)' : ''}">UAC</span>`;
-}
 // Tours › the canyons, each with its count › that canyon's tours
 function renderTours() {
   if (!state.tours) return;
@@ -841,7 +836,12 @@ function renderTours() {
   const areas = AREA_ORDER.filter(a => byArea[a]).concat(Object.keys(byArea).filter(a => !AREA_ORDER.includes(a)));
   const pickedArea = tourById(state.tourId)?.properties.area;
   document.getElementById('area-list').innerHTML = areas.map(a => `<button class="mrow" data-area="${esc(a)}"><span>${esc(AREA_NAME[a] || a)}</span>${a === pickedArea ? '<i class="dot" aria-label="Your tour"></i>' : ''}<em>${byArea[a].length}</em></button>`).join('');
-  document.querySelectorAll('#area-list [data-area]').forEach(b => b.onclick = () => { state.area = b.dataset.area; goPage('area'); });
+  document.querySelectorAll('#area-list [data-area]').forEach(b => b.onclick = () => {
+    state.area = b.dataset.area;
+    goPage('area');
+    const c = AREAS[state.area]?.center;
+    if (c) map.flyTo({ center: c, zoom: Math.max(map.getZoom(), 12), duration: 1200 });
+  });
   if (!byArea[state.area]) state.area = pickedArea || areas[0];
   list.innerHTML = [state.area].map(area => (byArea[area] || []).map(f => {
     const p = f.properties, a = p.approx;
@@ -849,7 +849,7 @@ function renderTours() {
     const bar = a.ates_mi.map((v, k) => v > 0 && ATES_COLORS[k] ? `<i style="width:${100 * v / tot}%;background:rgb(${ATES_COLORS[k].join(',')})"></i>` : '').join('');
     const n = trips().filter(t => t.tourId === p.id).length;
     return `<li class="tour${state.tourId === p.id ? ' selected' : ''}" tabindex="0" role="button" data-id="${p.id}">
-      <div class="tour-top"><b>${esc(p.name)}</b>${uacChip(p)}</div>
+      <div class="tour-top"><b>${esc(p.name)}</b></div>
       <div class="tour-stats"><span><b>${fmt(a.distance_mi, 1)}</b> mi</span><span><b>${fmt(a.gain_ft)}</b> ft</span><span><b>${hm(a.gain_ft / pace)}</b></span>${n ? `<span class="done">${ICON.history}${n}</span>` : ''}</div>
       <div class="ates-bar">${bar}</div>
     </li>`;
@@ -912,8 +912,7 @@ function srcLinks(keys, p) {
   const all = state.tours?.sources || {};
   return (keys || []).map(k => {
     let url = all[k]?.url, title = all[k]?.title || k;
-    if (k === 'uac-route') { const u = uac?.routes.find(r => r.name === p.uac); url = u?.url; title = `UAC route rating: ${p.uac}`; }
-    const label = SRC_SHORT[k] || SRC_SHORT[k.split(':')[0]] || k;
+    const label = SRC_SHORT[k] || SRC_SHORT[k.split(/[:-]/)[0]] || k;
     return url ? `<a class="src" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(title)}">${esc(label)}</a>` : `<span class="src" title="${esc(title)}">${esc(label)}</span>`;
   }).join('');
 }
@@ -992,8 +991,7 @@ function renderCard() {
   if (!f) { if (menuStack.at(-1) === 'plan') goBack(); return; }
   const p = f.properties, a = p.approx, pace = store.get('pace', 1000);
   document.getElementById('tc-name').textContent = p.name;
-  document.getElementById('tc-chip').innerHTML = uacChip(p);
-  // the four numbers: the tour line's own (tools/terrain_wasatch.py, 10 m 3DEP); time = gain ÷ pace
+  // the four numbers: the tour line's own (tools/terrain_colorado.py, 10 m 3DEP); time = gain ÷ pace
   document.getElementById('route-stats').innerHTML = `
     <div class="stat"><b>${fmt(a.distance_mi, 1)}<small> mi</small></b><span>Distance</span></div>
     <div class="stat"><b>${fmt(a.gain_ft)}<small> ft</small></b><span>Gain</span></div>
@@ -1028,31 +1026,16 @@ function renderMini(f) {
   box.hidden = !f;
   if (!f) return;
   const p = f.properties, a = p.approx, pace = store.get('pace', 1000), mine = rec && rec.tourId === p.id;
-  document.getElementById('tm-open').innerHTML = `<b>${mine ? '<i class="rec-dot" aria-label="Recording"></i>' : ''}<span>${esc(p.name)}</span>${uacChip(p)}</b>`
+  document.getElementById('tm-open').innerHTML = `<b>${mine ? '<i class="rec-dot" aria-label="Recording"></i>' : ''}<span>${esc(p.name)}</span></b>`
     + `<small><strong>${fmt(a.distance_mi, 1)}</strong> mi · <strong>${fmt(a.gain_ft)}</strong> ft · <strong>${hm(a.gain_ft / pace)}</strong></small>`;
   document.getElementById('tm-clear').hidden = !!rec;
 }
 
-// Access status for tours that need it, as one short line
-async function renderStatus(p) {
+// Access status for tours that need it, as one short line: a tour's `status` note with its sources
+// (e.g. Rabbit Ears Pass's motorized / non-motorized split), from tools/tours.json
+function renderStatus(p) {
   const box = document.getElementById('tc-status');
-  box.innerHTML = '';
-  if (p.status === 'millcreek-road') {
-    box.innerHTML = `<div class="tc-pill warn">Mill Creek road ${srcLinks(['slco-millcreek', 'trailsutah-millcreek'], p)}</div>`;
-    return;
-  }
-  if (p.status !== 'alta-uphill' && p.status !== 'alta-summer-road') return;
-  // Summer Road tours (Catherine Pass, Grizzly Gulch) go by Alta's Summer Road line, which can be
-  // open while the rest of the ski area is closed to uphill travel. Status read off alta.com/uphill-travel.
-  const road = p.status === 'alta-summer-road';
-  try {
-    const u = await fetch('/api/uphill').then(r => r.json());
-    if (state.tourId !== p.id) return;
-    const open = road ? (u.summerRoad ? /is (?:currently )?open/i.test(u.summerRoad) : null) : u.status === 'open' ? true : u.status === 'closed' ? false : null;
-    box.innerHTML = `<a class="tc-pill ${open == null ? 'info' : open ? 'ok' : 'bad'}" href="${esc(u.url || 'https://www.alta.com/uphill-travel')}" target="_blank" rel="noopener">${road ? 'Summer Road' : 'Alta uphill'} ${open == null ? '?' : open ? 'open' : 'closed'} ${ICON.external}</a>`;
-  } catch {
-    box.innerHTML = `<a class="tc-pill info" href="https://www.alta.com/uphill-travel" target="_blank" rel="noopener">${road ? 'Summer Road' : 'Alta uphill'} ? ${ICON.external}</a>`;
-  }
+  box.innerHTML = p.status ? `<div class="tc-pill warn">${esc(p.status.t)} ${srcLinks(p.status.src, p)}</div>` : '';
 }
 
 // Learn more: the profile and hazard rows (updateRoute), then what's known about the tour, all folded
@@ -1067,14 +1050,14 @@ function renderLearn(p) {
   const slides = (p.slides || []).slice().sort((x, y) => y.date.localeCompare(x.date)).map(s => `<tr><td>${esc(s.date)}</td><td>${esc(s.place)}</td><td>${esc(s.trigger)}</td><td>${esc([s.aspect, s.elev_ft ? fmt(s.elev_ft) + "'" : null].filter(Boolean).join(' ') || '–')}</td><td>${srcLinks([s.src], p)}</td></tr>`).join('');
   const byName = {};
   (p.deaths_near || []).forEach(d => { const g = (byName[d.name] ||= { n: 0, m: d.m }); g.n++; g.m = Math.min(g.m, d.m); });
-  const deaths = Object.entries(byName).map(([n, g]) => `<li>† ${esc(n)}${g.n > 1 ? ` ×${g.n}` : ''} · ${g.m} m ${srcLinks(['wbs-db'], p)}</li>`).join('');
+  const deaths = Object.entries(byName).map(([n, g]) => `<li>† ${esc(n)}${g.n > 1 ? ` ×${g.n}` : ''} · ${g.m} m</li>`).join('');
   const used = [...new Set([...(p.notes || []), ...(p.warn || [])].flatMap(n => n.src).concat((p.runs || []).map(r => r.src), (p.slides || []).map(s => s.src), (p.published || []).map(x => x.src), p.start ? [p.start.src] : []))];
   el.innerHTML = `
     ${p.warn?.length || deaths ? `<details><summary>Watch out</summary><ul class="guide-list warn">${items(p.warn)}${deaths}</ul></details>` : ''}
     ${runs ? `<details><summary>Runs <span class="muted">${p.runs.length}</span></summary><ul class="guide-list runs">${runs}</ul></details>` : ''}
-    ${slides ? `<details><summary>UAC slides <span class="muted">${p.slides.length}</span></summary><table class="mini slides"><tr><th>Date</th><th>Where</th><th>Trigger</th><th>Aspect</th><th></th></tr>${slides}</table></details>` : ''}
+    ${slides ? `<details><summary>CAIC slides <span class="muted">${p.slides.length}</span></summary><table class="mini slides"><tr><th>Date</th><th>Where</th><th>Trigger</th><th>Aspect</th><th></th></tr>${slides}</table></details>` : ''}
     <details><summary>Sources <span class="muted">${used.length}</span></summary><ul class="guide-list">${used.map(k => {
-      const s = state.tours.sources[k] || (k === 'uac-route' ? { title: `UAC route rating: ${p.uac}`, url: uac?.routes.find(r => r.name === p.uac)?.url } : { title: k });
+      const s = state.tours.sources[k] || { title: k };
       return `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}</li>`;
     }).join('')}</ul></details>`;
   el.querySelectorAll('.run-go').forEach(b => {
@@ -1207,30 +1190,20 @@ function showTrack(pts, me = false) {
   src.setData({ type: 'FeatureCollection', features: feats });
 }
 
-/* ---------- Alta snow forecast (data and maths in forecast-data.js) ---------- */
-async function loadAltaSnow() {
-  const el = document.getElementById('alta-mini');   // the map panel no longer has the mini chart; marker only
-  const marker = document.createElement('a');
-  marker.className = 'alta-marker'; marker.href = 'forecast?r=alta'; marker.title = 'Alta forecast point, 9,895 ft';
-  marker.innerHTML = '<b class="am-mono">AL</b><span>Alta</span>';
-  new maplibregl.Marker({ element: marker, anchor: 'bottom' }).setLngLat([POINT.lon, POINT.lat]).addTo(map);
-  try {
-    const { b } = await altaForecast();
-    const max = Math.max(4, ...b.days.map(d => d.snow || 0));
-    const tot = (a, z) => Math.round(b.days.slice(a, z).reduce((s, d) => s + (d.snow || 0), 0));
-    const next5 = tot(0, 5);
-    marker.querySelector('span').textContent = `Alta ${next5}"`;
-    marker.title = `Alta: ${next5}" in the next 5 days. Open the full forecast.`;
-    if (!el) return;
-    el.innerHTML = `<div class="alta-tots">${[[0, 5, '1–5 days'], [5, 10, '6–10'], [10, 15, '11–15']].map(([a, z, l]) => `<div><b>${tot(a, z)}"</b><span>${l}</span></div>`).join('')}</div>
-      <div class="alta-bars">${b.days.map(d => {
-        const v = d.snow || 0;
-        const tip = `${dow(d.date)} ${dom(d.date)}: ${v.toFixed(1)}"${d.ens ? ` · ${Math.round(d.ens.pPowder)}% chance of ${POWDER_IN}"+` : ''}`;
-        return `<div title="${esc(tip)}"><i class="${v >= POWDER_IN - 0.5 ? 'powder' : ''}" style="height:${Math.max(2, 100 * v / max)}%"></i><span>${dow(d.date)[0]}</span></div>`;
-      }).join('')}</div>`;
-    document.getElementById('alta-updated').textContent = `· next 15 days`;
-  } catch (e) {
-    if (el) el.innerHTML = `<p class="hint">Forecast didn't load (${esc(e.message)}).</p>`;
+/* ---------- forecast points on the map (data and maths in forecast-data.js) ---------- */
+// One marker per point in data/resorts.json (Steamboat and the two passes), each with its next 5 days
+async function loadPointSnow() {
+  let pts;
+  try { pts = await loadResorts(); } catch { return; }
+  for (const r of pts) {
+    const marker = document.createElement('a');
+    marker.className = 'pt-marker'; marker.href = `forecast?r=${r.id}`; marker.title = `${r.name} forecast point, ${fmt(r.point.ft)} ft`;
+    marker.innerHTML = `<b class="am-mono">${esc(initialsOf(r))}</b><span>${esc(r.name)}</span>`;
+    new maplibregl.Marker({ element: marker, anchor: 'bottom' }).setLngLat([r.point.lon, r.point.lat]).addTo(map);
+    pointForecast(r.id).then(({ b }) => {
+      const next5 = Math.round(b.days.slice(0, 5).reduce((s, d) => s + (d.snow || 0), 0));
+      marker.querySelector('span').textContent = `${r.name} ${next5}"`;
+      marker.title = `${r.name}: ${next5}" in the next 5 days. Open the full forecast.`;
+    }).catch(() => {});
   }
 }
-

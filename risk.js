@@ -1,11 +1,13 @@
-// Avalanche sheet on the backcountry map: today's UAC Salt Lake rating, the last 7 days, four
-// numbers that are red flags when they cross avalanche.org's lines, the link to the full UAC
-// forecast, and UAC's own YouTube videos.
+// Avalanche sheet on the backcountry map: today's CAIC rating where you're looking (the forecast point
+// nearest the map's centre: Cameron Pass, Rabbit Ears Pass or Steamboat), split below, near and above
+// treeline, the last 8 days, four numbers that are red flags when they cross avalanche.org's lines, the
+// link to the full CAIC forecast, and CAIC's own YouTube videos.
 //
-// Sources: danger and history from the Utah Avalanche Center via /api/avalanche (avalanche.org public
-// API). New snow: Atwater SNOTEL, the latest day's rise in depth. Wind: NWS station HDP (Hidden Peak,
-// 11,000 ft), hours at FLAGS.windMph+ saved nightly by the worker. Today's snow and high: the Alta
-// forecast blend (forecast-data.js), 9,895 ft, 6 pm-6 pm. Thresholds and their sources: avalanche.js.
+// Sources: danger and history from the Colorado Avalanche Information Center via /api/avalanche
+// (avalanche.org public API). New snow: the point's SNOTEL, the latest day's rise in depth. Wind: the
+// nearest ridgetop station (Storm Peak or Cameron Pass), hours at FLAGS.windMph+ saved nightly by the
+// worker. Today's snow and high: the point's forecast blend (forecast-data.js), 6 pm-6 pm. Thresholds
+// and their sources: avalanche.js.
 
 // First sentence of the travel advice on the North American Public Avalanche Danger Scale (avalanche.org)
 const TRAVEL_ADVICE = [
@@ -16,33 +18,45 @@ const TRAVEL_ADVICE = [
   'Very dangerous avalanche conditions.',
   'Avoid all avalanche terrain.',
 ];
-// UAC's YouTube channel; UU… is the channel's uploads playlist (its id with UC swapped for UU)
-const UAC_YOUTUBE = 'https://www.youtube.com/@UtahAvalancheCenter';
-const UAC_UPLOADS = 'UUUWI0rsRTgGKvqFVETvyOsA';
+// CAIC's YouTube channel (@CoAvalancheInfoCenter, id UCz2VhmQlzxguoBCz3j36D5w); UU… is its uploads
+// playlist (the id with UC swapped for UU)
+const CAIC_YOUTUBE = 'https://www.youtube.com/@CoAvalancheInfoCenter';
+const CAIC_UPLOADS = 'UUz2VhmQlzxguoBCz3j36D5w';
 
-const risk = { avy: null, avyErr: null, fc: null };
+const risk = { pt: null, avy: null, avyErr: null, fc: null };
+const BAND_LABEL = { above: 'Above treeline', near: 'Near treeline', below: 'Below treeline' };
 
-// Alta forecast, shared with the route checks (Plan tab)
-// (also the Alta marker on the map). With no signal it's the last saved forecast (up to SAVED_MAX_H old).
-let fcPromise = null;
-function altaForecast() {
+// Forecast points (data/resorts.json: Steamboat and the two passes). The map's marker for each, the
+// route checks and this sheet use the point nearest where you're looking. With no signal it's the last
+// saved forecast (up to SAVED_MAX_H old).
+const fcPromises = {};
+function pointForecast(id) {
   let saved = null;
   const use = raw => { try { return { raw, b: build(raw) }; } catch (e) { if (saved && raw !== saved) return use(saved); throw e; } };
-  fcPromise ||= fetchAll(false, 'alta', s => { saved = s; })
+  fcPromises[id] ||= fetchAll(false, id, s => { saved = s; })
     .catch(e => { if (saved) return saved; throw e; })
     .then(use)
-    .catch(e => { fcPromise = null; throw e; });
-  return fcPromise;
+    .catch(e => { delete fcPromises[id]; throw e; });
+  return fcPromises[id];
 }
-globalThis.altaForecast = altaForecast;
-async function altaToday() {
+globalThis.pointForecast = pointForecast;
+async function pointToday(id) {
   try {
-    const { b } = await altaForecast();
+    const { b } = await pointForecast(id);
     const p = b.periods.find(x => x.isDay && x.date === b.today) || b.periods.find(x => x.isDay);
     return { highF: p?.tempF ?? null, fz: p?.fz ?? null, snow: b.days[0]?.snow ?? 0 };
   } catch { return null; }
 }
-globalThis.altaToday = altaToday;
+globalThis.pointToday = pointToday;
+let POINTS = null;
+const pointsReady = loadResorts().then(rs => { POINTS = rs; return rs; }).catch(() => null);
+// The forecast point nearest [lon, lat], or null before data/resorts.json has loaded
+function nearestPoint(ll) {
+  if (!POINTS?.length || !ll) return null;
+  const d = r => ((r.point.lon - ll[0]) * Math.cos(ll[1] * Math.PI / 180)) ** 2 + (r.point.lat - ll[1]) ** 2;
+  return POINTS.reduce((a, r) => d(r) < d(a) ? r : a);
+}
+globalThis.nearestPoint = nearestPoint;
 
 // Today's forecast: snow, water, rain (water not falling as snow) and the daytime high
 function forecastToday(b) {
@@ -59,15 +73,25 @@ const escR = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<':
 const compass8 = deg => deg == null ? '' : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8];
 const chipStyle = lvl => { const g = DANGER[lvl]; return g ? `background:${g.color};color:${g.ink}${g.border ? `;box-shadow:inset 0 0 0 2px ${g.border}` : ''}` : ''; };
 
+// The forecast point nearest the map's centre; the sheet follows it as you move between areas
 async function loadRisk() {
+  await pointsReady;
+  const c = typeof map !== 'undefined' ? map.getCenter() : null;
+  const pt = nearestPoint(c ? [c.lng, c.lat] : null);
+  if (!pt || pt.id === risk.pt?.id) return;
+  risk.pt = pt; risk.fc = null;
+  const q = { id: pt.id, lat: pt.point.lat, lon: pt.point.lon };
   // The last saved rating draws at once, and stays when there's no signal to fetch today's
-  risk.avy = savedAvalanche(); risk.avyErr = null;
-  if (risk.avy) paintButton();
-  try { risk.avy = await fetchAvalanche(); } catch (e) { risk.avyErr = e.message; }
-  try { risk.fc = await altaForecast(); } catch { risk.fc = null; }
+  risk.avy = savedAvalanche(q); risk.avyErr = null;
+  paintButton();
+  renderRisk();
+  try { const a = await fetchAvalanche(q); if (risk.pt === pt) risk.avy = a; } catch (e) { if (risk.pt === pt) risk.avyErr = e.message; }
+  try { const f = await pointForecast(pt.id); if (risk.pt === pt) risk.fc = f; } catch { /* no forecast: its tiles are left off */ }
+  if (risk.pt !== pt) return;
   paintButton();
   renderRisk();
 }
+if (typeof map !== 'undefined') map.on('moveend', () => loadRisk());
 
 function paintButton() {
   const el = $r('avy-level');
@@ -83,7 +107,9 @@ function renderRisk() {
   const z = risk.avy?.zone, lvl = z?.level, g = DANGER[lvl], old = avyExpired(risk.avy);
   let h = g
     ? `<div class="avy-hero${old ? ' stale' : ''}" style="${chipStyle(lvl)}"><span class="avy-num">${lvl}</span><span class="avy-name">${g.name}</span><span class="avy-adv">${TRAVEL_ADVICE[lvl]}</span></div>`
-    : `<div class="avy-hero none"><span class="avy-num">–</span><span class="avy-name">${risk.avyErr ? 'Offline' : 'No rating'}</span><span class="avy-adv">Salt Lake zone</span></div>`;
+    : `<div class="avy-hero none"><span class="avy-num">–</span><span class="avy-name">${risk.avyErr ? 'Offline' : 'No rating'}</span><span class="avy-adv">${escR(risk.pt?.name || 'CAIC')}</span></div>`;
+  const zl = $r('avy-zone');
+  if (zl) zl.textContent = `CAIC · ${z?.name && z.name !== 'CAIC' ? z.name + ' · ' : ''}${risk.pt?.name || ''}`;
   // a saved copy (no signal): when it was saved, or the day it was for once that's over
   const at = risk.avy?.savedAt;
   if (at && g) {
@@ -93,6 +119,11 @@ function renderRisk() {
     h += `<div class="avy-saved${old ? ' old' : ''}">${ICON.wifiOff}<b>${old ? `${day}'s rating · expired` : `Saved ${when}`}</b></div>`;
   }
   if (z?.warning) h += `<div class="avy-warn">${ICON.alert}<b>Avalanche warning</b></div>`;
+  // CAIC's three ratings, highest band first
+  if (z?.bands) h += `<div class="avy-bands">${['above', 'near', 'below'].map(k => {
+    const v = z.bands[k], gb = DANGER[v];
+    return `<div><i style="${chipStyle(v)}">${v ?? '–'}</i><span>${BAND_LABEL[k]}</span><b>${gb ? gb.name : '–'}</b></div>`;
+  }).join('')}</div>`;
 
   const hist = (risk.avy?.history || []).slice(-7);
   if (hist.length) h += `<div class="avy-week">${hist.map((d, i) => `<div class="${i === hist.length - 1 ? 'today' : ''}"><i style="${chipStyle(d.rating)}">${d.rating ?? '–'}</i><span>${dow(d.date).slice(0, 2)}</span></div>`).join('')}</div>`;
@@ -111,7 +142,7 @@ function renderRisk() {
   ].join('');
   if (tiles) h += `<div class="avy-stats">${tiles}</div>`;
 
-  h += `<a class="cta primary" href="${escR(z?.link || UAC_SALT_LAKE)}" target="_blank" rel="noopener">Full UAC forecast ${ICON.external}</a>`;
+  h += `<a class="cta primary" href="${escR(z?.link || CAIC_HOME)}" target="_blank" rel="noopener">Full CAIC forecast ${ICON.external}</a>`;
   h += `<button class="cta" data-act="safe">${ICON.mountain}Low-angle terrain</button>`;
   body.innerHTML = h;
   body.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
@@ -120,7 +151,7 @@ function renderRisk() {
   });
 }
 
-// UAC's latest videos, in YouTube's own player; built the first time the sheet opens
+// CAIC's latest videos, in YouTube's own player; built the first time the sheet opens
 function loadVideos() {
   const box = $r('uac-yt');
   if (!box || box.firstChild) return;
@@ -132,8 +163,8 @@ function loadVideos() {
     return;
   }
   const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${UAC_UPLOADS}&playsinline=1&rel=0`;
-  f.title = 'Utah Avalanche Center videos';
+  f.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${CAIC_UPLOADS}&playsinline=1&rel=0`;
+  f.title = 'Colorado Avalanche Information Center videos';
   f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   f.allowFullscreen = true;
   f.loading = 'lazy';
@@ -141,6 +172,7 @@ function loadVideos() {
 }
 
 function openAvalanche() {
+  loadRisk();
   $r('avy-sheet').hidden = false;
   document.documentElement.classList.add('avy-open');
   renderRisk();
@@ -159,6 +191,6 @@ $r('avy-btn').onclick = openAvalanche;
 $r('avy-close').onclick = closeAvalanche;
 $r('avy-sheet').addEventListener('click', e => { if (e.target.id === 'avy-sheet') closeAvalanche(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$r('avy-sheet').hidden) closeAvalanche(); });
-$r('uac-yt-link').href = UAC_YOUTUBE;
+$r('uac-yt-link').href = CAIC_YOUTUBE;
 loadRisk();
 if (location.hash === '#avalanche') openAvalanche();

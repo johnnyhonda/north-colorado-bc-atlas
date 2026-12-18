@@ -1,6 +1,6 @@
 """Measure how each weather model misses at one resort, for forecasts made 1 to 7 days ahead.
 
-Three corrections, all against the resort's SNOTEL from data/resorts.json (Alta: Atwater, 1308:UT:SNTL):
+Three corrections, all against the resort's SNOTEL from data/resorts.json (Steamboat: Dry Lake, 457:CO:SNTL):
   1. Precipitation: observed ÷ forecast water, per model and lead day.
   2. Storm direction: how that ratio changes with the 700 mb wind direction (NW, W, SW, other),
      per model, shrunk toward 1 when a direction has few wet days.
@@ -11,17 +11,17 @@ Three corrections, all against the resort's SNOTEL from data/resorts.json (Alta:
 
 Forecasts come from Open-Meteo's Previous Runs archive (what each model said N days before);
 past 700 mb wind direction from Open-Meteo's archived short-range GFS. Wind can't be calibrated
-here (SNOTELs don't measure wind); for Alta the nightly worker learns it from Hidden Peak instead.
+here (SNOTELs don't measure wind); for Steamboat the nightly worker learns it from Storm Peak (STORM) instead.
 Writes data/<resort>_calibration.json.
 
-Run: python3 -I tools/calibrate.py alta    (or snowbird, brighton, solitude, palisades)
+Run: python3 -I tools/calibrate.py steamboat    (or cameron-pass, rabbit-ears)
 """
 import json, math, sys, time, urllib.request, datetime as dt, pathlib
 from collections import defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RESORT = next(r for r in json.loads((ROOT / 'data' / 'resorts.json').read_text())['resorts']
-              if r['id'] == (sys.argv[1] if len(sys.argv) > 1 else 'alta'))
+              if r['id'] == (sys.argv[1] if len(sys.argv) > 1 else 'steamboat'))
 FT = 0.3048
 FC_LAT, FC_LON, FC_ELEV_M = RESORT['point']['lat'], RESORT['point']['lon'], round(RESORT['point']['ft'] * FT)
 SN = RESORT['snotel']
@@ -29,9 +29,9 @@ ST_LAT, ST_LON, ST_ELEV_M = SN['lat'], SN['lon'], round(SN['ft'] * FT)
 STATION = SN['triplet']
 MODELS = ['ncep_nbm_conus', 'ecmwf_ifs025', 'gfs_global', 'gem_seamless']
 LEADS = range(1, 8)
-# Winter months only, when Alta's precipitation is mostly snow. The Previous Runs archive starts in 2024.
+# Winter months only, when precipitation is mostly snow. The Previous Runs archive starts in 2024.
 SEASONS = [('2024-11-15', '2025-04-15'), ('2025-11-15', '2026-04-15')]
-# SNOTEL reports in local standard time all year: MST in Utah, PST at Palisades Tahoe
+# SNOTEL reports in local standard time all year: MST in Colorado
 ZONE, STD_H = {'America/Denver': ('MST', -7), 'America/Los_Angeles': ('PST', -8)}[RESORT.get('tz', 'America/Denver')]
 STD = dt.timedelta(hours=STD_H)
 TEMP_START = dt.date(2024, 3, 1)  # Previous Runs archive start, near enough
@@ -41,7 +41,7 @@ SHRINK_DAYS = 15              # a direction needs about this many wet days befor
 def get(url, tries=5):
     for k in range(tries):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'wasatch-bc-atlas'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'north-colorado-bc-atlas'})
             with urllib.request.urlopen(req, timeout=300) as r:
                 return json.load(r)
         except Exception:
@@ -108,7 +108,7 @@ def flow_by_day(start, end):
 
 
 def sector(deg):
-    """Wasatch storm flow: NW favours Little Cottonwood; W and SW are the usual prefrontal flows."""
+    """Storm flow by 700 mb wind direction: NW, W, SW (the usual prefrontal flows) and other."""
     if deg >= 285 or deg < 15: return 'NW'
     if deg >= 225: return 'W'
     if deg >= 135: return 'SW'

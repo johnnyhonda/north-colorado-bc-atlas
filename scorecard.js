@@ -1,4 +1,4 @@
-// Forecast Accuracy (the Alta scorecard): renders /api/scorecard, which the nightly worker
+// Forecast Accuracy (the primary resort's scorecard, Steamboat): renders /api/scorecard, which the nightly worker
 // (worker/index.js) builds. How each column is scored is in the worker and the README; the page
 // shows the numbers only. ↺ marks a forecast rebuilt afterwards from archived model runs rather
 // than saved live that morning.
@@ -20,7 +20,7 @@ function renderWater(s) {
       <td class="muted">${l.water.bias == null ? '–' : (l.water.bias > 0 ? '+' : '') + l.water.bias.toFixed(2) + '"'}</td></tr>`;
   });
   $('water').innerHTML = rows.length ? `<table class="mtable score">
-    <thead><tr><th></th><th>Alta blend</th>${s.models.map(m => `<th>${m.name} <small>raw</small></th>`).join('')}<th>Blend bias</th></tr></thead>
+    <thead><tr><th></th><th>Blend</th>${s.models.map(m => `<th>${m.name} <small>raw</small></th>`).join('')}<th>Blend bias</th></tr></thead>
     <tbody>${rows.join('')}</tbody></table>` : `<p class="muted">No scored days yet.</p>`;
 }
 
@@ -39,7 +39,7 @@ function renderPeaks(s) {
   if (!ls.length) { $('peaks').innerHTML = '<p class="muted">No scored days yet.</p>'; return; }
   const pct = v => v == null ? '<span class="muted">–</span>' : `${v}%`;
   const ids = ['blend', ...s.models.map(m => m.id)];
-  const head = `<th>Alta blend</th>${s.models.map(m => `<th>${m.name} <small>raw</small></th>`).join('')}`;
+  const head = `<th>Blend</th>${s.models.map(m => `<th>${m.name} <small>raw</small></th>`).join('')}`;
   const sigRows = ls.map(l => {
     const v = ids.map(id => id === 'blend' ? l.water.sig.blend : l.water.sig.raw[id]);
     const lo = Math.min(...v.filter(x => x != null));
@@ -57,7 +57,7 @@ function renderPeaks(s) {
     <h3 class="sub-h">Water: days closest</h3>
     ${bestRows.length ? `<table class="mtable score"><thead><tr><th></th>${head}</tr></thead><tbody>${bestRows.join('')}</tbody></table>` : '<p class="muted">No wet days scored yet.</p>'}
     <h3 class="sub-h">Temperature: days 3°F+ off</h3>
-    <table class="mtable score"><thead><tr><th></th><th>Alta blend</th><th>Raw</th></tr></thead><tbody>${tRows.join('')}</tbody></table>`;
+    <table class="mtable score"><thead><tr><th></th><th>Blend</th><th>Raw</th></tr></thead><tbody>${tRows.join('')}</tbody></table>`;
 }
 
 function renderRecent(s) {
@@ -74,7 +74,7 @@ function renderWind(s) {
   const w = s.wind;
   if (!w) { $('wind').innerHTML = '<p class="muted">Not started</p>'; return; }
   const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
-  const st = w.station.split(' (')[0];   // "Hidden Peak (HDP), 11,000 ft" -> "Hidden Peak"
+  const st = w.station.split(' (')[0];   // "Storm Peak Laboratory (STORM), 10,531 ft" -> "Storm Peak Laboratory"
   $('wind').innerHTML = `<div class="obs-tiles">${w.active
     ? tile('On', st) + tile(`×${w.speed.toFixed(2)}`, 'wind') + tile(`×${w.gust.toFixed(2)}`, 'gusts') + tile(w.days, 'days')
     : tile('Learning', st) + tile(`${w.days}/${w.needDays}`, 'days') + (w.speed ? tile(`×${w.speed.toFixed(2)}`, 'wind so far') : '')}</div>`;
@@ -86,7 +86,7 @@ function renderWind(s) {
     if (!r.ok) throw new Error(`${r.status}: only on the live site`);
     const s = await r.json();
     $('status').innerHTML = s.since
-      ? `<span class="part">Alta · ${s.snapshots} forecasts since ${day(s.since)}</span>${s.reconstructed ? `<span class="part">${s.reconstructed} rebuilt ↺</span>` : ''}`
+      ? `<span class="part">${s.point?.name || 'Steamboat'} · ${s.snapshots} forecasts since ${day(s.since)}</span>${s.reconstructed ? `<span class="part">${s.reconstructed} rebuilt ↺</span>` : ''}`
       : 'No forecasts saved yet';
     renderWater(s); renderTemp(s); renderPeaks(s); renderRecent(s); renderWind(s);
   } catch (e) {

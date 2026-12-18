@@ -1,99 +1,53 @@
 {
-  "what": "The four Cottonwood Canyons resorts and Palisades Tahoe: forecast point, snow sensor, NWS grid, time zone, opening day and live cams",
+  "what": "Forecast points: Steamboat Resort and two backcountry passes (Cameron Pass, Rabbit Ears Pass). Each has a forecast point, snow sensor, NWS grid, time zone, opening day (resorts) and live cams",
   "sources": {
-    "base_peak_ft": "Ski Utah resort pages, statistics (skiutah.com/resorts/<name>), read 2026-10-29. Palisades Tahoe: the resort's mountain statistics page, Olympic Valley side (palisadestahoe.com/footer/mountain-statistics), read 2026-11-13",
-    "point": "Alta: the original forecast point (40.5884, -111.6386, 9,895 ft). Others: on the resort's OpenStreetMap ski-area outline (ways 1023308078, 682230007, 682230006; Palisades Tahoe: relation 13336421, the Olympic Valley side), at the height halfway between its base and peak (AWS Terrain Tiles, Terrarium z13), nearest the outline's centre",
-    "snotel": "NRCS AWDB station list, nearest active SNOTEL; Solitude has none of its own, so it uses Brighton's, 2.4 km east",
-    "nws": "api.weather.gov/points/<lat>,<lon>",
-    "tz": "api.weather.gov/points/<lat>,<lon> (timeZone); a resort without one is on America/Denver",
-    "opening": "Ski Utah, '2026–27 Utah Ski Resort Opening Dates' (Oct 1, 2026), skiutah.com/blog/authors/yeti/utah-ski-resort-opening-dates/. Palisades Tahoe: ABC7 News, 'LIST: Tahoe ski resorts 2026-27 opening dates' (Aug 20, 2026), abc7news.com/post/list-tahoe-ski-resorts-2026-27-opening-dates/19704870/",
-    "logo": "The resort's own site icon (apple-touch-icon or header logo), read 2026-11-01 (Palisades Tahoe 2026-11-13). Trademarks of each resort, so the files stay out of the repo (logos/ is git-ignored); without them the app shows initials",
-    "cams": "Each resort's own webcam page, read 2026-10-29 (Palisades Tahoe 2026-11-13). Alta's (alta.com/weather) and Snowbird's (snowbird.com/the-mountain/webcams), read 2026-12-02, are still pictures the resorts publish, shown as they are and reloaded every minute: Alta's from its DigitalOcean and PrismCam feeds, Snowbird's from HDRelay. Brighton and Solitude publish YouTube live streams (titles from YouTube oEmbed). Palisades Tahoe's load inside its own page, so the app links there",
-    "trailMap": "Alta's 2026-27 trail map as Alta publishes it on alta.com/plan-your-trip (Maps of Alta): the image shown there and the PDF it links to, both on Alta's own image host; Alta only",
-    "video": "Meteorologist Chris Tomer's daily Mountain Weather Update on YouTube (@TheChristomer); newest upload from the channel's YouTube feed, played in YouTube's player; Alta only, at Matt's request 2026-12-02",
-    "instagram": "UDOT Cottonwoods (@udotcottonwoods), the Utah Department of Transportation's Little and Big Cottonwood Canyon road account; on Alta's page at Matt's request, 2026-12-02"
+    "base_peak_ft": "Steamboat Resort fact sheet (steamboat.com/-/media/steamboat/pdfs/06facts_fy21.pdf): base 6,900 ft, summit (Mount Werner) 10,568 ft; summit also in the 2025/26 press kit. Read 2026-12-17",
+    "point": "Steamboat: on its OpenStreetMap ski-area outline (way 530998526), at the height halfway between base and peak (8,734 ft; AWS Terrain Tiles, Terrarium z13), nearest the outline's centre. Cameron Pass: the Cameron Pass parking lot, OpenStreetMap node 1623239080. Rabbit Ears Pass: the Walton Creek Trailhead lot on the West Summit, OpenStreetMap way 380292891 (centroid). Pass heights from AWS Terrain Tiles (Terrarium z14)",
+    "snotel": "NRCS AWDB station list (stationTriplets=*:CO:SNTL), nearest active SNOTEL to each point, read 2026-12-17",
+    "nws": "api.weather.gov/points/<lat>,<lon>, read 2026-12-17",
+    "tz": "api.weather.gov/points/<lat>,<lon> (timeZone): America/Denver for all three",
+    "opening": "Steamboat Pilot & Today: opening postponed from Nov 21 (2026-11-18) and opening-day coverage (2026-11-27)",
+    "logo": "Resort logos are trademarks, so the files stay out of the repo (logos/ is git-ignored); without them the app shows initials",
+    "cams": "Steamboat's live-cams page (steamboat.com/the-mountain/live-cams): seven YouTube live streams on Steamboat Resort's own channel, checked live 2026-12-17. Steamboat publishes no still pictures. The passes have none"
   },
   "resorts": [
     {
-      "id": "alta", "name": "Alta", "canyon": "Little Cottonwood",
-      "base_ft": 8530, "peak_ft": 11068,
-      "point": { "lat": 40.5884, "lon": -111.6386, "ft": 9895 },
-      "snotel": { "triplet": "1308:UT:SNTL", "name": "Atwater", "ft": 8750, "lat": 40.5912, "lon": -111.6377, "km": 0.3 },
-      "nws": "SLC/108,167",
-      "opening": "2026-11-20",
-      "site": "https://www.alta.com", "logo": "logos/alta.png",
-      "instagram": "https://www.instagram.com/udotcottonwoods/",
-      "trailMap": { "img": "https://res.cloudinary.com/altaskiarea/image/upload/f_auto,q_11/v1793054037/resources/Maps/AltaSkiArea_TrailMap_2026-27.jpg", "pdf": "https://res.cloudinary.com/altaskiarea/image/upload/v1793054038/resources/Maps/26_27_Alta_Trailmap_WEB.pdf", "w": 2100, "h": 1291 },
-      "video": { "channel": "UCb8JPkld8YoOd2n6qAZ2aoQ", "name": "Chris Tomer", "url": "https://www.youtube.com/@TheChristomer" },
-      "cams": { "page": "https://www.alta.com/weather", "youtube": [], "images": [
-        { "name": "Snow Stake", "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Collins_Snow_Stake.jpg" },
-        { "name": "Mount Baldy", "src": "https://app.prismcam.com/public/helpers/realtime_preview.php?c=88&s=720" },
-        { "name": "Mount Superior", "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Superior.jpg" },
-        { "name": "High Rustler", "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Highrustler.jpg" },
-        { "name": "Sugarloaf Peak", "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/sugar_peak.jpg" },
-        { "name": "East Greeley", "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Greeley.jpg" },
-        { "name": "Albion Basin", "src": "https://app.prismcam.com/public/helpers/realtime_preview.php?c=65&s=720" },
-        { "name": "Salt Lake Valley", "src": "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/collins_dtc.jpg" }
-      ] }
-    },
-    {
-      "id": "snowbird", "name": "Snowbird", "canyon": "Little Cottonwood",
-      "base_ft": 7760, "peak_ft": 11000,
-      "point": { "lat": 40.5666, "lon": -111.6561, "ft": 9380 },
-      "snotel": { "triplet": "766:UT:SNTL", "name": "Snowbird", "ft": 9170, "lat": 40.5691, "lon": -111.6585, "km": 0.3 },
-      "nws": "SLC/107,166",
+      "id": "steamboat", "name": "Steamboat", "canyon": "Park Range", "kind": "resort", "initials": "SB",
+      "base_ft": 6900, "peak_ft": 10568,
+      "point": { "lat": 40.4562, "lon": -106.7657, "ft": 8737 },
+      "snotel": { "triplet": "457:CO:SNTL", "name": "Dry Lake", "ft": 8240, "lat": 40.5337, "lon": -106.7814, "km": 8.7 },
+      "nws": "GJT/163,159",
       "opening": "2026-11-27",
-      "site": "https://www.snowbird.com", "logo": "logos/snowbird.png",
-      "cams": { "page": "https://www.snowbird.com/the-mountain/webcams/", "youtube": [], "images": [
-        { "name": "Snow Stake", "src": "https://img.hdrelay.com/frames/8611e276-7ee5-42c0-b8cd-d9e1890e1cd4/default/last.jpg" },
-        { "name": "Peruvian Gulch", "src": "https://img.hdrelay.com/frames/544432bd-3910-4888-aa9f-14b6f51a7eb5/default/last.jpg" },
-        { "name": "Mineral Basin", "src": "https://img.hdrelay.com/frames/5780754f-8da1-4223-ab8a-6755d84cbc10/default/last.jpg" },
-        { "name": "Little Cloud", "src": "https://img.hdrelay.com/frames/db2a69c5-66e9-4c48-a713-919eaf191fc1/default/last.jpg" },
-        { "name": "Tram Bullpen", "src": "https://img.hdrelay.com/frames/61b2490be101c00b9c48374f/default/last.jpg" }
+      "site": "https://www.steamboat.com", "logo": "logos/steamboat.png",
+      "cams": { "page": "https://www.steamboat.com/the-mountain/live-cams", "youtube": [
+        { "id": "lKc9xwndUK4", "name": "Mid-Mountain Snow Stake" },
+        { "id": "Vz_BJ5NJOM0", "name": "Champagne Powder Snow Cam (Sunshine Peak)" },
+        { "id": "Zf21nwFUyUs", "name": "Four Points" },
+        { "id": "nuCNVEHvrHQ", "name": "Thunderhead Lodge" },
+        { "id": "oKKj_upaoCI", "name": "Gondola" },
+        { "id": "nfTQNv3jdSQ", "name": "Christie Peak Express & Wild Blue Gondola" },
+        { "id": "2UJDLWcSADk", "name": "Steamboat Square" }
       ] }
     },
     {
-      "id": "brighton", "name": "Brighton", "canyon": "Big Cottonwood",
-      "base_ft": 8755, "peak_ft": 10500,
-      "point": { "lat": 40.5883, "lon": -111.5737, "ft": 9628 },
-      "snotel": { "triplet": "366:UT:SNTL", "name": "Brighton", "ft": 8790, "lat": 40.5994, "lon": -111.5817, "km": 1.4 },
-      "nws": "SLC/110,166",
+      "id": "cameron-pass", "name": "Cameron Pass", "canyon": "CO 14 · Medicine Bow / Never Summer", "kind": "pass", "initials": "CP",
+      "base_ft": null, "peak_ft": null,
+      "point": { "lat": 40.5205, "lon": -105.8938, "ft": 10276 },
+      "snotel": { "triplet": "551:CO:SNTL", "name": "Joe Wright", "ft": 10140, "lat": 40.53285, "lon": -105.88747, "km": 1.5 },
+      "nws": "BOU/34,99",
       "opening": null,
-      "site": "https://www.brightonresort.com", "logo": "logos/brighton.png",
-      "cams": { "page": "https://www.brightonresort.com/conditions", "youtube": [
-        { "id": "Zv8HYwaXjBg", "name": "Top of Crest" },
-        { "id": "uZ24vqOWEkQ", "name": "Molly Greens view" },
-        { "id": "N-d3MuOagLg", "name": "Milly Express" },
-        { "id": "vMwQRjlfqtA", "name": "Explorer lift" },
-        { "id": "4a-3iEM7bHk", "name": "Parking lot" }
-      ] }
+      "site": "https://avalanche.state.co.us/?lat=40.5205&lng=-105.8938", "logo": null,
+      "cams": { "page": "https://avalanche.state.co.us/?lat=40.5205&lng=-105.8938", "youtube": [] }
     },
     {
-      "id": "solitude", "name": "Solitude", "canyon": "Big Cottonwood",
-      "base_ft": 7994, "peak_ft": 10488,
-      "point": { "lat": 40.6119, "lon": -111.6041, "ft": 9241 },
-      "snotel": { "triplet": "366:UT:SNTL", "name": "Brighton", "ft": 8790, "lat": 40.5994, "lon": -111.5817, "km": 2.4 },
-      "nws": "SLC/109,167",
-      "opening": "2026-11-20",
-      "site": "https://www.solitudemountain.com", "logo": "logos/solitude.svg",
-      "cams": { "page": "https://www.solitudemountain.com/mountain-and-village/webcams", "youtube": [
-        { "id": "lkEM6EC8NVA", "name": "Snow stake" },
-        { "id": "ta-4QZbfMXc", "name": "Honeycomb Canyon" },
-        { "id": "Lnznapxh2xM", "name": "Sunshine Bowl" },
-        { "id": "xNER0JHrqLg", "name": "Powderhorn" },
-        { "id": "rUXoOLxKKX4", "name": "Summit Express lift line" },
-        { "id": "gfHReYIuydU", "name": "Moonbeam parking lot" }
-      ] }
-    },
-    {
-      "id": "palisades", "name": "Palisades Tahoe", "canyon": "Olympic Valley", "tz": "America/Los_Angeles",
-      "base_ft": 6200, "peak_ft": 9050,
-      "point": { "lat": 39.1967, "lon": -120.2491, "ft": 7625 },
-      "snotel": { "triplet": "784:CA:SNTL", "name": "Palisades Tahoe", "ft": 8010, "lat": 39.18986, "lon": -120.26576, "km": 1.6 },
-      "nws": "REV/27,94",
-      "opening": "2026-11-25",
-      "site": "https://www.palisadestahoe.com", "logo": "logos/palisades.png",
-      "cams": { "page": "https://www.palisadestahoe.com/mountain-information/webcams", "youtube": [] }
+      "id": "rabbit-ears", "name": "Rabbit Ears Pass", "canyon": "US 40 · West Summit", "kind": "pass", "initials": "RE",
+      "base_ft": null, "peak_ft": null,
+      "point": { "lat": 40.3859, "lon": -106.6807, "ft": 9506 },
+      "snotel": { "triplet": "709:CO:SNTL", "name": "Rabbit Ears", "ft": 9390, "lat": 40.36735, "lon": -106.74118, "km": 5.5 },
+      "nws": "GJT/166,155",
+      "opening": null,
+      "site": "https://avalanche.state.co.us/?lat=40.3859&lng=-106.6807", "logo": null,
+      "cams": { "page": "https://avalanche.state.co.us/?lat=40.3859&lng=-106.6807", "youtube": [] }
     }
   ]
 }

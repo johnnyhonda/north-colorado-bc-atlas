@@ -227,7 +227,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 .tm-bar .icon-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(5, 8, 13, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
 .tm-bar .icon-btn svg { width: 20px; height: 20px; }
 
-/* resort name with its small link icons (UDOT Cottonwoods on Instagram for Alta) */
+/* resort name with its small link icons (Instagram, where a point has one) */
 .title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .title-row h1 { min-width: 0; }
 .ig { flex: 0 0 auto; display: inline-grid; place-items: center; width: 28px; height: 28px; margin: -4px 0; border-radius: 8px; }
@@ -246,7 +246,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .card { padding: var(--sp-3); }
 }
 
-/* UDOT Cottonwoods on Instagram (Alta): Instagram's own profile embed, laid out 360 px wide and scaled
+/* A point's Instagram (resorts.json instagram): Instagram's own profile embed, laid out 360 px wide and scaled
    to the card (forecast.js fitSocial), showing only its row of newest posts */
 .ig-strip { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--surface-3); }
 .ig-strip iframe { position: absolute; top: 0; left: 0; width: 360px; height: 300px; border: 0; transform-origin: 0 0; }

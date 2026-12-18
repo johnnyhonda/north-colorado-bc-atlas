@@ -1,5 +1,5 @@
-// Avalanche data shared by the home page and the backcountry map: UAC Salt Lake danger (via the
-// worker's /api/avalanche, which reads avalanche.org's public API) and the weather red flags.
+// Avalanche data for the backcountry map: CAIC danger at a forecast point (via the worker's
+// /api/avalanche, which reads avalanche.org's public API) and the weather red flags.
 
 // North American Public Avalanche Danger Scale: names and colours (avalanche.org)
 const DANGER = [
@@ -10,7 +10,7 @@ const DANGER = [
   { name: 'High', color: '#ed1c24', ink: '#fff' },
   { name: 'Extreme', color: '#231f20', ink: '#fff', border: '#ed1c24' },
 ];
-const UAC_SALT_LAKE = 'https://utahavalanchecenter.org/forecast/salt-lake';
+const CAIC_HOME = 'https://avalanche.state.co.us/';
 
 // Red-flag thresholds, each with its source
 const FLAGS = {
@@ -20,13 +20,15 @@ const FLAGS = {
 };
 
 const AVY_SAVED_H = 72;   // a saved copy older than this isn't shown
-async function fetchAvalanche(asOf) {
-  const key = 'avy-v1' + (asOf || '');
+// pt: { id, lat, lon } (a forecast point from data/resorts.json)
+const avyKey = (pt, asOf) => `avy-co1-${pt.id}${asOf || ''}`;
+async function fetchAvalanche(pt, asOf) {
+  const key = avyKey(pt, asOf);
   try {
     const c = JSON.parse(localStorage.getItem(key));
     if (c && Date.now() - c.at < 30 * 60e3) return c.data;
   } catch { /* storage unavailable */ }
-  const r = await fetch('api/avalanche' + (asOf ? `?asOf=${asOf}` : ''), { signal: AbortSignal.timeout(12000) });
+  const r = await fetch(`api/avalanche?lat=${pt.lat}&lon=${pt.lon}${asOf ? `&asOf=${asOf}` : ''}`, { signal: AbortSignal.timeout(15000) });
   if (!r.ok) throw new Error(`${r.status} from the avalanche feed`);
   const data = await r.json();
   if (data.error) throw new Error(data.error);
@@ -35,9 +37,9 @@ async function fetchAvalanche(asOf) {
 }
 // The last copy fetchAvalanche saved (up to AVY_SAVED_H old), marked with when: drawn at once, and kept
 // when there's no signal to fetch a new one
-function savedAvalanche(asOf) {
+function savedAvalanche(pt, asOf) {
   try {
-    const c = JSON.parse(localStorage.getItem('avy-v1' + (asOf || '')));
+    const c = JSON.parse(localStorage.getItem(avyKey(pt, asOf)));
     if (c?.data && Date.now() - c.at < AVY_SAVED_H * 3600e3) return { ...c.data, savedAt: c.at };
   } catch { /* storage unavailable */ }
   return null;
@@ -54,7 +56,7 @@ function leeAspects(deg) {
   return [names[(i + 7) % 8], names[i], names[(i + 1) % 8]];
 }
 
-// Atwater SNOTEL daily series → [{date, depth, gain, water}]
+// A SNOTEL's daily series → [{date, depth, gain, water}]
 function snotelDaily(snotel) {
   const d = snotel?.[0]?.data;
   if (!d) return [];
@@ -69,4 +71,4 @@ function snotelDaily(snotel) {
   });
 }
 
-Object.assign(globalThis, { DANGER, UAC_SALT_LAKE, FLAGS, fetchAvalanche, savedAvalanche, avyExpired, leeAspects, snotelDaily });
+Object.assign(globalThis, { DANGER, CAIC_HOME, FLAGS, fetchAvalanche, savedAvalanche, avyExpired, leeAspects, snotelDaily });

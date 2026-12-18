@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#05080d">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Snow Forecast · Wasatch BC Atlas</title>
+  <title>Snow Forecast · North Colorado BC Atlas</title>
   <link rel="icon" href="badge.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="logos/app-icon-180.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <style>@view-transition{navigation:auto}</style>
   <script src="theme.js"></script>
@@ -52,7 +52,7 @@
       </section>
 
       <section class="card" id="s-social" hidden>
-        <div class="card-head"><h2>UDOT Cottonwoods</h2><a class="ig-head" id="ig-src" target="_blank" rel="noopener" aria-label="@udotcottonwoods on Instagram"><i data-icon="instagram"></i>@udotcottonwoods</a></div>
+        <div class="card-head"><h2 id="ig-title">Instagram</h2><a class="ig-head" id="ig-src" target="_blank" rel="noopener" aria-label="On Instagram"><i data-icon="instagram"></i><span id="ig-handle"></span></a></div>
         <div class="ig-strip" id="ig-strip"></div>
       </section>
     </div>
@@ -78,7 +78,7 @@
 
     <div class="tab-panel" id="t-report" role="tabpanel" hidden>
       <section class="card" id="s-observed">
-        <div class="card-head"><h2>What fell</h2><span class="pill" id="alta24" hidden></span></div>
+        <div class="card-head"><h2>What fell</h2></div>
         <div id="observed"></div>
       </section>
       <section class="card" id="s-afd">

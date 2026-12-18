@@ -1,6734 +1,785 @@
 {
- "about": "Tours from Matt's photos (onX Backcountry screenshots, a Reddit comment, a White Cloud Concierge list) and UAC route-rating pages. Those supplied names only. Every coordinate comes from OpenStreetMap, USGS GNIS, the WBSkiing.com location list, or Powder Project, with its id; a few objectives are the highest ground near a sourced point, computed from USGS 3DEP and labelled so. Lines are computed by tools/terrain_wasatch.py except where a tour gives an OpenStreetMap way. Notes are paraphrased from the cited source.",
+ "about": "Northern Colorado tours (Cameron Pass, Rabbit Ears Pass, Buffalo Pass). Every coordinate comes from OpenStreetMap, with its id. Lines are computed by tools/terrain_colorado.py. Notes are paraphrased from the cited source.",
  "sources": {
-  "onx": {
-   "title": "onX Backcountry screenshots Matt sent (names only)",
-   "url": null
-  },
-  "reddit": {
-   "title": "Reddit comment by ElChorizoMan, screenshot Matt sent",
-   "url": null
-  },
-  "whitecloud": {
-   "title": "White Cloud Concierge, \"best backcountry skiing near Salt Lake\" (screenshot Matt sent)",
-   "url": "https://whitecloudconcierge.com/"
-  },
-  "uac-list": {
-   "title": "UAC avalanche list (table view)",
-   "url": "https://utahavalanchecenter.org/avalanches"
-  },
-  "alta-uphill": {
-   "title": "Alta Ski Area: Uphill Travel (status page)",
-   "url": "https://www.alta.com/uphill-travel"
-  },
-  "alta-policy": {
-   "title": "Alta Ski Area: Mountain Policy",
-   "url": "https://www.alta.com/mountain-policy"
-  },
-  "slco-millcreek": {
-   "title": "Salt Lake County: Upper Mill Creek road update, 3/15/2026",
-   "url": "https://www.saltlakecounty.gov/regional-development/upper-mill-creek-canyon-road-updates/3152026-construction-update/"
-  },
-  "trailsutah-millcreek": {
-   "title": "Trails Utah: Millcreek Canyon road closure",
-   "url": "https://trailsutah.org/news/millcreek-canyon-road-closure/"
-  },
-  "sgid": {
-   "title": "Utah avalanche paths (SGID, Wasatch Canyons Master Plan 1989)",
-   "url": "https://gis.utah.gov/products/sgid/geoscience/avalanche-paths/"
-  },
   "osm": {
-   "title": "OpenStreetMap (© OpenStreetMap contributors, ODbL)",
+   "title": "OpenStreetMap (queried via Overpass API, December 2026)",
    "url": "https://www.openstreetmap.org/"
   },
-  "wbs:3143": {
-   "title": "WBSkiing Guide: Toledo Bowl (et al.)",
-   "url": "https://wbsguide.com/3143.php"
-  },
-  "wbs:3130": {
-   "title": "WBSkiing Guide: Central Alta Trailhead",
-   "url": "https://wbsguide.com/3130.php"
-  },
-  "wbs:3155": {
-   "title": "WBSkiing Guide: Flagstaff Mountain",
-   "url": "https://wbsguide.com/3155.php"
-  },
-  "wbs:2604": {
-   "title": "WBSkiing Guide: Two Dogs",
-   "url": "https://wbsguide.com/2604.php"
-  },
-  "wbs:2595": {
-   "title": "WBSkiing Guide: Days Fork",
-   "url": "https://wbsguide.com/2595.php"
-  },
-  "wbs:2601": {
-   "title": "WBSkiing Guide: Jaws",
-   "url": "https://wbsguide.com/2601.php"
-  },
-  "wbs:2603": {
-   "title": "WBSkiing Guide: Oingo Boingo",
-   "url": "https://wbsguide.com/2603.php"
-  },
-  "wbs:3162": {
-   "title": "WBSkiing Guide: Binx's Ridge and the Emmas",
-   "url": "https://wbsguide.com/3162.php"
-  },
-  "wbs:3105": {
-   "title": "WBSkiing Guide: Suicide Chute",
-   "url": "https://wbsguide.com/3105.php"
-  },
-  "wbs:3200": {
-   "title": "WBSkiing Guide: Michigan City",
-   "url": "https://wbsguide.com/3200.php"
-  },
-  "wbs:3195": {
-   "title": "WBSkiing Guide: Grizzly Gulch Trailhead",
-   "url": "https://wbsguide.com/3195.php"
-  },
-  "wbs:3491": {
-   "title": "WBSkiing Guide: White Pine Fork",
-   "url": "https://wbsguide.com/3491.php"
-  },
-  "wbs:3529": {
-   "title": "WBSkiing Guide: Pink Pine Ridge",
-   "url": "https://wbsguide.com/3529.php"
-  },
-  "wbs:3532": {
-   "title": "WBSkiing Guide: Pink Pine (run)",
-   "url": "https://wbsguide.com/3532.php"
-  },
-  "wbs:2645": {
-   "title": "WBSkiing Guide: Cardiff Fork",
-   "url": "https://wbsguide.com/2645.php"
-  },
-  "wbs:2082": {
-   "title": "WBSkiing Guide: Gobblers Knob",
-   "url": "https://wbsguide.com/2082.php"
-  },
-  "wbs:1281": {
-   "title": "WBSkiing Guide: Baker Pass",
-   "url": "https://wbsguide.com/1281.php"
-  },
-  "wbs:1246": {
-   "title": "WBSkiing Guide: Alexander Basin Trailhead",
-   "url": "https://wbsguide.com/1246.php"
-  },
-  "wbs:1003": {
-   "title": "WBSkiing Guide: Maple Grove gate and Mill Creek road",
-   "url": "https://wbsguide.com/1003.php"
-  },
-  "wbs:2850": {
-   "title": "WBSkiing Guide: Mill B South Fork",
-   "url": "https://wbsguide.com/2850.php"
-  },
-  "wbs:2176": {
-   "title": "WBSkiing Guide: Willow Heights Trailhead",
-   "url": "https://wbsguide.com/2176.php"
-  },
-  "wbs:2155": {
-   "title": "WBSkiing Guide: Beartrap Fork",
-   "url": "https://wbsguide.com/2155.php"
-  },
-  "wbs:2163": {
-   "title": "WBSkiing Guide: Beartrap Aspens",
-   "url": "https://wbsguide.com/2163.php"
-  },
-  "wbs:2206": {
-   "title": "WBSkiing Guide: USA Bowl",
-   "url": "https://wbsguide.com/2206.php"
-  },
-  "wbs:2188": {
-   "title": "WBSkiing Guide: Willow Knob",
-   "url": "https://wbsguide.com/2188.php"
-  },
-  "wbs:5228": {
-   "title": "WBSkiing Guide: South Monitor",
-   "url": "https://wbsguide.com/5228.php"
-  },
-  "wbs:5223": {
-   "title": "WBSkiing Guide: West Monitor",
-   "url": "https://wbsguide.com/5223.php"
-  },
-  "wbs:2251": {
-   "title": "WBSkiing Guide: 10420",
-   "url": "https://wbsguide.com/2251.php"
-  },
-  "wbs:2192": {
-   "title": "WBSkiing Guide: Scott's Backdoor",
-   "url": "https://wbsguide.com/2192.php"
-  },
-  "wbs:2430": {
-   "title": "WBSkiing Guide: Stupid Chute",
-   "url": "https://wbsguide.com/2430.php"
-  },
-  "wbs:2307": {
-   "title": "WBSkiing Guide: Dog Lake Chutes",
-   "url": "https://wbsguide.com/2307.php"
-  },
-  "wbs:2449": {
-   "title": "WBSkiing Guide: Tips & Tails",
-   "url": "https://wbsguide.com/2449.php"
-  },
-  "pp:7000402": {
-   "title": "Powder Project: Toledo Chute",
-   "url": "https://www.powderproject.com/trail/7000402"
-  },
-  "pp:7000281": {
-   "title": "Powder Project: Oingo Boingo",
-   "url": "https://www.powderproject.com/trail/7000281"
-  },
-  "pp:7000064": {
-   "title": "Powder Project: Suicide Chute",
-   "url": "https://www.powderproject.com/trail/7000064"
-  },
-  "pp:7000669": {
-   "title": "Powder Project: Peak 9699",
-   "url": "https://www.powderproject.com/trail/7000669"
-  },
-  "pp:7001885": {
-   "title": "Powder Project: Microwave",
-   "url": "https://www.powderproject.com/trail/7001885"
-  },
-  "wbs-db": {
-   "title": "WBSkiing.com location list (names and points)",
-   "url": "https://WBSkiing.com/"
-  },
-  "uaco:48542": {
-   "title": "UAC report: Toledo Chute, Dec 9 2019",
-   "url": "https://utahavalanchecenter.org/avalanche/48542"
-  },
-  "uaco:103722": {
-   "title": "UAC report: Holy Toledo, Apr 3 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103722"
-  },
-  "uaco:58180": {
-   "title": "UAC report: Two Dogs, Jan 25 2021",
-   "url": "https://utahavalanchecenter.org/avalanche/58180"
-  },
-  "uaco:62485": {
-   "title": "UAC report: Two Dogs, Apr 26 2021",
-   "url": "https://utahavalanchecenter.org/avalanche/62485"
-  },
-  "uaco:103805": {
-   "title": "UAC report: Two Dogs, Apr 4 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103805"
-  },
-  "uaco:68299": {
-   "title": "UAC report: Emma Ridges, Mar 21 2022",
-   "url": "https://utahavalanchecenter.org/avalanche/68299"
-  },
-  "uaco:103811": {
-   "title": "UAC report: Shane's Chute, Apr 6 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103811"
-  },
-  "uaco:104178": {
-   "title": "UAC report: Suicide Chute, Apr 28 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/104178"
-  },
-  "uaco:92202": {
-   "title": "UAC report: Birthday Chutes, Jan 26 2025",
-   "url": "https://utahavalanchecenter.org/avalanche/92202"
-  },
-  "uaco:103709": {
-   "title": "UAC report: Accident: Birthday Chutes, Apr 3 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103709"
-  },
-  "uaco:95976": {
-   "title": "UAC report: Pink Pine, Apr 1 2025",
-   "url": "https://utahavalanchecenter.org/avalanche/95976"
-  },
-  "uaco:91580": {
-   "title": "UAC report: High Ivory, Jan 14 2025",
-   "url": "https://utahavalanchecenter.org/avalanche/91580"
-  },
-  "uaco:104214": {
-   "title": "UAC report: Kessler Peak, May 31 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/104214"
-  },
-  "uaco:94654": {
-   "title": "UAC report: White Snake (Gobblers Knob), Mar 8 2025",
-   "url": "https://utahavalanchecenter.org/avalanche/94654"
-  },
-  "uaco:104155": {
-   "title": "UAC report: Monitors, Apr 28 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/104155"
-  },
-  "uaco:104128": {
-   "title": "UAC report: 10420, Apr 26 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/104128"
-  },
-  "uaco:104652": {
-   "title": "UAC report: Baldy (Alta Ski Area), Oct 15 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/104652"
-  },
-  "uaco:103695": {
-   "title": "UAC report: Cardiff Pass, Apr 3 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103695"
-  },
-  "uaco:103858": {
-   "title": "UAC report: Cardiff Pass, Apr 8 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103858"
-  },
-  "uaco:103696": {
-   "title": "UAC report: Superior, Apr 3 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103696"
-  },
-  "uaco:103701": {
-   "title": "UAC report: Superior, Apr 3 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103701"
-  },
-  "uaco:103765": {
-   "title": "UAC report: Monte Cristo, Apr 3 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103765"
-  },
-  "uaco:103772": {
-   "title": "UAC report: Scotties Bowl, Apr 5 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103772"
-  },
-  "uaco:103783": {
-   "title": "UAC report: Upper Red Pine, Apr 5 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103783"
-  },
-  "uaco:103704": {
-   "title": "UAC report: Patsy Trees, Apr 3 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103704"
-  },
-  "uaco:104138": {
-   "title": "UAC report: Patsy Trees, Apr 27 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/104138"
-  },
-  "uaco:103711": {
-   "title": "UAC report: Wolverine Cirque, Apr 3 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103711"
-  },
-  "uaco:103728": {
-   "title": "UAC report: Wolverine Cirque, Apr 3 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103728"
-  },
-  "uaco:103820": {
-   "title": "UAC report: Wolverine Cirque, Apr 7 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103820"
-  },
-  "uaco:104146": {
-   "title": "UAC report: Wolverine Cirque, Apr 27 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/104146"
-  },
-  "uaco:104161": {
-   "title": "UAC report: Catherine's Pass, Apr 28 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/104161"
-  },
-  "uaco:104160": {
-   "title": "UAC report: Dog Lake area, Apr 28 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/104160"
-  },
-  "uaco:103726": {
-   "title": "UAC report: Cardiff Bowl, Apr 3 2026",
-   "url": "https://utahavalanchecenter.org/avalanche/103726"
+  "frsm-cpn": {
+   "title": "Front Range Ski Mountaineering, Cameron Pass North",
+   "url": "https://www.frontrangeskimo.com/cameron-pass-north"
+  },
+  "frsm-7utes": {
+   "title": "Front Range Ski Mountaineering, Seven Utes Mountain",
+   "url": "https://www.frontrangeskimo.com/cameron-pass-seven-utes"
+  },
+  "frsm-nokhu": {
+   "title": "Front Range Ski Mountaineering, Nokhu Crags",
+   "url": "https://www.frontrangeskimo.com/nokhu-crags"
+  },
+  "frsm-braddock": {
+   "title": "Front Range Ski Mountaineering, Braddock Peak",
+   "url": "https://www.frontrangeskimo.com/braddock-peak"
+  },
+  "frsm-mahler": {
+   "title": "Front Range Ski Mountaineering, Mount Mahler",
+   "url": "https://www.frontrangeskimo.com/mount-mahler"
+  },
+  "frsm-clark": {
+   "title": "Front Range Ski Mountaineering, Clark Peak",
+   "url": "https://www.frontrangeskimo.com/clark-peak/"
+  },
+  "cmc-monty": {
+   "title": "Colorado Mountain Club, Montgomery Pass (Cameron Pass) route page",
+   "url": "https://www.cmc.org/education-adventure/trips/routes-places/montgomery-pass-cameron-pass"
+  },
+  "onx-cameron": {
+   "title": "onX Backcountry, Cameron Pass ski area guide",
+   "url": "https://onxmaps.com/backcountry/skiing/cameron-pass"
+  },
+  "fs-zimmerman": {
+   "title": "USFS Arapaho & Roosevelt NF, Zimmerman Lake Trail",
+   "url": "https://www.fs.usda.gov/r02/arp/recreation/trails/zimmerman-lake-trail"
+  },
+  "fs-cameron-connection": {
+   "title": "USFS Arapaho & Roosevelt NF, Cameron Connection",
+   "url": "https://www.fs.usda.gov/r02/arp/recreation/trails/cameron-connection"
+  },
+  "fs-cameron-winter": {
+   "title": "USFS Arapaho & Roosevelt NF, Cameron Pass Winter Recreation",
+   "url": "https://www.fs.usda.gov/r02/arp/recreation/cameron-pass-winter-recreation"
+  },
+  "5280-ditch": {
+   "title": "5280, 19 Snowshoe Adventures in the Colorado Wilderness (Michigan Ditch Trail entry)",
+   "url": "https://5280.com/2018/01/19-snowshoe-adventures-colorado-wilderness/"
+  },
+  "pp-nokhu": {
+   "title": "Powder Project, Nokhu Crags Approach",
+   "url": "https://www.powderproject.com/trail/7000810/nokhu-crags-approach"
+  },
+  "hp-agnes": {
+   "title": "Hiking Project, Lake Agnes Access (Winter Route)",
+   "url": "https://www.hikingproject.com/trail/7028279/lake-agnes-access-winter-route"
+  },
+  "fs-re-routes": {
+   "title": "USFS Hahns Peak Ranger District, Rabbit Ears Pass Cross Country Ski Routes (PDF)",
+   "url": "https://www.fs.usda.gov/media/68049"
+  },
+  "fs-re-map": {
+   "title": "USFS, Rabbit Ears Pass / Buffalo Pass Winter Recreation Area map (PDF)",
+   "url": "https://www.fs.usda.gov/media/244526"
+  },
+  "fs-dumont": {
+   "title": "USFS Medicine Bow-Routt NF, Dumont Parking Lot",
+   "url": "https://www.fs.usda.gov/r02/mbrtb/recreation/dumont-parking-lot"
+  },
+  "pp-walton": {
+   "title": "Powder Project, Walton Peak",
+   "url": "https://www.powderproject.com/trail/7001084/walton-peak"
+  },
+  "cmc-walton": {
+   "title": "Colorado Mountain Club, Walton Peak route page",
+   "url": "https://cmc.org/education-adventure/trips/routes-places/walton-peak"
+  },
+  "summitpost-rep": {
+   "title": "SummitPost, Rabbit Ears Peak",
+   "url": "https://www.summitpost.org/mountain/rock/154412/rabbit-ears-peak.html"
+  },
+  "chamber-re": {
+   "title": "Steamboat Chamber, Rabbit Ears Pass winter recreation",
+   "url": "https://www.steamboatchamber.com/plan-your-trip/visit-responsibly/know-before-you-go/winter-recreation/rabbit-ears-pass/"
+  },
+  "chamber-buff": {
+   "title": "Steamboat Chamber, Buffalo Pass winter recreation",
+   "url": "https://www.steamboatchamber.com/plan-your-trip/visit-responsibly/know-before-you-go/winter-recreation/buffalo-pass/"
+  },
+  "onx-buffalo": {
+   "title": "onX Backcountry, Buffalo Pass ski area guide",
+   "url": "https://www.onxmaps.com/backcountry/skiing/buffalo-pass"
   }
  },
  "points": {
-  "White Pine Trailhead": {
-   "lat": 40.57548,
-   "lon": -111.68127,
-   "source": "OpenStreetMap node 1716634962"
-  },
-  "Lisa Falls parking": {
-   "lat": 40.5727,
-   "lon": -111.72631,
-   "source": "OpenStreetMap way 992585123 (Lisa Fall Parking Lot)"
-  },
-  "Tanners Flat Campground": {
-   "lat": 40.57177,
-   "lon": -111.6986,
-   "source": "OpenStreetMap way 159684850"
-  },
-  "Cardiff Pass Trailhead": {
-   "lat": 40.59013,
-   "lon": -111.63736,
-   "source": "OpenStreetMap way 730037294 (roadside below Superior, past Alta Lodge)"
-  },
-  "Albion Base Trailhead": {
-   "lat": 40.59103,
-   "lon": -111.62858,
-   "source": "OpenStreetMap node 1650832945 (end of the plowed road)"
-  },
-  "White Pine Lake": {
-   "lat": 40.5413438,
-   "lon": -111.6797199,
-   "source": "USGS GNIS 1434181"
-  },
-  "Red Pine Lake": {
-   "lat": 40.5430408,
-   "lon": -111.693449,
-   "source": "USGS GNIS 1431684"
-  },
-  "White Baldy": {
-   "lat": 40.53301,
-   "lon": -111.68131,
-   "source": "OpenStreetMap node 356676445"
-  },
-  "The Pfeifferhorn": {
-   "lat": 40.53354,
-   "lon": -111.70598,
-   "source": "OpenStreetMap node 6839280151"
-  },
-  "North Thunder Mountain": {
-   "lat": 40.54347,
-   "lon": -111.73111,
-   "source": "OpenStreetMap node 2670822582"
-  },
-  "American Fork Twin Peaks (west)": {
-   "lat": 40.55196,
-   "lon": -111.65673,
-   "source": "OpenStreetMap node 5760554279"
-  },
-  "Sunrise Peak": {
-   "lat": 40.59104,
-   "lon": -111.71118,
-   "source": "OpenStreetMap node 356676074 (GNIS 1436056 names this point O'Sullivan Peak)"
-  },
-  "Mount Superior": {
-   "lat": 40.5921,
-   "lon": -111.66703,
-   "source": "OpenStreetMap node 6252532325"
-  },
-  "Flagstaff Mountain": {
-   "lat": 40.60078,
-   "lon": -111.64604,
-   "source": "OpenStreetMap node 356672693"
-  },
-  "Cardiff Pass": {
-   "lat": 40.59605,
-   "lon": -111.6514,
-   "source": "OpenStreetMap node 3540405090"
-  },
-  "Monte Cristo": {
-   "lat": 40.59133,
-   "lon": -111.67132,
-   "source": "OpenStreetMap node 3665405029 (GNIS 2555142 names this point Superior Peak)"
-  },
-  "Twin Lakes Pass": {
-   "lat": 40.59456,
-   "lon": -111.60915,
-   "source": "OpenStreetMap node 3540380370"
-  },
-  "Patsy Marley Peak": {
-   "lat": 40.58846,
-   "lon": -111.60871,
-   "source": "OpenStreetMap node 5762872110"
-  },
-  "Mount Tuscarora": {
-   "lat": 40.58452,
-   "lon": -111.59878,
-   "source": "OpenStreetMap node 356680187"
-  },
-  "Mount Wolverine": {
-   "lat": 40.58543,
-   "lon": -111.60358,
-   "source": "OpenStreetMap node 356680445"
-  },
-  "Catherine Pass": {
-   "lat": 40.58073,
-   "lon": -111.59862,
-   "source": "OpenStreetMap node 1929326294"
-  },
-  "Bay City Tunnel trailhead": {
-   "lat": 40.5923,
-   "lon": -111.6313,
-   "source": "WBSkiing.com 3162 (Bay City Tunnel trailhead, 8,740 ft)"
-  },
-  "False Flagstaff": {
-   "lat": 40.59895,
-   "lon": -111.6421,
-   "source": "WBSkiing.com 3156 (False Flagstaff, 10,300 ft)"
-  },
-  "Toledo Chute top": {
-   "lat": 40.59765,
-   "lon": -111.648858,
-   "source": "Powder Project 7000402 (start of the Toledo Chute line)"
-  },
-  "Ridge above Jaws": {
-   "crest_from": "WBSkiing.com 2601 (Jaws)",
-   "lat": 40.6011,
-   "lon": -111.6346,
-   "bearing": 135,
-   "source": "First crest (USGS 3DEP) walking 135° from WBSkiing.com 2601 (Jaws), uphill from the NW aspect WBSkiing lists"
-  },
-  "Emma Ridge above Binx's Ridge": {
-   "crest_from": "WBSkiing.com 3162 (Binx's Ridge)",
-   "lat": 40.5985,
-   "lon": -111.6331,
-   "bearing": 0,
-   "source": "First crest (USGS 3DEP) walking 0° from WBSkiing.com 3162 (Binx's Ridge), uphill from the S aspect WBSkiing lists"
-  },
-  "Davenport Hill": {
-   "lat": 40.5995895,
-   "lon": -111.6221775,
-   "source": "OpenStreetMap node 356678025"
-  },
-  "Birthday Chutes top": {
-   "crest_from": "WBSkiing.com 3499 (Birthday Chutes)",
-   "lat": 40.55306,
-   "lon": -111.66547,
-   "bearing": 135,
-   "source": "First crest (USGS 3DEP) walking 135° from WBSkiing.com 3499 (Birthday Chutes), uphill from the NW aspect in UAC reports"
-  },
-  "Pink Pine Ridge": {
-   "lat": 40.5584,
-   "lon": -111.6928,
-   "source": "WBSkiing.com 3529 (Pink Pine Ridge, below Rainbow Peak)"
-  },
-  "Cardiff Fork Trailhead": {
-   "lat": 40.6497,
-   "lon": -111.649,
-   "source": "WBSkiing.com 2647 (Cardiff Fork / Mill D South trailhead, 7,300 ft)"
-  },
-  "High Ivory top": {
-   "crest_from": "WBSkiing.com 2719 (High Ivory)",
-   "lat": 40.60655,
-   "lon": -111.66691,
-   "bearing": 270,
-   "source": "First crest (USGS 3DEP) walking 270° from WBSkiing.com 2719 (High Ivory), uphill from the E aspect in the UAC report"
-  },
-  "Argenta Trailhead": {
-   "lat": 40.643,
-   "lon": -111.6756,
-   "source": "WBSkiing.com 2768 (Argenta trailhead, 7,050 ft)"
-  },
-  "Kessler Peak": {
-   "lat": 40.6251165,
-   "lon": -111.668756,
-   "source": "OpenStreetMap node 356678961 (tagged \"Kesler Peak\")"
-  },
-  "Butler Fork Trailhead": {
-   "lat": 40.649362,
-   "lon": -111.661837,
-   "source": "OpenStreetMap node 6791412296"
-  },
-  "West Butler Saddle": {
-   "lat": 40.6558,
-   "lon": -111.6752,
-   "source": "WBSkiing.com 2076 (West Butler Saddle, 8,600 ft)"
-  },
-  "Baker Pass": {
-   "lat": 40.66414,
-   "lon": -111.69434,
-   "source": "WBSkiing.com 1281 (Baker Pass, 8,560 ft)"
-  },
-  "Gobblers Knob": {
-   "lat": 40.67074,
-   "lon": -111.682808,
-   "source": "OpenStreetMap node 2340770747"
-  },
-  "Maple Grove winter gate": {
-   "lat": 40.7,
-   "lon": -111.7135,
-   "source": "WBSkiing.com 1001 (Maple Grove trailhead / Mill Creek winter gate, 6,100 ft)"
-  },
-  "Alexander Basin Trailhead": {
-   "lat": 40.6924032,
-   "lon": -111.6701465,
-   "source": "OpenStreetMap node 10769403353"
-  },
-  "Alexander Basin": {
-   "lat": 40.6783598,
-   "lon": -111.6770983,
-   "source": "OpenStreetMap node 6839494960"
-  },
-  "Broads Fork Trailhead": {
-   "lat": 40.6332272,
-   "lon": -111.723743,
-   "source": "OpenStreetMap node 9856530879"
-  },
-  "Twin Peaks (east)": {
-   "lat": 40.59394,
-   "lon": -111.72085,
-   "source": "WBSkiing.com 2905 (Twin Peaks east, 11,330 ft)"
-  },
-  "Mill B South Trailhead": {
-   "lat": 40.6331554,
-   "lon": -111.723217,
-   "source": "OpenStreetMap node 977222778"
-  },
-  "Lake Blanche": {
-   "lat": 40.6058,
-   "lon": -111.6929,
-   "source": "WBSkiing.com 2852 (Lake Blanche, 8,900 ft)"
-  },
-  "Willow Heights Trailhead": {
-   "lat": 40.6252665,
-   "lon": -111.5921955,
-   "source": "OpenStreetMap node 12337696013"
-  },
-  "Willow Heights": {
-   "lat": 40.6368945,
-   "lon": -111.5957558,
-   "source": "OpenStreetMap node 11367563993"
-  },
-  "Beartrap Fork Road trailhead": {
-   "lat": 40.6361,
-   "lon": -111.6165,
-   "source": "WBSkiing.com 2157 (Beartrap Fork Road, 7,650 ft)"
-  },
-  "Beartrap Aspens top": {
-   "crest_from": "WBSkiing.com 2163 (Beartrap Aspens)",
-   "lat": 40.6449,
-   "lon": -111.6084,
-   "bearing": 90,
-   "source": "First crest (USGS 3DEP) walking 90° from WBSkiing.com 2163 (Beartrap Aspens), uphill from the W aspect WBSkiing lists"
-  },
-  "Solitude Entry 1": {
-   "lat": 40.62463,
-   "lon": -111.59697,
-   "source": "WBSkiing.com 2478 (Solitude Entry #1, 8,080 ft)"
-  },
-  "Solitude Entry 2": {
-   "lat": 40.62131,
-   "lon": -111.59196,
-   "source": "WBSkiing.com 2472 (Solitude Entry #2, 8,200 ft)"
-  },
-  "USA Bowl top": {
-   "crest_from": "WBSkiing.com 2206 (USA Bowl)",
-   "lat": 40.6286,
-   "lon": -111.5739,
-   "bearing": 0,
-   "source": "First crest (USGS 3DEP) walking 0° from WBSkiing.com 2206 (USA Bowl), uphill from the S aspect WBSkiing describes"
-  },
-  "Willow Knob": {
-   "lat": 40.63165,
-   "lon": -111.58481,
-   "source": "WBSkiing.com 2188 (Willow Knob, 9,500 ft)"
-  },
-  "South Monitor top": {
-   "crest_from": "WBSkiing.com 5228 (South Monitor)",
-   "lat": 40.6337,
-   "lon": -111.5735,
-   "bearing": 225,
-   "source": "First crest (USGS 3DEP) walking 225° from WBSkiing.com 5228 (South Monitor), uphill from the NE aspect WBSkiing lists"
-  },
-  "Guardsman winter gate": {
-   "lat": 40.61135,
-   "lon": -111.57734,
-   "source": "WBSkiing.com 2225 (Guardsman winter gate, 8,900 ft)"
-  },
-  "10420": {
-   "lat": 40.6000003,
-   "lon": -111.5583778,
-   "source": "OpenStreetMap node 4184015265"
-  },
-  "Scotts Pass": {
-   "lat": 40.61642,
-   "lon": -111.55848,
-   "source": "WBSkiing.com 2211 (Scotts Pass, 9,480 ft)"
-  },
-  "Spruces Trailhead": {
-   "lat": 40.6421,
-   "lon": -111.6378,
-   "source": "WBSkiing.com 2596 (Spruces trailhead, 7,350 ft)"
-  },
-  "Peak 9699": {
-   "lat": 40.6204815,
-   "lon": -111.6287127,
-   "source": "OpenStreetMap node 10126852233"
-  },
-  "Sugarloaf Pass": {
-   "lat": 40.5669611,
-   "lon": -111.6303598,
-   "source": "OpenStreetMap node 84743446"
-  },
-  "Mount Baldy": {
-   "lat": 40.5684016,
-   "lon": -111.637742,
-   "source": "OpenStreetMap node 356671987"
-  },
-  "Sugarloaf Mountain": {
-   "lat": 40.5659158,
-   "lon": -111.6247885,
-   "source": "OpenStreetMap node 5732806126"
-  },
-  "Suicide Chute bootpack start": {
-   "lat": 40.5864603,
-   "lon": -111.6537606,
-   "source": "OpenStreetMap way 1382646254 (first node)"
-  },
-  "Suicide Chute top": {
-   "lat": 40.5878071,
-   "lon": -111.6627417,
-   "source": "OpenStreetMap way 1382646254 (last node)"
-  },
-  "Summer Road gate": {
-   "lat": 40.5919027,
-   "lon": -111.6272553,
-   "source": "OpenStreetMap node 9186353120 (the gate where SR-210 ends and the Albion Basin Road, Alta's Summer Road, begins)"
-  },
-  "Catherine's Pass Trailhead": {
-   "lat": 40.5827632,
-   "lon": -111.6185409,
-   "source": "OpenStreetMap node 9008394642 (summer trailhead on the Albion Basin Road)"
-  },
-  "Grizzly Gulch trail start (SR-210)": {
-   "lat": 40.5918,
-   "lon": -111.63172,
-   "source": "OpenStreetMap node 2998828416 (where the Twin Lakes Pass Trail leaves SR-210, about 0.24 mi before the Summer Road gate)"
-  },
-  "Sunset Pass": {
-   "lat": 40.5777399,
-   "lon": -111.5968014,
-   "source": "OpenStreetMap node 6872788864 (10,417 ft)"
+  "Cameron Pass parking": {
+   "lat": 40.52047,
+   "lon": -105.89375,
+   "source": "OpenStreetMap node 1623239080 (amenity=parking beside Cameron Pass Parking Road FR 14.5)"
+  },
+  "South Diamond Peak": {
+   "lat": 40.5143,
+   "lon": -105.90401,
+   "source": "OpenStreetMap node 4341164394 (natural=peak, ele 3566)"
+  },
+  "North Diamond Peak": {
+   "lat": 40.52159,
+   "lon": -105.91087,
+   "source": "OpenStreetMap node 358911368 (natural=peak, ele 3613)"
+  },
+  "Zimmerman Lake parking": {
+   "lat": 40.53936,
+   "lon": -105.88242,
+   "source": "OpenStreetMap node 1215193859 (Zimmerman Lake parking)"
+  },
+  "Montgomery Pass Trail at Hwy 14": {
+   "lat": 40.54058,
+   "lon": -105.88229,
+   "source": "OpenStreetMap node 1206521838 (east end of way 104571847, Montgomery Pass Trail FR 986, at CO 14)"
+  },
+  "Montgomery Pass": {
+   "lat": 40.54266,
+   "lon": -105.90656,
+   "source": "OpenStreetMap node 1206523911 (mountain_pass, ele 3350)"
+  },
+  "Zimmerman Lake": {
+   "lat": 40.54149,
+   "lon": -105.86846,
+   "source": "OpenStreetMap way 54905477 (Zimmerman Lake), centroid"
+  },
+  "Michigan Ditch Trail at Cameron Pass": {
+   "lat": 40.5205,
+   "lon": -105.89249,
+   "source": "OpenStreetMap node 177245185 (north end of way 17068705, Michigan Ditch Trail, at CO 14 by Cameron Pass)"
+  },
+  "American Lakes": {
+   "lat": 40.48332,
+   "lon": -105.88116,
+   "source": "OpenStreetMap way 107362252 (American Lakes), centroid"
+  },
+  "Lake Agnes winter parking": {
+   "lat": 40.50479,
+   "lon": -105.91107,
+   "source": "OpenStreetMap node 13728782524 (amenity=parking at CO 14 / CR 62); matches Hiking Project's start coordinate for the Lake Agnes winter route (40.504773, -105.911058)"
+  },
+  "Nokhu Hut": {
+   "lat": 40.49306,
+   "lon": -105.90198,
+   "source": "OpenStreetMap way 1497750618 (Nokhu Hut, wilderness_hut), centroid"
+  },
+  "Lake Agnes": {
+   "lat": 40.48177,
+   "lon": -105.90321,
+   "source": "OpenStreetMap relation 3000629 (Lake Agnes), center"
+  },
+  "Nokhu Crags": {
+   "lat": 40.48526,
+   "lon": -105.89278,
+   "source": "OpenStreetMap node 2345568100 (natural=peak, ele 3805)"
+  },
+  "Braddock Peak": {
+   "lat": 40.48,
+   "lon": -105.91278,
+   "source": "OpenStreetMap node 358953163 (natural=peak, ele 3649)"
+  },
+  "Mount Mahler": {
+   "lat": 40.47167,
+   "lon": -105.90889,
+   "source": "OpenStreetMap node 358949509 (natural=peak, ele 3799)"
+  },
+  "Seven Utes pull-off": {
+   "lat": 40.50233,
+   "lon": -105.93225,
+   "source": "OpenStreetMap way 300935220 (amenity=parking, south side of CO 14), centroid"
+  },
+  "Seven Utes Mountain": {
+   "lat": 40.47832,
+   "lon": -105.93474,
+   "source": "OpenStreetMap node 358911602 (natural=peak, ele 3477)"
+  },
+  "Blue Lake Trailhead parking": {
+   "lat": 40.57963,
+   "lon": -105.85562,
+   "source": "OpenStreetMap way 227582049 (amenity=parking, north of CO 14, at the south end of way 427614376 Blue Lake Trail), centroid"
+  },
+  "Sawmill Creek Trail start": {
+   "lat": 40.57713,
+   "lon": -105.85801,
+   "source": "OpenStreetMap node 51153282 (south end of way 6154874, Sawmill Creek Trail FR 240)"
+  },
+  "Clark Peak": {
+   "lat": 40.60684,
+   "lon": -105.92998,
+   "source": "OpenStreetMap node 358911370 (natural=peak, ele 3947)"
+  },
+  "Walton Creek Trailhead": {
+   "lat": 40.38594,
+   "lon": -106.6807,
+   "source": "OpenStreetMap way 380292891 (amenity=parking, south side of US 40), centroid; matches Powder Project's Walton Peak trailhead coordinate (40.38543, -106.68077)"
+  },
+  "FR 302 top (North Walton Peak)": {
+   "lat": 40.36785,
+   "lon": -106.68976,
+   "source": "OpenStreetMap node 6226327874 (upper end of way 380293669, FR 302; USFS route 3C follows FR 302 to the top of North Walton Peak)"
+  },
+  "Walton Peak": {
+   "lat": 40.35443,
+   "lon": -106.69921,
+   "source": "OpenStreetMap node 358908182 (natural=peak, ele 3214)"
+  },
+  "Dumont parking": {
+   "lat": 40.38904,
+   "lon": -106.63568,
+   "source": "OpenStreetMap way 380293674 (amenity=parking, north side of US 40 at Mine Road FR 315), centroid; USFS winter map lists Dumont parking at 40°23'24\" N 106°38'06\" W"
+  },
+  "Old Rabbit Ears Pass": {
+   "lat": 40.39973,
+   "lon": -106.61802,
+   "source": "OpenStreetMap node 177240597 (mountain_pass, ele 2918)"
+  },
+  "Rabbit Ears Peak": {
+   "lat": 40.42707,
+   "lon": -106.61104,
+   "source": "OpenStreetMap node 358908085 (natural=peak, ele 3166)"
+  },
+  "Dry Lake parking": {
+   "lat": 40.53449,
+   "lon": -106.78494,
+   "source": "OpenStreetMap way 1433514745 (Dry Lake, amenity=parking, operator Forest Service), centroid; USFS winter map lists Dry Lake parking at 40°32'04\" N 106°47'06\" W"
+  },
+  "Buffalo Pass": {
+   "lat": 40.54423,
+   "lon": -106.68484,
+   "source": "OpenStreetMap node 10127984234 (natural=saddle, ele 3139)"
+  },
+  "Soda Mountain": {
+   "lat": 40.55164,
+   "lon": -106.71671,
+   "source": "OpenStreetMap node 358931446 (natural=peak, ele 3295)"
+  },
+  "Buffalo Mountain": {
+   "lat": 40.51276,
+   "lon": -106.73644,
+   "source": "OpenStreetMap node 358908009 (natural=peak, ele 3165)"
   }
  },
  "tours": [
   {
-   "id": "white-pine-lake",
-   "name": "White Pine Lake",
-   "from": "White Pine Trailhead",
+   "id": "montgomery-pass",
+   "name": "Montgomery Pass",
+   "from": "Montgomery Pass Trail at Hwy 14",
    "via": [],
-   "to": "White Pine Lake",
-   "uac": "White Pine to White Pine Lake",
-   "seen": {
-    "onx": [],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
-   "notes": [
-    {
-     "t": "UAC's route page names three paths this skin track passes under: Scotty's Bowl, the Birthday Chutes and the Tri-Chutes.",
-     "src": [
-      "uac-route"
-     ]
-    }
-   ],
-   "slides": [
-    {
-     "date": "2026-04-05",
-     "place": "Scotties Bowl",
-     "trigger": "Snowboarder",
-     "depth": "8\"",
-     "width": null,
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103772"
-    }
-   ],
-   "uac_match": "same"
-  },
-  {
-   "id": "white-baldy",
-   "name": "White Baldy",
-   "from": "White Pine Trailhead",
-   "via": [
-    "White Pine Lake"
-   ],
-   "to": "White Baldy",
-   "uac": "White Pine to White Pine Lake",
-   "seen": {
-    "onx": [
-     "White Baldy"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
-   "uac_match": "approach"
-  },
-  {
-   "id": "red-pine-lake",
-   "name": "Red Pine Lake",
-   "from": "White Pine Trailhead",
-   "via": [],
-   "to": "Red Pine Lake",
-   "uac": "White Pine to Red Pine Lake",
-   "seen": {
-    "onx": [],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
-   "slides": [
-    {
-     "date": "2026-04-05",
-     "place": "Upper Red Pine",
-     "trigger": "Natural",
-     "depth": null,
-     "width": null,
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103783"
-    }
-   ],
-   "uac_match": "same"
-  },
-  {
-   "id": "pfeifferhorn",
-   "name": "The Pfeifferhorn",
-   "from": "White Pine Trailhead",
-   "via": [
-    "Red Pine Lake"
-   ],
-   "to": "The Pfeifferhorn",
-   "uac": "White Pine to Red Pine Lake",
-   "seen": {
-    "onx": [
-     "Pfeifferhorn",
-     "North Face (approach)",
-     "Descent (Hogum Fork)"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
-   "notes": [
-    {
-     "t": "onX draws the descent down Hogum Fork, the drainage west of Red Pine; SGID maps HOGUM FORK as an avalanche path.",
-     "src": [
-      "onx",
-      "sgid"
-     ]
-    }
-   ],
-   "uac_match": "approach"
-  },
-  {
-   "id": "north-thunder",
-   "name": "North Thunder Mountain",
-   "from": "Lisa Falls parking",
-   "via": [],
-   "to": "North Thunder Mountain",
+   "to": "Montgomery Pass",
    "uac": null,
-   "seen": {
-    "onx": [
-     "North Thunder Mountain",
-     "Coalpit Headwall"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
-   "runs": [
-    {
-     "name": "Coalpit Headwall",
-     "lat": 40.54756,
-     "lon": -111.73294,
-     "src": "wbs-db",
-     "note": "onX labels it on this approach"
-    }
-   ]
-  },
-  {
-   "id": "af-twin-peaks",
-   "name": "American Fork Twin Peaks (west)",
-   "from": "Tanners Flat Campground",
-   "via": [],
-   "to": "American Fork Twin Peaks (west)",
-   "uac": null,
-   "seen": {
-    "onx": [
-     "American Fork Twin Peaks West"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC"
-  },
-  {
-   "id": "sunrise",
-   "name": "Sunrise Peak (O'Sullivan)",
-   "from": "White Pine Trailhead",
-   "via": [],
-   "to": "Sunrise Peak",
-   "uac": null,
-   "seen": {
-    "onx": [
-     "Sunrise / O'Sullivan & Dromedary"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC"
-  },
-  {
-   "id": "superior",
-   "name": "Mount Superior",
-   "from": "Cardiff Pass Trailhead",
-   "via": [],
-   "to": "Mount Superior",
-   "uac": "Alta to Superior",
-   "seen": {
-    "onx": [],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
-   "slides": [
-    {
-     "date": "2026-04-03",
-     "place": "Superior",
-     "trigger": "Natural",
-     "depth": null,
-     "width": "60'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103696"
-    },
-    {
-     "date": "2026-04-03",
-     "place": "Superior",
-     "trigger": "Skier",
-     "depth": "12\"",
-     "width": "30'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103701"
-    }
-   ],
-   "uac_match": "same"
-  },
-  {
-   "id": "flagstaff",
-   "name": "Flagstaff Mountain",
-   "from": "Cardiff Pass Trailhead",
-   "via": [],
-   "to": "Flagstaff Mountain",
-   "uac": "Alta to Flagstaff",
-   "seen": {
-    "onx": [],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
+   "seen": {},
+   "area": "Cameron Pass",
    "notes": [
     {
-     "t": "From Central Alta: west from the beacon checker, past the gun tower, along the power lines; where the Cardiff Pass track meets the south-facing Flagstaff Shoulder, switchback up the shoulder. The last few hundred feet are steeper. 1,630 ft and 0.8 mi to False Flagstaff, 1,960 ft and 1.1 mi to the real summit.",
+     "t": "CMC calls the Zimmerman Lake Trailhead the most direct and safest winter start; the Montgomery Pass Trail begins across the highway. About 4 miles round trip and 1,500 ft of gain, mostly on a skin track.",
      "src": [
-      "wbs:3155"
+      "cmc-monty"
      ]
     },
     {
-     "t": "The peak you see from the road is False Flagstaff; the real summit is 0.25 mi northwest and 300 ft higher. Car-to-car is under two hours.",
+     "t": "The left fork at the first junction (the Bowls Route to Montgomery Bowls) leads into avalanche terrain; CMC says it is not a safe route to the pass in avalanche season.",
      "src": [
-      "wbs:3155"
+      "cmc-monty"
      ]
     },
     {
-     "t": "Avoid getting pulled into the gullies on the south face: they narrow your options and add avalanche risk.",
+     "t": "Montgomery Bowl is wind loaded and lined with cornices; Montgomery Bowl North runs into a large slide path.",
      "src": [
-      "wbs:3155"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Flagstaff Face",
-     "lat": 40.5984,
-     "lon": -111.6412,
-     "src": "wbs-db"
-    },
-    {
-     "name": "Two Dogs (north side)",
-     "lat": 40.6,
-     "lon": -111.6422,
-     "src": "wbs:2604",
-     "difficulty": "advanced",
-     "slope": 32,
-     "aspect": "NE"
-    }
-   ],
-   "uac_match": "same"
-  },
-  {
-   "id": "cardiff-pass",
-   "name": "Cardiff Pass",
-   "from": "Cardiff Pass Trailhead",
-   "via": [],
-   "to": "Cardiff Pass",
-   "uac": "Alta to Cardiff Pass",
-   "seen": {
-    "onx": [
-     "PoleLine Pass / Cardiff Pass"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
-   "notes": [
-    {
-     "t": "WBSkiing's car-free loop: bus to Central Alta, skin to Cardiff Pass, ski Cardiff Fork down to the Cardiff Fork trailhead in Big Cottonwood, bus back.",
-     "src": [
-      "wbs:2645"
-     ]
-    }
-   ],
-   "slides": [
-    {
-     "date": "2026-04-03",
-     "place": "Cardiff Pass",
-     "trigger": "Skier",
-     "depth": "8\"",
-     "width": "25'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103695"
-    },
-    {
-     "date": "2026-04-08",
-     "place": "Cardiff Pass",
-     "trigger": "Natural",
-     "depth": null,
-     "width": "40'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103858"
-    },
-    {
-     "date": "2026-04-03",
-     "place": "Cardiff Bowl",
-     "trigger": "Skier",
-     "depth": "18\"",
-     "width": "70'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103726"
-    }
-   ],
-   "uac_match": "same"
-  },
-  {
-   "id": "monte-cristo",
-   "name": "Monte Cristo",
-   "from": "Cardiff Pass Trailhead",
-   "via": [
-    "Cardiff Pass"
-   ],
-   "to": "Monte Cristo",
-   "uac": "Alta to Cardiff Pass",
-   "seen": {
-    "onx": [
-     "Monte Cristo Approach",
-     "Monte Cristo Peak",
-     "Directisimo and MC Gully"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
-   "runs": [
-    {
-     "name": "Monte Cristo Directissimo",
-     "lat": 40.5868,
-     "lon": -111.67042,
-     "src": "wbs-db",
-     "note": "also called the Monte Cristo slide path"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2026-04-03",
-     "place": "Monte Cristo",
-     "trigger": "Unknown",
-     "depth": null,
-     "width": null,
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103765"
-    }
-   ],
-   "uac_match": "approach"
-  },
-  {
-   "id": "twin-lakes-pass",
-   "name": "Twin Lakes Pass (Grizzly Gulch)",
-   "from": "Grizzly Gulch trail start (SR-210)",
-   "via": [],
-   "to": "Twin Lakes Pass",
-   "uac": "Grizzly Gulch to Twin Lakes Pass",
-   "seen": {
-    "onx": [
-     "Grizzly Gulch to Twin Lakes Pass",
-     "Alta to Twin Lakes Pass",
-     "Fantasy Ridge Boot Pack",
-     "Stupid Chute"
-    ],
-    "reddit": [],
-    "whitecloud": [
-     "Grizzly Gulch"
-    ]
-   },
-   "area": "LCC",
-   "runs": [
-    {
-     "name": "Fantasy Ridge",
-     "lat": 40.5979,
-     "lon": -111.60831,
-     "src": "wbs-db",
-     "note": "onX: \"Fantasy Ridge Boot Pack\""
-    },
-    {
-     "name": "Stupid Chute",
-     "lat": 40.5886,
-     "lon": -111.6011,
-     "src": "wbs:2430",
-     "difficulty": "advanced",
-     "aspect": "N",
-     "ski_vert_ft": 300,
-     "note": "Brighton side, above Thousand Turns Gully; WBSkiing's way in is Brighton's Milly lift and a bootpack to Mount Millicent"
-    }
-   ],
-   "status": "alta-summer-road",
-   "uac_match": "same",
-   "line": {
-    "osm_way": [
-     296112249,
-     296112243,
-     1546367827,
-     296112244,
-     1192577921
-    ],
-    "coords": [
-     [
-      -111.63172,
-      40.5918
-     ],
-     [
-      -111.6318976,
-      40.5920174
-     ],
-     [
-      -111.6319052,
-      40.5920505
-     ],
-     [
-      -111.6318979,
-      40.5920812
-     ],
-     [
-      -111.6318306,
-      40.5921657
-     ],
-     [
-      -111.6317816,
-      40.5922244
-     ],
-     [
-      -111.6317541,
-      40.5922666
-     ],
-     [
-      -111.6317492,
-      40.5923234
-     ],
-     [
-      -111.6317551,
-      40.5923884
-     ],
-     [
-      -111.631778,
-      40.5925097
-     ],
-     [
-      -111.6317948,
-      40.5925607
-     ],
-     [
-      -111.6318088,
-      40.592589
-     ],
-     [
-      -111.6318425,
-      40.5926082
-     ],
-     [
-      -111.6318762,
-      40.5926168
-     ],
-     [
-      -111.6320474,
-      40.5926299
-     ],
-     [
-      -111.63221,
-      40.5926352
-     ],
-     [
-      -111.6323572,
-      40.5926546
-     ],
-     [
-      -111.6326021,
-      40.5926935
-     ],
-     [
-      -111.6327021,
-      40.5927082
-     ],
-     [
-      -111.6327683,
-      40.5927229
-     ],
-     [
-      -111.6328104,
-      40.5927423
-     ],
-     [
-      -111.6328406,
-      40.5927731
-     ],
-     [
-      -111.6328725,
-      40.5928355
-     ],
-     [
-      -111.6329018,
-      40.5928998
-     ],
-     [
-      -111.6329252,
-      40.592922
-     ],
-     [
-      -111.6330098,
-      40.5929815
-     ],
-     [
-      -111.6330615,
-      40.5930171
-     ],
-     [
-      -111.6330746,
-      40.5930433
-     ],
-     [
-      -111.6330827,
-      40.5930689
-     ],
-     [
-      -111.6330846,
-      40.5931016
-     ],
-     [
-      -111.6330821,
-      40.5931436
-     ],
-     [
-      -111.6330699,
-      40.59319
-     ],
-     [
-      -111.6330593,
-      40.5932423
-     ],
-     [
-      -111.6330552,
-      40.5932812
-     ],
-     [
-      -111.6330618,
-      40.5933072
-     ],
-     [
-      -111.6331,
-      40.5933445
-     ],
-     [
-      -111.6329141,
-      40.593442
-     ],
-     [
-      -111.6326177,
-      40.5935664
-     ],
-     [
-      -111.6325115,
-      40.5936135
-     ],
-     [
-      -111.6323492,
-      40.5936735
-     ],
-     [
-      -111.6322277,
-      40.5936995
-     ],
-     [
-      -111.6320994,
-      40.5937121
-     ],
-     [
-      -111.6319363,
-      40.5937472
-     ],
-     [
-      -111.6318024,
-      40.5937742
-     ],
-     [
-      -111.6317583,
-      40.5937917
-     ],
-     [
-      -111.6317103,
-      40.593811
-     ],
-     [
-      -111.6316614,
-      40.5938531
-     ],
-     [
-      -111.6316161,
-      40.593916
-     ],
-     [
-      -111.6315954,
-      40.5939945
-     ],
-     [
-      -111.6315801,
-      40.5940743
-     ],
-     [
-      -111.6315613,
-      40.5941404
-     ],
-     [
-      -111.6315285,
-      40.5941681
-     ],
-     [
-      -111.6315061,
-      40.5941808
-     ],
-     [
-      -111.6314862,
-      40.594183
-     ],
-     [
-      -111.6314473,
-      40.5941823
-     ],
-     [
-      -111.6313943,
-      40.5941588
-     ],
-     [
-      -111.6313696,
-      40.5941534
-     ],
-     [
-      -111.6313348,
-      40.5941455
-     ],
-     [
-      -111.6312718,
-      40.5941348
-     ],
-     [
-      -111.6311974,
-      40.5941374
-     ],
-     [
-      -111.6311408,
-      40.5941374
-     ],
-     [
-      -111.6310933,
-      40.5941277
-     ],
-     [
-      -111.6310528,
-      40.5941127
-     ],
-     [
-      -111.6309836,
-      40.5940913
-     ],
-     [
-      -111.6308984,
-      40.5940551
-     ],
-     [
-      -111.6307615,
-      40.5939983
-     ],
-     [
-      -111.6306742,
-      40.5939791
-     ],
-     [
-      -111.6305175,
-      40.5939485
-     ],
-     [
-      -111.630382,
-      40.5939327
-     ],
-     [
-      -111.6301893,
-      40.5939348
-     ],
-     [
-      -111.630039,
-      40.5939314
-     ],
-     [
-      -111.6299518,
-      40.5939333
-     ],
-     [
-      -111.6298858,
-      40.5939406
-     ],
-     [
-      -111.6297688,
-      40.5939786
-     ],
-     [
-      -111.6296749,
-      40.5940286
-     ],
-     [
-      -111.6296299,
-      40.5940438
-     ],
-     [
-      -111.6295919,
-      40.5940509
-     ],
-     [
-      -111.6294655,
-      40.5940681
-     ],
-     [
-      -111.6294256,
-      40.594074
-     ],
-     [
-      -111.6293515,
-      40.5940853
-     ],
-     [
-      -111.629285,
-      40.5940894
-     ],
-     [
-      -111.6292167,
-      40.5940895
-     ],
-     [
-      -111.6291226,
-      40.5940748
-     ],
-     [
-      -111.6290447,
-      40.5940704
-     ],
-     [
-      -111.6289598,
-      40.5940741
-     ],
-     [
-      -111.6288619,
-      40.5940703
-     ],
-     [
-      -111.6288186,
-      40.5940682
-     ],
-     [
-      -111.6287551,
-      40.5940651
-     ],
-     [
-      -111.6286197,
-      40.5940466
-     ],
-     [
-      -111.6285375,
-      40.5940221
-     ],
-     [
-      -111.6284901,
-      40.5940078
-     ],
-     [
-      -111.6283952,
-      40.5939844
-     ],
-     [
-      -111.6283248,
-      40.5939767
-     ],
-     [
-      -111.6282721,
-      40.5939771
-     ],
-     [
-      -111.6281458,
-      40.5939895
-     ],
-     [
-      -111.628,
-      40.5940216
-     ],
-     [
-      -111.6279514,
-      40.5940357
-     ],
-     [
-      -111.627924,
-      40.5940473
-     ],
-     [
-      -111.6278217,
-      40.594062
-     ],
-     [
-      -111.6277356,
-      40.5940746
-     ],
-     [
-      -111.6276781,
-      40.5940831
-     ],
-     [
-      -111.6275774,
-      40.5940918
-     ],
-     [
-      -111.6275282,
-      40.594096
-     ],
-     [
-      -111.6274801,
-      40.5941002
-     ],
-     [
-      -111.6273388,
-      40.5941172
-     ],
-     [
-      -111.6272684,
-      40.5941353
-     ],
-     [
-      -111.6271838,
-      40.5941695
-     ],
-     [
-      -111.6270749,
-      40.5942057
-     ],
-     [
-      -111.6270089,
-      40.5942218
-     ],
-     [
-      -111.6269235,
-      40.5942339
-     ],
-     [
-      -111.6267561,
-      40.5942527
-     ],
-     [
-      -111.6265632,
-      40.5942576
-     ],
-     [
-      -111.6265028,
-      40.5942601
-     ],
-     [
-      -111.6264281,
-      40.5942706
-     ],
-     [
-      -111.6263393,
-      40.5943025
-     ],
-     [
-      -111.6262486,
-      40.5943459
-     ],
-     [
-      -111.6261724,
-      40.5943785
-     ],
-     [
-      -111.6261252,
-      40.5943875
-     ],
-     [
-      -111.6260798,
-      40.5943872
-     ],
-     [
-      -111.625996,
-      40.5943758
-     ],
-     [
-      -111.6259249,
-      40.5943665
-     ],
-     [
-      -111.6258751,
-      40.5943746
-     ],
-     [
-      -111.6258285,
-      40.5943936
-     ],
-     [
-      -111.6257602,
-      40.5944289
-     ],
-     [
-      -111.6257145,
-      40.5944611
-     ],
-     [
-      -111.6256406,
-      40.5944933
-     ],
-     [
-      -111.6255104,
-      40.5945469
-     ],
-     [
-      -111.6253845,
-      40.5945924
-     ],
-     [
-      -111.6252564,
-      40.5946663
-     ],
-     [
-      -111.6251527,
-      40.5947257
-     ],
-     [
-      -111.6251073,
-      40.5947528
-     ],
-     [
-      -111.6250555,
-      40.5947747
-     ],
-     [
-      -111.6249909,
-      40.5947783
-     ],
-     [
-      -111.6249512,
-      40.5947652
-     ],
-     [
-      -111.6248957,
-      40.5947315
-     ],
-     [
-      -111.6248243,
-      40.5946977
-     ],
-     [
-      -111.624738,
-      40.5946812
-     ],
-     [
-      -111.6246233,
-      40.5946784
-     ],
-     [
-      -111.6245475,
-      40.5946943
-     ],
-     [
-      -111.6244493,
-      40.594737
-     ],
-     [
-      -111.624237,
-      40.5948503
-     ],
-     [
-      -111.6240851,
-      40.5949046
-     ],
-     [
-      -111.6240014,
-      40.5949279
-     ],
-     [
-      -111.6239301,
-      40.5949459
-     ],
-     [
-      -111.6238442,
-      40.5950034
-     ],
-     [
-      -111.6236935,
-      40.5951157
-     ],
-     [
-      -111.6235502,
-      40.5952216
-     ],
-     [
-      -111.6234726,
-      40.5952777
-     ],
-     [
-      -111.6234251,
-      40.5953015
-     ],
-     [
-      -111.6233548,
-      40.5953114
-     ],
-     [
-      -111.6232959,
-      40.5953108
-     ],
-     [
-      -111.6232211,
-      40.5952887
-     ],
-     [
-      -111.6231211,
-      40.5952552
-     ],
-     [
-      -111.6230332,
-      40.5952465
-     ],
-     [
-      -111.6229596,
-      40.5952486
-     ],
-     [
-      -111.6228937,
-      40.5952661
-     ],
-     [
-      -111.6228214,
-      40.5953004
-     ],
-     [
-      -111.6227615,
-      40.5953401
-     ],
-     [
-      -111.6227055,
-      40.5953926
-     ],
-     [
-      -111.6226672,
-      40.5954503
-     ],
-     [
-      -111.622613,
-      40.5955537
-     ],
-     [
-      -111.6225719,
-      40.5956101
-     ],
-     [
-      -111.6225389,
-      40.5956387
-     ],
-     [
-      -111.6224954,
-      40.5956673
-     ],
-     [
-      -111.6224258,
-      40.5957004
-     ],
-     [
-      -111.6223481,
-      40.5957132
-     ],
-     [
-      -111.6222474,
-      40.5957287
-     ],
-     [
-      -111.6221345,
-      40.5957597
-     ],
-     [
-      -111.6220609,
-      40.5957947
-     ],
-     [
-      -111.6219927,
-      40.5958382
-     ],
-     [
-      -111.6219211,
-      40.595883
-     ],
-     [
-      -111.6218521,
-      40.5959323
-     ],
-     [
-      -111.6218027,
-      40.5959424
-     ],
-     [
-      -111.6217472,
-      40.5959452
-     ],
-     [
-      -111.6216754,
-      40.5959438
-     ],
-     [
-      -111.6215859,
-      40.5959411
-     ],
-     [
-      -111.6214989,
-      40.5959464
-     ],
-     [
-      -111.6214087,
-      40.595962
-     ],
-     [
-      -111.6210088,
-      40.5960542
-     ],
-     [
-      -111.6209256,
-      40.5960766
-     ],
-     [
-      -111.6208425,
-      40.596107
-     ],
-     [
-      -111.6208009,
-      40.5961269
-     ],
-     [
-      -111.6207524,
-      40.596148
-     ],
-     [
-      -111.6206764,
-      40.5961501
-     ],
-     [
-      -111.6205746,
-      40.5961467
-     ],
-     [
-      -111.620464,
-      40.5961528
-     ],
-     [
-      -111.6203634,
-      40.5961588
-     ],
-     [
-      -111.6202432,
-      40.5961769
-     ],
-     [
-      -111.6201484,
-      40.5961893
-     ],
-     [
-      -111.6200395,
-      40.5961909
-     ],
-     [
-      -111.6199383,
-      40.5961899
-     ],
-     [
-      -111.6198106,
-      40.5962024
-     ],
-     [
-      -111.619653,
-      40.5962269
-     ],
-     [
-      -111.6195167,
-      40.5962607
-     ],
-     [
-      -111.6193279,
-      40.5963301
-     ],
-     [
-      -111.6192487,
-      40.5963531
-     ],
-     [
-      -111.6191695,
-      40.5963681
-     ],
-     [
-      -111.6191156,
-      40.5963735
-     ],
-     [
-      -111.6190653,
-      40.5963641
-     ],
-     [
-      -111.6190233,
-      40.5963346
-     ],
-     [
-      -111.6189909,
-      40.5962698
-     ],
-     [
-      -111.6189729,
-      40.5962227
-     ],
-     [
-      -111.6189443,
-      40.5961783
-     ],
-     [
-      -111.6189192,
-      40.5961337
-     ],
-     [
-      -111.6188853,
-      40.5960825
-     ],
-     [
-      -111.6188455,
-      40.5960458
-     ],
-     [
-      -111.6187101,
-      40.5959473
-     ],
-     [
-      -111.6185782,
-      40.5958398
-     ],
-     [
-      -111.6184724,
-      40.5957706
-     ],
-     [
-      -111.618402,
-      40.5957095
-     ],
-     [
-      -111.618388,
-      40.5956674
-     ],
-     [
-      -111.6183845,
-      40.5956226
-     ],
-     [
-      -111.6184046,
-      40.5955897
-     ],
-     [
-      -111.6184423,
-      40.5955554
-     ],
-     [
-      -111.6184964,
-      40.5955299
-     ],
-     [
-      -111.6185575,
-      40.5955017
-     ],
-     [
-      -111.6186153,
-      40.5954676
-     ],
-     [
-      -111.6186465,
-      40.5954215
-     ],
-     [
-      -111.6186721,
-      40.5953594
-     ],
-     [
-      -111.6186889,
-      40.5952542
-     ],
-     [
-      -111.6186968,
-      40.5951451
-     ],
-     [
-      -111.618699,
-      40.5950945
-     ],
-     [
-      -111.6186888,
-      40.5950534
-     ],
-     [
-      -111.6186626,
-      40.5950136
-     ],
-     [
-      -111.6185995,
-      40.5949616
-     ],
-     [
-      -111.6185382,
-      40.5949366
-     ],
-     [
-      -111.6184829,
-      40.5949022
-     ],
-     [
-      -111.6184417,
-      40.5948705
-     ],
-     [
-      -111.6183771,
-      40.5947937
-     ],
-     [
-      -111.6183151,
-      40.5947489
-     ],
-     [
-      -111.6182692,
-      40.5947189
-     ],
-     [
-      -111.6182242,
-      40.5947037
-     ],
-     [
-      -111.6181584,
-      40.5946938
-     ],
-     [
-      -111.6180441,
-      40.5946925
-     ],
-     [
-      -111.6179514,
-      40.5947046
-     ],
-     [
-      -111.6178272,
-      40.5947352
-     ],
-     [
-      -111.6176506,
-      40.5947847
-     ],
-     [
-      -111.617521,
-      40.5948318
-     ],
-     [
-      -111.6174157,
-      40.5948499
-     ],
-     [
-      -111.6173534,
-      40.59486
-     ],
-     [
-      -111.6173002,
-      40.5948611
-     ],
-     [
-      -111.6172438,
-      40.5948555
-     ],
-     [
-      -111.6171448,
-      40.5948125
-     ],
-     [
-      -111.6170262,
-      40.5947548
-     ],
-     [
-      -111.6169364,
-      40.594697
-     ],
-     [
-      -111.6167969,
-      40.5946079
-     ],
-     [
-      -111.6166791,
-      40.5945375
-     ],
-     [
-      -111.6165916,
-      40.5944575
-     ],
-     [
-      -111.6165603,
-      40.5944201
-     ],
-     [
-      -111.6164227,
-      40.5943545
-     ],
-     [
-      -111.6163542,
-      40.5943133
-     ],
-     [
-      -111.6163069,
-      40.5942693
-     ],
-     [
-      -111.6162269,
-      40.5942222
-     ],
-     [
-      -111.6161699,
-      40.5941891
-     ],
-     [
-      -111.6161196,
-      40.5941719
-     ],
-     [
-      -111.6160621,
-      40.594168
-     ],
-     [
-      -111.6159954,
-      40.5941665
-     ],
-     [
-      -111.6158879,
-      40.5941746
-     ],
-     [
-      -111.6157973,
-      40.5941799
-     ],
-     [
-      -111.6157473,
-      40.5941743
-     ],
-     [
-      -111.6156818,
-      40.5941708
-     ],
-     [
-      -111.6156033,
-      40.5941889
-     ],
-     [
-      -111.6155477,
-      40.5942079
-     ],
-     [
-      -111.6155107,
-      40.5942295
-     ],
-     [
-      -111.6154952,
-      40.5942512
-     ],
-     [
-      -111.6154796,
-      40.5942945
-     ],
-     [
-      -111.6154862,
-      40.5943271
-     ],
-     [
-      -111.6155052,
-      40.5943655
-     ],
-     [
-      -111.615535,
-      40.5943982
-     ],
-     [
-      -111.6155971,
-      40.5944309
-     ],
-     [
-      -111.6156826,
-      40.5944686
-     ],
-     [
-      -111.6157526,
-      40.5945168
-     ],
-     [
-      -111.6158135,
-      40.5945712
-     ],
-     [
-      -111.6158389,
-      40.5946139
-     ],
-     [
-      -111.6158463,
-      40.5946476
-     ],
-     [
-      -111.6158322,
-      40.5946812
-     ],
-     [
-      -111.6157946,
-      40.5947322
-     ],
-     [
-      -111.6157533,
-      40.5947686
-     ],
-     [
-      -111.615717,
-      40.5948109
-     ],
-     [
-      -111.6156906,
-      40.5948792
-     ],
-     [
-      -111.6156773,
-      40.5949038
-     ],
-     [
-      -111.6156567,
-      40.5949446
-     ],
-     [
-      -111.6156189,
-      40.5949855
-     ],
-     [
-      -111.6155573,
-      40.5950195
-     ],
-     [
-      -111.6155049,
-      40.5950393
-     ],
-     [
-      -111.6154371,
-      40.5950487
-     ],
-     [
-      -111.6153709,
-      40.5950429
-     ],
-     [
-      -111.6152707,
-      40.5950101
-     ],
-     [
-      -111.6151644,
-      40.5949469
-     ],
-     [
-      -111.6151259,
-      40.5949247
-     ],
-     [
-      -111.615089,
-      40.5948931
-     ],
-     [
-      -111.6150612,
-      40.5948428
-     ],
-     [
-      -111.6150443,
-      40.5947995
-     ],
-     [
-      -111.6150196,
-      40.5947434
-     ],
-     [
-      -111.6149888,
-      40.5946989
-     ],
-     [
-      -111.6149411,
-      40.5946522
-     ],
-     [
-      -111.6148332,
-      40.5945878
-     ],
-     [
-      -111.6147038,
-      40.5945235
-     ],
-     [
-      -111.6145308,
-      40.5944572
-     ],
-     [
-      -111.6144209,
-      40.5943798
-     ],
-     [
-      -111.614335,
-      40.5943187
-     ],
-     [
-      -111.6142036,
-      40.5942942
-     ],
-     [
-      -111.6140185,
-      40.5943207
-     ],
-     [
-      -111.6138335,
-      40.594335
-     ],
-     [
-      -111.6137262,
-      40.5943574
-     ],
-     [
-      -111.6136511,
-      40.5943451
-     ],
-     [
-      -111.6135277,
-      40.5942535
-     ],
-     [
-      -111.6134633,
-      40.594227
-     ],
-     [
-      -111.6131629,
-      40.5941863
-     ],
-     [
-      -111.6129805,
-      40.5941252
-     ],
-     [
-      -111.6128786,
-      40.5940844
-     ],
-     [
-      -111.6127311,
-      40.5940804
-     ],
-     [
-      -111.6125782,
-      40.5941292
-     ],
-     [
-      -111.6124387,
-      40.5942107
-     ],
-     [
-      -111.6123502,
-      40.5943207
-     ],
-     [
-      -111.612259,
-      40.5944042
-     ],
-     [
-      -111.6121678,
-      40.5944735
-     ],
-     [
-      -111.6121251,
-      40.594507
-     ],
-     [
-      -111.612082,
-      40.5945101
-     ],
-     [
-      -111.6120295,
-      40.5944984
-     ],
-     [
-      -111.6119349,
-      40.5944569
-     ],
-     [
-      -111.6118337,
-      40.5944129
-     ],
-     [
-      -111.611744,
-      40.5943879
-     ],
-     [
-      -111.6115375,
-      40.5944022
-     ],
-     [
-      -111.6113605,
-      40.5944225
-     ],
-     [
-      -111.6112049,
-      40.5944714
-     ],
-     [
-      -111.6111477,
-      40.5945045
-     ],
-     [
-      -111.6110976,
-      40.594559
-     ],
-     [
-      -111.6110976,
-      40.5946853
-     ],
-     [
-      -111.611103,
-      40.5947851
-     ],
-     [
-      -111.6111142,
-      40.5948782
-     ],
-     [
-      -111.6110825,
-      40.5949226
-     ],
-     [
-      -111.6110542,
-      40.5949376
-     ],
-     [
-      -111.6110171,
-      40.59495
-     ],
-     [
-      -111.6109018,
-      40.5949785
-     ],
-     [
-      -111.6107355,
-      40.595005
-     ],
-     [
-      -111.6106041,
-      40.5950193
-     ],
-     [
-      -111.6105468,
-      40.5950149
-     ],
-     [
-      -111.6104995,
-      40.5949887
-     ],
-     [
-      -111.6103895,
-      40.5949012
-     ],
-     [
-      -111.6103022,
-      40.5948445
-     ],
-     [
-      -111.610144,
-      40.5947779
-     ],
-     [
-      -111.6099507,
-      40.5946961
-     ],
-     [
-      -111.6098602,
-      40.5946559
-     ],
-     [
-      -111.6097941,
-      40.5946222
-     ],
-     [
-      -111.6097491,
-      40.594596
-     ],
-     [
-      -111.6097097,
-      40.5945651
-     ],
-     [
-      -111.6096224,
-      40.594493
-     ],
-     [
-      -111.6095901,
-      40.5944758
-     ],
-     [
-      -111.6095598,
-      40.5944681
-     ],
-     [
-      -111.6095322,
-      40.5944645
-     ],
-     [
-      -111.6095065,
-      40.594467
-     ],
-     [
-      -111.6094782,
-      40.5944735
-     ],
-     [
-      -111.6094228,
-      40.5945081
-     ],
-     [
-      -111.609369,
-      40.5945356
-     ],
-     [
-      -111.60932,
-      40.5945488
-     ],
-     [
-      -111.6092663,
-      40.5945579
-     ],
-     [
-      -111.6092007,
-      40.5945612
-     ],
-     [
-      -111.6091739,
-      40.5945606
-     ],
-     [
-      -111.6091518,
-      40.5945574
-     ]
-    ],
-    "retrieved": "2026-11-14"
-   },
-   "notes": [
-    {
-     "t": "The line follows the Twin Lakes Pass Trail up Grizzly Gulch, partly on the old Michigan City Road, from SR-210 to the pass. Skin tracks over snow can stray from the summer line.",
-     "src": [
-      "osm"
-     ]
-    },
-    {
-     "t": "Most of the way up Grizzly Gulch is inside Alta Ski Area's mapped boundary, so Alta's uphill rules apply.",
-     "src": [
-      "osm"
+      "frsm-cpn"
      ]
     }
    ]
   },
   {
-   "id": "patsy-marley",
-   "name": "Patsy Marley",
-   "from": "Albion Base Trailhead",
+   "id": "south-diamond",
+   "name": "South Diamond Peak",
+   "from": "Cameron Pass parking",
    "via": [],
-   "to": "Patsy Marley Peak",
-   "uac": "Grizzly Gulch to Patsy Marley",
-   "seen": {
-    "onx": [
-     "Twin Lakes Pass to Patsy Marley",
-     "Microwave"
-    ],
-    "reddit": [],
-    "whitecloud": [
-     "Grizzly Gulch"
-    ]
-   },
-   "area": "LCC",
-   "runs": [
-    {
-     "name": "Microwave",
-     "lat": 40.58785,
-     "lon": -111.61264,
-     "src": "pp:7001885",
-     "difficulty": "intermediate",
-     "ski_vert_ft": 1282,
-     "note": "Powder Project: 0.5 mi, 1,282 ft; WBSkiing notes some call this run \"Patsey Marley\""
-    }
-   ],
-   "slides": [
-    {
-     "date": "2026-04-03",
-     "place": "Patsy Trees",
-     "trigger": "Skier",
-     "depth": "16\"",
-     "width": "40'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103704"
-    },
-    {
-     "date": "2026-04-27",
-     "place": "Patsy Trees",
-     "trigger": "Skier",
-     "depth": "14\"",
-     "width": "20'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:104138"
-    }
-   ],
-   "status": "alta-uphill",
-   "uac_match": "same"
-  },
-  {
-   "id": "tuscarora",
-   "name": "Mount Tuscarora",
-   "from": "Albion Base Trailhead",
-   "via": [],
-   "to": "Mount Tuscarora",
+   "to": "South Diamond Peak",
    "uac": null,
-   "seen": {
-    "onx": [
-     "Mount Tuscarora via Grizzly Gulch"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
-   "status": "alta-uphill"
-  },
-  {
-   "id": "wolverine",
-   "name": "Mount Wolverine",
-   "from": "Albion Base Trailhead",
-   "via": [],
-   "to": "Mount Wolverine",
-   "uac": null,
-   "seen": {
-    "onx": [
-     "Wolverine Bowl",
-     "Tips and Tails",
-     "Tuscarora"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
-   "runs": [
-    {
-     "name": "Tips & Tails",
-     "lat": 40.5866,
-     "lon": -111.6079,
-     "src": "wbs:2449",
-     "difficulty": "extreme",
-     "slope": 48,
-     "aspect": "NE",
-     "note": "45–50° depending on the snowpack; on the cirque rim past The Huge Chute, which often carries a big cornice"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2026-04-03",
-     "place": "Wolverine Cirque",
-     "trigger": "Skier",
-     "depth": "16\"",
-     "width": "200'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103711"
-    },
-    {
-     "date": "2026-04-03",
-     "place": "Wolverine Cirque",
-     "trigger": "Skier",
-     "depth": "10\"",
-     "width": "200'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103728"
-    },
-    {
-     "date": "2026-04-07",
-     "place": "Wolverine Cirque",
-     "trigger": "Skier",
-     "depth": "6\"",
-     "width": "40'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103820"
-    },
-    {
-     "date": "2026-04-27",
-     "place": "Wolverine Cirque",
-     "trigger": "Skier",
-     "depth": "12\"",
-     "width": "60'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:104146"
-    }
-   ],
-   "status": "alta-uphill"
-  },
-  {
-   "id": "catherine-pass",
-   "name": "Catherine Pass (Summer Road)",
-   "from": "Summer Road gate",
-   "via": [
-    "Catherine's Pass Trailhead"
-   ],
-   "to": "Catherine Pass",
-   "uac": null,
-   "seen": {
-    "onx": [
-     "Catherine Pass",
-     "Dog Lake Chutes (label half hidden: \"Do… Chutes\")"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "area": "LCC",
-   "runs": [
-    {
-     "name": "Dog Lake Chutes",
-     "lat": 40.58508,
-     "lon": -111.5877,
-     "src": "wbs:2307",
-     "difficulty": "advanced",
-     "slope": 38,
-     "aspect": "E",
-     "ski_vert_ft": 400,
-     "note": "three east-facing chutes, 35–40°, west of Dog Lake (Brighton side); no rocks or cliffs below"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2026-04-28",
-     "place": "Catherine's Pass",
-     "trigger": "Skier",
-     "depth": null,
-     "width": "20'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:104161"
-    },
-    {
-     "date": "2026-04-28",
-     "place": "Dog Lake area",
-     "trigger": "Skier",
-     "depth": "13\"",
-     "width": "125'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:104160"
-    }
-   ],
-   "status": "alta-summer-road",
-   "line": {
-    "osm_way": [
-     10133310,
-     444992952,
-     444992953,
-     1192568590,
-     1192568591,
-     295763657
-    ],
-    "coords": [
-     [
-      -111.6272553,
-      40.5919027
-     ],
-     [
-      -111.6271552,
-      40.5918697
-     ],
-     [
-      -111.6270099,
-      40.5918212
-     ],
-     [
-      -111.6264381,
-      40.5916071
-     ],
-     [
-      -111.6257789,
-      40.5913408
-     ],
-     [
-      -111.625459,
-      40.5912084
-     ],
-     [
-      -111.6252854,
-      40.5911198
-     ],
-     [
-      -111.6251607,
-      40.591047
-     ],
-     [
-      -111.6250312,
-      40.5909523
-     ],
-     [
-      -111.6248944,
-      40.5908489
-     ],
-     [
-      -111.6243902,
-      40.5904151
-     ],
-     [
-      -111.6242239,
-      40.5902801
-     ],
-     [
-      -111.6241092,
-      40.5901742
-     ],
-     [
-      -111.6239456,
-      40.5900011
-     ],
-     [
-      -111.6238859,
-      40.5899181
-     ],
-     [
-      -111.6236137,
-      40.5895382
-     ],
-     [
-      -111.6234749,
-      40.5893804
-     ],
-     [
-      -111.6233428,
-      40.5892398
-     ],
-     [
-      -111.6228767,
-      40.5887678
-     ],
-     [
-      -111.6227426,
-      40.5886384
-     ],
-     [
-      -111.6223148,
-      40.5882387
-     ],
-     [
-      -111.6220681,
-      40.58795
-     ],
-     [
-      -111.6219829,
-      40.5878634
-     ],
-     [
-      -111.6219212,
-      40.5878094
-     ],
-     [
-      -111.6218622,
-      40.5877814
-     ],
-     [
-      -111.6217797,
-      40.5877651
-     ],
-     [
-      -111.6217053,
-      40.5877641
-     ],
-     [
-      -111.6216188,
-      40.5877717
-     ],
-     [
-      -111.6215263,
-      40.5877952
-     ],
-     [
-      -111.6214632,
-      40.5878308
-     ],
-     [
-      -111.6214196,
-      40.5878797
-     ],
-     [
-      -111.6213921,
-      40.5879352
-     ],
-     [
-      -111.6213875,
-      40.5879927
-     ],
-     [
-      -111.6214056,
-      40.5880421
-     ],
-     [
-      -111.6214431,
-      40.5881251
-     ],
-     [
-      -111.621592,
-      40.5883777
-     ],
-     [
-      -111.6218193,
-      40.5887275
-     ],
-     [
-      -111.6219259,
-      40.5888762
-     ],
-     [
-      -111.6219997,
-      40.5889597
-     ],
-     [
-      -111.6222712,
-      40.5892398
-     ],
-     [
-      -111.6223611,
-      40.5893462
-     ],
-     [
-      -111.6224322,
-      40.589444
-     ],
-     [
-      -111.6224979,
-      40.5895652
-     ],
-     [
-      -111.6227045,
-      40.5900343
-     ],
-     [
-      -111.6230853,
-      40.5909386
-     ],
-     [
-      -111.6231363,
-      40.5911993
-     ],
-     [
-      -111.6231631,
-      40.591684
-     ],
-     [
-      -111.6231873,
-      40.591796
-     ],
-     [
-      -111.6232356,
-      40.591901
-     ],
-     [
-      -111.6232463,
-      40.5919244
-     ],
-     [
-      -111.6233321,
-      40.5920547
-     ],
-     [
-      -111.6234402,
-      40.5921582
-     ],
-     [
-      -111.6236486,
-      40.592293
-     ],
-     [
-      -111.6239892,
-      40.5924683
-     ],
-     [
-      -111.6243031,
-      40.5925985
-     ],
-     [
-      -111.6244667,
-      40.5926698
-     ],
-     [
-      -111.6245713,
-      40.5927615
-     ],
-     [
-      -111.6246008,
-      40.5928511
-     ],
-     [
-      -111.6246088,
-      40.5929448
-     ],
-     [
-      -111.6245525,
-      40.5930324
-     ],
-     [
-      -111.6244696,
-      40.5930776
-     ],
-     [
-      -111.6244372,
-      40.5930955
-     ],
-     [
-      -111.6243168,
-      40.5931193
-     ],
-     [
-      -111.624228,
-      40.5931057
-     ],
-     [
-      -111.6240751,
-      40.5930344
-     ],
-     [
-      -111.6238229,
-      40.5928959
-     ],
-     [
-      -111.623773,
-      40.592872
-     ],
-     [
-      -111.6233643,
-      40.5926759
-     ],
-     [
-      -111.6231088,
-      40.5925354
-     ],
-     [
-      -111.6225865,
-      40.592183
-     ],
-     [
-      -111.6224577,
-      40.5920832
-     ],
-     [
-      -111.6222619,
-      40.5918877
-     ],
-     [
-      -111.6220738,
-      40.5916711
-     ],
-     [
-      -111.6214623,
-      40.5909475
-     ],
-     [
-      -111.6213339,
-      40.5908082
-     ],
-     [
-      -111.6211434,
-      40.5906534
-     ],
-     [
-      -111.6210122,
-      40.5905656
-     ],
-     [
-      -111.6207953,
-      40.5904204
-     ],
-     [
-      -111.6202322,
-      40.5900758
-     ],
-     [
-      -111.6197803,
-      40.5897992
-     ],
-     [
-      -111.6190319,
-      40.5893361
-     ],
-     [
-      -111.6188367,
-      40.5891889
-     ],
-     [
-      -111.6186877,
-      40.5890643
-     ],
-     [
-      -111.6186597,
-      40.5890402
-     ],
-     [
-      -111.6176885,
-      40.5880054
-     ],
-     [
-      -111.6174836,
-      40.587839
-     ],
-     [
-      -111.6155866,
-      40.5862981
-     ],
-     [
-      -111.6154712,
-      40.5861881
-     ],
-     [
-      -111.6154072,
-      40.5860723
-     ],
-     [
-      -111.6152432,
-      40.5854364
-     ],
-     [
-      -111.6149562,
-      40.5848335
-     ],
-     [
-      -111.6149187,
-      40.5847174
-     ],
-     [
-      -111.6149268,
-      40.5845409
-     ],
-     [
-      -111.6149608,
-      40.5843606
-     ],
-     [
-      -111.6149931,
-      40.5842541
-     ],
-     [
-      -111.6150353,
-      40.5841573
-     ],
-     [
-      -111.6150792,
-      40.5840872
-     ],
-     [
-      -111.6151573,
-      40.5839896
-     ],
-     [
-      -111.615254,
-      40.5839107
-     ],
-     [
-      -111.6153961,
-      40.5838292
-     ],
-     [
-      -111.615596,
-      40.583736
-     ],
-     [
-      -111.6157984,
-      40.583652
-     ],
-     [
-      -111.6160694,
-      40.5835257
-     ],
-     [
-      -111.6163188,
-      40.5833791
-     ],
-     [
-      -111.6165644,
-      40.583219
-     ],
-     [
-      -111.6166782,
-      40.5831448
-     ],
-     [
-      -111.6168177,
-      40.5830592
-     ],
-     [
-      -111.6169974,
-      40.5829737
-     ],
-     [
-      -111.6171422,
-      40.5829411
-     ],
-     [
-      -111.6172871,
-      40.5829207
-     ],
-     [
-      -111.6174239,
-      40.5829126
-     ],
-     [
-      -111.6176775,
-      40.5829264
-     ],
-     [
-      -111.617893,
-      40.5829321
-     ],
-     [
-      -111.6180587,
-      40.5829273
-     ],
-     [
-      -111.6182135,
-      40.5829132
-     ],
-     [
-      -111.6182984,
-      40.5828911
-     ],
-     [
-      -111.6183605,
-      40.5828624
-     ],
-     [
-      -111.6183777,
-      40.5828447
-     ],
-     [
-      -111.618393,
-      40.5828255
-     ],
-     [
-      -111.6181045,
-      40.5827426
-     ],
-     [
-      -111.6180515,
-      40.5827373
-     ],
-     [
-      -111.6179737,
-      40.5827413
-     ],
-     [
-      -111.6179135,
-      40.5827433
-     ],
-     [
-      -111.6178693,
-      40.5827333
-     ],
-     [
-      -111.6178006,
-      40.5826787
-     ],
-     [
-      -111.6177396,
-      40.5826134
-     ],
-     [
-      -111.6175969,
-      40.5825521
-     ],
-     [
-      -111.6175497,
-      40.5825398
-     ],
-     [
-      -111.6175025,
-      40.582541
-     ],
-     [
-      -111.6174473,
-      40.5825594
-     ],
-     [
-      -111.6173346,
-      40.5826004
-     ],
-     [
-      -111.6172696,
-      40.5826022
-     ],
-     [
-      -111.6171911,
-      40.5825932
-     ],
-     [
-      -111.6170757,
-      40.5825513
-     ],
-     [
-      -111.6168505,
-      40.5825077
-     ],
-     [
-      -111.616373,
-      40.5824168
-     ],
-     [
-      -111.6160753,
-      40.5824486
-     ],
-     [
-      -111.6158741,
-      40.5825431
-     ],
-     [
-      -111.6157669,
-      40.5825647
-     ],
-     [
-      -111.6156274,
-      40.5825647
-     ],
-     [
-      -111.6155121,
-      40.5825688
-     ],
-     [
-      -111.6152733,
-      40.5825472
-     ],
-     [
-      -111.6150937,
-      40.5825525
-     ],
-     [
-      -111.6149756,
-      40.5825647
-     ],
-     [
-      -111.6149356,
-      40.5826072
-     ],
-     [
-      -111.6148935,
-      40.5826293
-     ],
-     [
-      -111.6148541,
-      40.5826449
-     ],
-     [
-      -111.6148013,
-      40.5826513
-     ],
-     [
-      -111.6147322,
-      40.5826508
-     ],
-     [
-      -111.6146764,
-      40.5826422
-     ],
-     [
-      -111.6146159,
-      40.5826269
-     ],
-     [
-      -111.6145348,
-      40.5825985
-     ],
-     [
-      -111.6144107,
-      40.5825507
-     ],
-     [
-      -111.6140729,
-      40.5824112
-     ],
-     [
-      -111.6138501,
-      40.5823391
-     ],
-     [
-      -111.6137778,
-      40.5823222
-     ],
-     [
-      -111.6137351,
-      40.5823122
-     ],
-     [
-      -111.6136416,
-      40.5823017
-     ],
-     [
-      -111.6135951,
-      40.5823063
-     ],
-     [
-      -111.613558,
-      40.5823171
-     ],
-     [
-      -111.613531,
-      40.5823389
-     ],
-     [
-      -111.6135187,
-      40.5823638
-     ],
-     [
-      -111.6135153,
-      40.5823923
-     ],
-     [
-      -111.6135281,
-      40.5824432
-     ],
-     [
-      -111.613548,
-      40.582516
-     ],
-     [
-      -111.6135626,
-      40.5825848
-     ],
-     [
-      -111.6135515,
-      40.5826225
-     ],
-     [
-      -111.6135333,
-      40.5826479
-     ],
-     [
-      -111.6135017,
-      40.5826692
-     ],
-     [
-      -111.6134519,
-      40.5826916
-     ],
-     [
-      -111.613398,
-      40.5827102
-     ],
-     [
-      -111.6133244,
-      40.5827268
-     ],
-     [
-      -111.6132267,
-      40.5827433
-     ],
-     [
-      -111.613136,
-      40.5827561
-     ],
-     [
-      -111.6130993,
-      40.5827552
-     ],
-     [
-      -111.6130599,
-      40.5827489
-     ],
-     [
-      -111.6130125,
-      40.5827447
-     ],
-     [
-      -111.6129579,
-      40.5827485
-     ],
-     [
-      -111.6129131,
-      40.58275
-     ],
-     [
-      -111.6128503,
-      40.5827428
-     ],
-     [
-      -111.6127737,
-      40.5827345
-     ],
-     [
-      -111.6126983,
-      40.5827366
-     ],
-     [
-      -111.6126528,
-      40.5827397
-     ],
-     [
-      -111.6126167,
-      40.5827341
-     ],
-     [
-      -111.6125942,
-      40.5827224
-     ],
-     [
-      -111.6125518,
-      40.5827003
-     ],
-     [
-      -111.6125176,
-      40.5826722
-     ],
-     [
-      -111.6124775,
-      40.5826351
-     ],
-     [
-      -111.6124346,
-      40.5825858
-     ],
-     [
-      -111.6123757,
-      40.5825299
-     ],
-     [
-      -111.6123427,
-      40.5825108
-     ],
-     [
-      -111.6123138,
-      40.5824988
-     ],
-     [
-      -111.6122827,
-      40.5824953
-     ],
-     [
-      -111.6122528,
-      40.5824983
-     ],
-     [
-      -111.6122117,
-      40.582508
-     ],
-     [
-      -111.612172,
-      40.5825145
-     ],
-     [
-      -111.6121275,
-      40.5825216
-     ],
-     [
-      -111.6120841,
-      40.5825214
-     ],
-     [
-      -111.6120483,
-      40.5825211
-     ],
-     [
-      -111.6120202,
-      40.582526
-     ],
-     [
-      -111.6119976,
-      40.582536
-     ],
-     [
-      -111.611963,
-      40.5825417
-     ],
-     [
-      -111.6119313,
-      40.5825389
-     ],
-     [
-      -111.6118876,
-      40.5825277
-     ],
-     [
-      -111.6118318,
-      40.5825114
-     ],
-     [
-      -111.6117148,
-      40.5824789
-     ],
-     [
-      -111.6116358,
-      40.582446
-     ],
-     [
-      -111.6116025,
-      40.5824265
-     ],
-     [
-      -111.6115492,
-      40.5823955
-     ],
-     [
-      -111.6115067,
-      40.5823535
-     ],
-     [
-      -111.6114723,
-      40.5823074
-     ],
-     [
-      -111.6114285,
-      40.582252
-     ],
-     [
-      -111.6114102,
-      40.58223
-     ],
-     [
-      -111.6113862,
-      40.5822148
-     ],
-     [
-      -111.6113435,
-      40.5822018
-     ],
-     [
-      -111.6113108,
-      40.5821922
-     ],
-     [
-      -111.6112884,
-      40.5821793
-     ],
-     [
-      -111.6112541,
-      40.582155
-     ],
-     [
-      -111.6112278,
-      40.5821328
-     ],
-     [
-      -111.6112102,
-      40.5821068
-     ],
-     [
-      -111.6111932,
-      40.5820741
-     ],
-     [
-      -111.6111695,
-      40.5820526
-     ],
-     [
-      -111.6111409,
-      40.5820401
-     ],
-     [
-      -111.6111084,
-      40.5820302
-     ],
-     [
-      -111.6110571,
-      40.5820253
-     ],
-     [
-      -111.610998,
-      40.58202
-     ],
-     [
-      -111.6109603,
-      40.5820137
-     ],
-     [
-      -111.610931,
-      40.5820031
-     ],
-     [
-      -111.6108844,
-      40.5819935
-     ],
-     [
-      -111.6108312,
-      40.5819844
-     ],
-     [
-      -111.6107679,
-      40.5819805
-     ],
-     [
-      -111.6107083,
-      40.5819687
-     ],
-     [
-      -111.6106537,
-      40.5819444
-     ],
-     [
-      -111.610583,
-      40.581914
-     ],
-     [
-      -111.6105257,
-      40.5818716
-     ],
-     [
-      -111.6104683,
-      40.5818251
-     ],
-     [
-      -111.6104207,
-      40.5817708
-     ],
-     [
-      -111.6103921,
-      40.5817258
-     ],
-     [
-      -111.6103689,
-      40.581697
-     ],
-     [
-      -111.6103098,
-      40.5816537
-     ],
-     [
-      -111.6102998,
-      40.5816478
-     ],
-     [
-      -111.610215,
-      40.5815927
-     ],
-     [
-      -111.6101719,
-      40.5815641
-     ],
-     [
-      -111.6101068,
-      40.5815047
-     ],
-     [
-      -111.6099781,
-      40.5813554
-     ],
-     [
-      -111.609819,
-      40.5811428
-     ],
-     [
-      -111.6098025,
-      40.5811081
-     ],
-     [
-      -111.6097887,
-      40.5810673
-     ],
-     [
-      -111.6097792,
-      40.5810231
-     ],
-     [
-      -111.6097737,
-      40.5809882
-     ],
-     [
-      -111.6097734,
-      40.580955
-     ],
-     [
-      -111.6097864,
-      40.5809293
-     ],
-     [
-      -111.6098101,
-      40.5808987
-     ],
-     [
-      -111.6098351,
-      40.5808692
-     ],
-     [
-      -111.6098422,
-      40.5808408
-     ],
-     [
-      -111.6098318,
-      40.5808069
-     ],
-     [
-      -111.6097918,
-      40.5807437
-     ],
-     [
-      -111.6096774,
-      40.5806268
-     ],
-     [
-      -111.6094409,
-      40.5804224
-     ],
-     [
-      -111.608957,
-      40.5800963
-     ],
-     [
-      -111.6086013,
-      40.5799551
-     ],
-     [
-      -111.6085617,
-      40.5799485
-     ],
-     [
-      -111.608506,
-      40.5799489
-     ],
-     [
-      -111.6084313,
-      40.579969
-     ],
-     [
-      -111.6083347,
-      40.5799875
-     ],
-     [
-      -111.6082321,
-      40.5799967
-     ],
-     [
-      -111.6081343,
-      40.5799975
-     ],
-     [
-      -111.608061,
-      40.5799886
-     ],
-     [
-      -111.6080181,
-      40.5799749
-     ],
-     [
-      -111.6079813,
-      40.5799566
-     ],
-     [
-      -111.6079479,
-      40.5799315
-     ],
-     [
-      -111.607926,
-      40.579907
-     ],
-     [
-      -111.6079078,
-      40.5798784
-     ],
-     [
-      -111.6078967,
-      40.5798499
-     ],
-     [
-      -111.6078961,
-      40.5798118
-     ],
-     [
-      -111.6079048,
-      40.5797685
-     ],
-     [
-      -111.6079196,
-      40.5797075
-     ],
-     [
-      -111.6079294,
-      40.5796735
-     ],
-     [
-      -111.6079322,
-      40.5796604
-     ],
-     [
-      -111.6079376,
-      40.5796354
-     ],
-     [
-      -111.6079408,
-      40.579605
-     ],
-     [
-      -111.6079347,
-      40.5795693
-     ],
-     [
-      -111.607916,
-      40.5795068
-     ],
-     [
-      -111.6078896,
-      40.5794449
-     ],
-     [
-      -111.607829,
-      40.579315
-     ],
-     [
-      -111.607798,
-      40.5792218
-     ],
-     [
-      -111.6077932,
-      40.5791295
-     ],
-     [
-      -111.607798,
-      40.5790553
-     ],
-     [
-      -111.607791,
-      40.5790397
-     ],
-     [
-      -111.6077816,
-      40.5790276
-     ],
-     [
-      -111.6077631,
-      40.57902
-     ],
-     [
-      -111.6077361,
-      40.5790194
-     ],
-     [
-      -111.6075915,
-      40.5790433
-     ],
-     [
-      -111.6073583,
-      40.5790711
-     ],
-     [
-      -111.6071282,
-      40.5791264
-     ],
-     [
-      -111.6070216,
-      40.5791173
-     ],
-     [
-      -111.6069247,
-      40.579129
-     ],
-     [
-      -111.60684,
-      40.5791318
-     ],
-     [
-      -111.606761,
-      40.5791528
-     ],
-     [
-      -111.6066952,
-      40.5791604
-     ],
-     [
-      -111.6066345,
-      40.5791681
-     ],
-     [
-      -111.6065768,
-      40.5791565
-     ],
-     [
-      -111.6065311,
-      40.5791423
-     ],
-     [
-      -111.6064892,
-      40.5791236
-     ],
-     [
-      -111.6064428,
-      40.5790958
-     ],
-     [
-      -111.6063753,
-      40.5790556
-     ],
-     [
-      -111.6063185,
-      40.5790354
-     ],
-     [
-      -111.6062855,
-      40.5790325
-     ],
-     [
-      -111.6062557,
-      40.5790337
-     ],
-     [
-      -111.606223,
-      40.579036
-     ],
-     [
-      -111.606197,
-      40.5790465
-     ],
-     [
-      -111.606172,
-      40.5790653
-     ],
-     [
-      -111.6061524,
-      40.5790871
-     ],
-     [
-      -111.6061355,
-      40.5791078
-     ],
-     [
-      -111.6061213,
-      40.5791336
-     ],
-     [
-      -111.606111,
-      40.5791772
-     ],
-     [
-      -111.6061108,
-      40.5792148
-     ],
-     [
-      -111.6061461,
-      40.579412
-     ],
-     [
-      -111.6061727,
-      40.5794913
-     ],
-     [
-      -111.6061867,
-      40.5795298
-     ],
-     [
-      -111.6061857,
-      40.5795572
-     ],
-     [
-      -111.6061802,
-      40.5795846
-     ],
-     [
-      -111.6061695,
-      40.5796151
-     ],
-     [
-      -111.6061512,
-      40.5796394
-     ],
-     [
-      -111.6060932,
-      40.5796834
-     ],
-     [
-      -111.6060401,
-      40.5797274
-     ],
-     [
-      -111.6059854,
-      40.5797786
-     ],
-     [
-      -111.6059704,
-      40.5798053
-     ],
-     [
-      -111.6059737,
-      40.5798306
-     ],
-     [
-      -111.605972,
-      40.5798507
-     ],
-     [
-      -111.6059555,
-      40.5798694
-     ],
-     [
-      -111.6059337,
-      40.579886
-     ],
-     [
-      -111.605876,
-      40.57993
-     ],
-     [
-      -111.6057144,
-      40.5800295
-     ],
-     [
-      -111.6054671,
-      40.5801923
-     ],
-     [
-      -111.6054043,
-      40.5802321
-     ],
-     [
-      -111.6053428,
-      40.5802598
-     ],
-     [
-      -111.6052869,
-      40.5802812
-     ],
-     [
-      -111.6052297,
-      40.5803017
-     ],
-     [
-      -111.6051265,
-      40.5803181
-     ],
-     [
-      -111.6047289,
-      40.5803514
-     ],
-     [
-      -111.6045074,
-      40.5803863
-     ],
-     [
-      -111.6043138,
-      40.5804423
-     ],
-     [
-      -111.6042684,
-      40.5804541
-     ],
-     [
-      -111.6042218,
-      40.5804719
-     ],
-     [
-      -111.6041767,
-      40.5804852
-     ],
-     [
-      -111.6041475,
-      40.5804898
-     ],
-     [
-      -111.6041062,
-      40.5804933
-     ],
-     [
-      -111.6040535,
-      40.5804937
-     ],
-     [
-      -111.6039807,
-      40.5804942
-     ],
-     [
-      -111.6039389,
-      40.580495
-     ],
-     [
-      -111.6038998,
-      40.5804998
-     ],
-     [
-      -111.6038484,
-      40.5805115
-     ],
-     [
-      -111.6038164,
-      40.5805242
-     ],
-     [
-      -111.6037844,
-      40.5805379
-     ],
-     [
-      -111.6037586,
-      40.5805531
-     ],
-     [
-      -111.603741,
-      40.5805757
-     ],
-     [
-      -111.6037213,
-      40.5805943
-     ],
-     [
-      -111.6036998,
-      40.5806108
-     ],
-     [
-      -111.6036796,
-      40.5806222
-     ],
-     [
-      -111.6036526,
-      40.5806286
-     ],
-     [
-      -111.6036256,
-      40.580627
-     ],
-     [
-      -111.6036093,
-      40.5806152
-     ],
-     [
-      -111.6035957,
-      40.5805947
-     ],
-     [
-      -111.6035824,
-      40.5805755
-     ],
-     [
-      -111.603569,
-      40.5805541
-     ],
-     [
-      -111.6035448,
-      40.5805236
-     ],
-     [
-      -111.6035127,
-      40.5805093
-     ],
-     [
-      -111.603479,
-      40.5805042
-     ],
-     [
-      -111.603444,
-      40.5805062
-     ],
-     [
-      -111.6034132,
-      40.580511
-     ],
-     [
-      -111.6033946,
-      40.5805199
-     ],
-     [
-      -111.6033649,
-      40.5805342
-     ],
-     [
-      -111.6033139,
-      40.5805683
-     ],
-     [
-      -111.6032874,
-      40.5805841
-     ],
-     [
-      -111.6032649,
-      40.580604
-     ],
-     [
-      -111.6032374,
-      40.5806223
-     ],
-     [
-      -111.6031958,
-      40.5806508
-     ],
-     [
-      -111.6031663,
-      40.5806651
-     ],
-     [
-      -111.6031258,
-      40.5806794
-     ],
-     [
-      -111.6030881,
-      40.5807008
-     ],
-     [
-      -111.6030466,
-      40.5807354
-     ],
-     [
-      -111.6030163,
-      40.5807577
-     ],
-     [
-      -111.6029509,
-      40.5807934
-     ],
-     [
-      -111.6029046,
-      40.580821
-     ],
-     [
-      -111.6028603,
-      40.5808374
-     ],
-     [
-      -111.6028212,
-      40.580847
-     ],
-     [
-      -111.6027795,
-      40.5808534
-     ],
-     [
-      -111.6027201,
-      40.5808582
-     ],
-     [
-      -111.6026635,
-      40.5808576
-     ],
-     [
-      -111.6026129,
-      40.5808541
-     ],
-     [
-      -111.6025548,
-      40.5808424
-     ],
-     [
-      -111.6025264,
-      40.5808337
-     ],
-     [
-      -111.6025056,
-      40.5808273
-     ],
-     [
-      -111.6024359,
-      40.5808073
-     ],
-     [
-      -111.6023796,
-      40.5808005
-     ],
-     [
-      -111.6023346,
-      40.5808052
-     ],
-     [
-      -111.6022982,
-      40.5808125
-     ],
-     [
-      -111.6022597,
-      40.580828
-     ],
-     [
-      -111.6022282,
-      40.5808529
-     ],
-     [
-      -111.6021967,
-      40.5808737
-     ],
-     [
-      -111.6021504,
-      40.5809016
-     ],
-     [
-      -111.6021102,
-      40.5809134
-     ],
-     [
-      -111.6020647,
-      40.5809273
-     ],
-     [
-      -111.6019979,
-      40.5809388
-     ],
-     [
-      -111.6019369,
-      40.5809404
-     ],
-     [
-      -111.6018638,
-      40.5809327
-     ],
-     [
-      -111.6017551,
-      40.5809196
-     ],
-     [
-      -111.6014651,
-      40.580878
-     ],
-     [
-      -111.6013898,
-      40.5808654
-     ],
-     [
-      -111.6013723,
-      40.5808616
-     ],
-     [
-      -111.6013582,
-      40.5808563
-     ],
-     [
-      -111.601345,
-      40.580849
-     ],
-     [
-      -111.6013367,
-      40.5808408
-     ],
-     [
-      -111.6013305,
-      40.5808264
-     ],
-     [
-      -111.6013287,
-      40.5808057
-     ],
-     [
-      -111.6013249,
-      40.5807954
-     ],
-     [
-      -111.6013118,
-      40.5807818
-     ],
-     [
-      -111.6013014,
-      40.5807728
-     ],
-     [
-      -111.6012948,
-      40.5807638
-     ],
-     [
-      -111.6012855,
-      40.5807562
-     ],
-     [
-      -111.6012734,
-      40.580757
-     ],
-     [
-      -111.6012614,
-      40.5807615
-     ],
-     [
-      -111.6012466,
-      40.5807739
-     ],
-     [
-      -111.6012352,
-      40.5807867
-     ],
-     [
-      -111.6012238,
-      40.580798
-     ],
-     [
-      -111.6012048,
-      40.580812
-     ],
-     [
-      -111.601189,
-      40.5808205
-     ],
-     [
-      -111.6011648,
-      40.580832
-     ],
-     [
-      -111.6011453,
-      40.5808443
-     ],
-     [
-      -111.6011302,
-      40.5808571
-     ],
-     [
-      -111.6011206,
-      40.5808711
-     ],
-     [
-      -111.6011147,
-      40.5808979
-     ],
-     [
-      -111.6011021,
-      40.5809227
-     ],
-     [
-      -111.6010701,
-      40.5809723
-     ],
-     [
-      -111.6009928,
-      40.5810926
-     ],
-     [
-      -111.6008917,
-      40.5813215
-     ],
-     [
-      -111.6008549,
-      40.5815078
-     ],
-     [
-      -111.6008433,
-      40.5816192
-     ],
-     [
-      -111.6008441,
-      40.5816838
-     ],
-     [
-      -111.6008495,
-      40.5817413
-     ],
-     [
-      -111.6008752,
-      40.5818181
-     ],
-     [
-      -111.6009161,
-      40.5818733
-     ],
-     [
-      -111.6009287,
-      40.5819032
-     ],
-     [
-      -111.6009359,
-      40.581923
-     ],
-     [
-      -111.6009472,
-      40.5819382
-     ],
-     [
-      -111.6009705,
-      40.5819612
-     ],
-     [
-      -111.6009762,
-      40.5819721
-     ],
-     [
-      -111.600979,
-      40.5819807
-     ],
-     [
-      -111.6009746,
-      40.5819863
-     ],
-     [
-      -111.6009643,
-      40.5819884
-     ],
-     [
-      -111.6009503,
-      40.5819867
-     ],
-     [
-      -111.6009345,
-      40.5819791
-     ],
-     [
-      -111.6008927,
-      40.5819594
-     ],
-     [
-      -111.6008341,
-      40.5819282
-     ],
-     [
-      -111.6006576,
-      40.5818318
-     ],
-     [
-      -111.6005732,
-      40.5817806
-     ],
-     [
-      -111.6005279,
-      40.5817562
-     ],
-     [
-      -111.6005011,
-      40.581747
-     ],
-     [
-      -111.6004718,
-      40.5817398
-     ],
-     [
-      -111.6004395,
-      40.5817325
-     ],
-     [
-      -111.6004071,
-      40.5817226
-     ],
-     [
-      -111.6003424,
-      40.5816948
-     ],
-     [
-      -111.6002046,
-      40.5816331
-     ],
-     [
-      -111.6001169,
-      40.5815784
-     ],
-     [
-      -111.6000789,
-      40.5815494
-     ],
-     [
-      -111.6000646,
-      40.5815394
-     ],
-     [
-      -111.6000551,
-      40.5815339
-     ],
-     [
-      -111.6000478,
-      40.5815321
-     ],
-     [
-      -111.600039,
-      40.581532
-     ],
-     [
-      -111.6000332,
-      40.5815354
-     ],
-     [
-      -111.6000304,
-      40.5815401
-     ],
-     [
-      -111.6000291,
-      40.5815478
-     ],
-     [
-      -111.6000358,
-      40.5815597
-     ],
-     [
-      -111.6000505,
-      40.5815798
-     ],
-     [
-      -111.600078,
-      40.5816249
-     ],
-     [
-      -111.6002055,
-      40.5817904
-     ],
-     [
-      -111.600246,
-      40.5818491
-     ],
-     [
-      -111.6003273,
-      40.5819487
-     ],
-     [
-      -111.6003357,
-      40.5819766
-     ],
-     [
-      -111.6003375,
-      40.5819971
-     ],
-     [
-      -111.6003353,
-      40.5820069
-     ],
-     [
-      -111.6003277,
-      40.5820108
-     ],
-     [
-      -111.6003207,
-      40.5820119
-     ],
-     [
-      -111.6003117,
-      40.5820093
-     ],
-     [
-      -111.6002999,
-      40.5820034
-     ],
-     [
-      -111.6002862,
-      40.5819964
-     ],
-     [
-      -111.6002712,
-      40.5819883
-     ],
-     [
-      -111.6002237,
-      40.5819597
-     ],
-     [
-      -111.6001782,
-      40.5819319
-     ],
-     [
-      -111.6001004,
-      40.5818845
-     ],
-     [
-      -111.6000638,
-      40.5818548
-     ],
-     [
-      -111.6000381,
-      40.5818218
-     ],
-     [
-      -111.6000146,
-      40.5817803
-     ],
-     [
-      -111.5999937,
-      40.5817526
-     ],
-     [
-      -111.5999393,
-      40.5817019
-     ],
-     [
-      -111.5998403,
-      40.581646
-     ],
-     [
-      -111.5997694,
-      40.5816139
-     ],
-     [
-      -111.599726,
-      40.5815946
-     ],
-     [
-      -111.5996769,
-      40.5815656
-     ],
-     [
-      -111.599657,
-      40.581546
-     ],
-     [
-      -111.5996451,
-      40.5815276
-     ],
-     [
-      -111.5996257,
-      40.5815041
-     ],
-     [
-      -111.5996053,
-      40.5814893
-     ],
-     [
-      -111.599579,
-      40.5814763
-     ],
-     [
-      -111.5995502,
-      40.5814633
-     ],
-     [
-      -111.5994646,
-      40.581438
-     ],
-     [
-      -111.5993014,
-      40.5813989
-     ],
-     [
-      -111.5992254,
-      40.5813733
-     ],
-     [
-      -111.5991679,
-      40.5813441
-     ],
-     [
-      -111.5990976,
-      40.5812939
-     ],
-     [
-      -111.5990289,
-      40.5812384
-     ],
-     [
-      -111.5988923,
-      40.5811303
-     ],
-     [
-      -111.5987322,
-      40.5809778
-     ],
-     [
-      -111.5986854,
-      40.5808442
-     ],
-     [
-      -111.5986161,
-      40.5807329
-     ]
-    ],
-    "retrieved": "2026-11-14"
-   },
+   "seen": {},
+   "area": "Cameron Pass",
    "notes": [
     {
-     "t": "The line follows Alta's Summer Road (the Albion Basin Road) from the gate where SR-210 ends to the Catherine's Pass Trailhead, then the Catherine's Pass summer trail to the pass. Skin tracks over snow can stray from the summer line.",
+     "t": "The Cameron Pass trailhead sits at the top of the pass and gives immediate access to North and South Diamond Peaks; look for a skin track heading southwest into the forest below South Diamond.",
      "src": [
-      "osm"
+      "frsm-cpn"
      ]
     },
     {
-     "t": "During the ski season the Summer Road is the only uphill route Alta approves. Before opening day Alta can close uphill travel for operations or avalanche mitigation, and there is no ski patrol.",
+     "t": "Named zones include Taster's Choice Trees, Pap Smear, The Wave, the Gash (Avy Alley), the main face, Ptarmigan, Freeway and Outhouse Gully. High winds from several directions cross-load these slopes, and the Bench below gives a false sense of security.",
      "src": [
-      "alta-policy",
-      "alta-uphill"
+      "frsm-cpn"
      ]
     },
     {
-     "t": "All of this line is inside Alta Ski Area's mapped boundary, so Alta's uphill rules apply the whole way to the pass.",
+     "t": "West of the pass, parking and access need a CPW parks permit; the east side has no daily National Forest fee.",
      "src": [
-      "osm"
-     ]
-    },
-    {
-     "t": "Two saddles top Albion Basin: Catherine Pass (10,220 ft) and Sunset Pass (10,417 ft), 0.34 mi south of it along the Sunset Peak Trail. Guardsman Pass is a different pass, 4 km east at the top of Big Cottonwood.",
-     "src": [
-      "osm"
+      "onx-cameron"
      ]
     }
-   ],
-   "landmarks": [
-    "Sunset Pass"
    ]
   },
   {
-   "id": "toledo",
-   "name": "Toledo Bowl & Chute",
-   "area": "LCC",
-   "from": "Cardiff Pass Trailhead",
-   "to": "Toledo Chute top",
-   "uac": "Alta to Cardiff Pass",
-   "start": {
-    "name": "Central Alta trailhead",
-    "road_mi": 8.0,
-    "elev_ft": 8670,
-    "src": "wbs:3130"
-   },
-   "published": [
-    {
-     "what": "Toledo runs from Central Alta",
-     "vert_ft": 1600,
-     "dist_mi": 1.0,
-     "src": "wbs:3143"
-    }
-   ],
-   "notes": [
-    {
-     "t": "Start at the \"Are you beeping?\" sign, head west a few hundred feet, then northwest toward Cardiff Pass along the power poles. Past the Flagstaff turn-off, a track splits off the Cardiff Pass trail and climbs Toledo Bowl.",
-     "src": [
-      "wbs:3143"
-     ]
-    },
-    {
-     "t": "Of the three, Toledo Bowl is the mellowest, Toledo Face is wide and even, and Toledo Chute is steeper but less chute-like than its name.",
-     "src": [
-      "wbs:3143"
-     ]
-    },
-    {
-     "t": "Powder Project: the chute drops straight off the top, steepest at the entrance, then eases into an apron and easy skiing to the road. 641 ft, max 37°.",
-     "src": [
-      "pp:7000402"
-     ]
-    },
-    {
-     "t": "The trailhead is sometimes closed during avalanche mitigation; respect it.",
-     "src": [
-      "wbs:3130"
-     ]
-    }
-   ],
-   "warn": [
-    {
-     "t": "UAC's Alta to Cardiff Pass and Alta to Superior route pages both name the Toledo avalanche path; the Cardiff Pass track spends about a mile and 1,500 ft under significant avalanche terrain.",
-     "src": [
-      "uac-route"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Toledo Bowl",
-     "lat": 40.5985,
-     "lon": -111.6453,
-     "src": "wbs:3143",
-     "difficulty": "intermediate",
-     "slope": 32,
-     "aspect": "S"
-    },
-    {
-     "name": "Toledo Face",
-     "lat": 40.5982,
-     "lon": -111.6473,
-     "src": "wbs:3143",
-     "difficulty": "advanced",
-     "slope": 36,
-     "aspect": "SE"
-    },
-    {
-     "name": "Toledo Chute",
-     "lat": 40.5975,
-     "lon": -111.6478,
-     "src": "wbs:3143",
-     "difficulty": "advanced",
-     "slope": 40,
-     "aspect": "SE",
-     "ski_vert_ft": 641,
-     "pp": "Powder Project: 641 ft, max 37°, east-facing"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2019-12-09",
-     "place": "Toledo Chute",
-     "trigger": "Skier",
-     "depth": null,
-     "width": "30'",
-     "aspect": "SE",
-     "elev_ft": 10200,
-     "src": "uaco:48542"
-    },
-    {
-     "date": "2026-04-03",
-     "place": "Holy Toledo (BCC side)",
-     "trigger": "Skier",
-     "depth": "12\"",
-     "width": "60'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103722"
-    }
-   ],
+   "id": "north-diamond",
+   "name": "North Diamond Peak",
+   "from": "Cameron Pass parking",
    "via": [],
-   "seen": {
-    "onx": [],
-    "reddit": [
-     "Toledo chute"
-    ],
-    "whitecloud": [
-     "Toledo Bowl"
-    ]
-   },
-   "uac_match": "approach"
-  },
-  {
-   "id": "two-dogs",
-   "name": "Two Dogs (Days Fork)",
-   "area": "LCC → BCC",
-   "from": "Cardiff Pass Trailhead",
-   "to": "False Flagstaff",
-   "uac": "Alta to Flagstaff",
-   "start": {
-    "name": "Central Alta trailhead",
-    "road_mi": 8.0,
-    "elev_ft": 8670,
-    "src": "wbs:3130"
-   },
-   "published": [
-    {
-     "what": "Two Dogs from Central Alta (to the ridge)",
-     "vert_ft": 1700,
-     "dist_mi": 0.8,
-     "src": "wbs:2604"
-    }
-   ],
-   "notes": [
-    {
-     "t": "Follow the Flagstaff track to False Flagstaff, walk about 500 ft west along the ridge and drop north into Days Fork. Most people mean the run that starts by a prominent rock on the ridge; some mean the whole NE slope between False Flagstaff and Flagstaff.",
-     "src": [
-      "wbs:2604"
-     ]
-    },
-    {
-     "t": "Two Dogs is named for two dogs killed here on March 8, 1981, when a skier left the traverse and triggered a slide.",
-     "src": [
-      "wbs:2604"
-     ]
-    },
-    {
-     "t": "This drops into Days Fork, on the Big Cottonwood side. Upper Days Fork is about 1,500 ft from Alta to the ridge versus 2,800 ft from the Spruces lot in Big Cottonwood, so most people climb back to the ridge; the other exit is lower Days Fork to the Spruces trailhead (3.2 mi) with a car or bus shuttle.",
-     "src": [
-      "wbs:2595"
-     ]
-    },
-    {
-     "t": "The Reddit post calls this an easier LCC tour. WBSkiing rates Two Dogs advanced.",
-     "src": [
-      "reddit",
-      "wbs:2604"
-     ]
-    }
-   ],
-   "warn": [
-    {
-     "t": "UAC's Alta to Flagstaff route (Orange): the ridgeline has a history of many accidents and near misses.",
-     "src": [
-      "uac-route"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Two Dogs",
-     "lat": 40.6,
-     "lon": -111.6422,
-     "src": "wbs:2604",
-     "difficulty": "advanced",
-     "slope": 32,
-     "aspect": "NE"
-    },
-    {
-     "name": "Upper Days",
-     "lat": 40.6024,
-     "lon": -111.6434,
-     "src": "wbs-db"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2021-01-25",
-     "place": "Two Dogs",
-     "trigger": "Skier",
-     "depth": "18\"",
-     "width": "40'",
-     "aspect": "NE",
-     "elev_ft": 10400,
-     "src": "uaco:58180"
-    },
-    {
-     "date": "2021-04-26",
-     "place": "Two Dogs (skier's left)",
-     "trigger": "Skier",
-     "depth": "12\"",
-     "width": "50'",
-     "aspect": "N",
-     "elev_ft": 10200,
-     "src": "uaco:62485"
-    },
-    {
-     "date": "2026-04-04",
-     "place": "Two Dogs",
-     "trigger": "Skier",
-     "depth": "16\"",
-     "width": "70'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103805"
-    }
-   ],
-   "via": [],
-   "seen": {
-    "onx": [],
-    "reddit": [
-     "Two Dogs"
-    ],
-    "whitecloud": []
-   },
-   "uac_match": "same"
-  },
-  {
-   "id": "days-fork-chutes",
-   "name": "Jaws & Oingo Boingo (Days Fork)",
-   "area": "LCC → BCC",
-   "from": "Bay City Tunnel trailhead",
-   "to": "Ridge above Jaws",
-   "start": {
-    "name": "Bay City Tunnel (just below the turn-off to Alta's upper lot)",
-    "road_mi": 10.2,
-    "elev_ft": 8740,
-    "src": "wbs:3162"
-   },
-   "published": [
-    {
-     "what": "Jaws from the Bay City Tunnel",
-     "vert_ft": 1400,
-     "dist_mi": 0.8,
-     "src": "wbs:2601"
-    }
-   ],
-   "notes": [
-    {
-     "t": "Park just before the turn-off to Alta's upper lot; the stone building is the Bay City Tunnel. Climb the subtle ridge between Emma #1 and Emma #2 to the top of Binx's Ridge: that puts you near the top of Jaws, with Oingo Boingo a little east.",
-     "src": [
-      "wbs:2601",
-      "wbs:2603"
-     ]
-    },
-    {
-     "t": "Seen from the north, the chutes are Jaws, Fang, then Oingo Boingo. Fang's entrance is small and rarely skied.",
-     "src": [
-      "wbs:2601"
-     ]
-    },
-    {
-     "t": "Jaws is expert: the entrance is 50° or more and often corniced, so most people enter from the trees on skier's right. About 900 ft, NW.",
-     "src": [
-      "wbs:2601"
-     ]
-    },
-    {
-     "t": "Oingo Boingo is advanced, about 34°, NW, 600 ft (WBSkiing). Powder Project measures 480 ft with a 38° max and reaches it from Flagstaff along Emma Ridge.",
-     "src": [
-      "wbs:2603",
-      "pp:7000281"
-     ]
-    },
-    {
-     "t": "The Reddit post lists these as easier LCC tours. WBSkiing rates Jaws expert and Oingo Boingo advanced, and both drop north into Days Fork on the Big Cottonwood side.",
-     "src": [
-      "reddit",
-      "wbs:2601"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Jaws",
-     "lat": 40.6011,
-     "lon": -111.6346,
-     "src": "wbs:2601",
-     "difficulty": "expert",
-     "aspect": "NW",
-     "ski_vert_ft": 900,
-     "note": "entrance 50°+, often corniced"
-    },
-    {
-     "name": "Fang",
-     "lat": 40.600757,
-     "lon": -111.635584,
-     "src": "wbs-db"
-    },
-    {
-     "name": "Oingo Boingo",
-     "lat": 40.6005,
-     "lon": -111.6366,
-     "src": "wbs:2603",
-     "difficulty": "advanced",
-     "slope": 34,
-     "aspect": "NW",
-     "ski_vert_ft": 600,
-     "pp": "Powder Project: 480 ft, max 38°"
-    }
-   ],
-   "via": [],
+   "to": "North Diamond Peak",
    "uac": null,
-   "seen": {
-    "onx": [],
-    "reddit": [
-     "jaws",
-     "oingo boingo"
-    ],
-    "whitecloud": []
-   }
-  },
-  {
-   "id": "emmas",
-   "name": "The Emmas (Emma Ridge)",
-   "area": "LCC",
-   "from": "Bay City Tunnel trailhead",
-   "to": "Emma Ridge above Binx's Ridge",
-   "start": {
-    "name": "Bay City Tunnel (just below the turn-off to Alta's upper lot)",
-    "road_mi": 10.2,
-    "elev_ft": 8740,
-    "src": "wbs:3162"
-   },
-   "published": [
-    {
-     "what": "Binx's Ridge",
-     "vert_ft": 1400,
-     "dist_mi": 0.8,
-     "src": "wbs:3162"
-    }
-   ],
+   "seen": {},
+   "area": "Cameron Pass",
    "notes": [
     {
-     "t": "Four gullies above the Bay City Tunnel, Emma #1 to #4, are well-known avalanche paths. The ridge above them, between Big and Little Cottonwood, is Emma Ridge.",
+     "t": "About 1.25 miles and 1,300 ft from the trailhead to the saddle between South and North Diamond.",
      "src": [
-      "wbs:3162"
+      "frsm-cpn"
      ]
     },
     {
-     "t": "The more common up-track starts on a road about 100 ft east of the tunnel building and climbs the small ridge between Emma #3 and #4. Less than an hour to the ridge. Binx's Ridge itself is the ridge between Emma #2 and #3: intermediate, about 32°, south-facing.",
+     "t": "Descents: North Diamond Trees, North Diamond Peak Right (cornice-capped SE slope), the steeper Left, and Joe Wright Gully, a creek bed collecting skiers off the peak.",
      "src": [
-      "wbs:3162"
-     ]
-    },
-    {
-     "t": "Named for Binx Sandahl, hired as an Alta snow ranger in 1964.",
-     "src": [
-      "wbs:3162"
+      "frsm-cpn"
      ]
     }
-   ],
-   "warn": [
-    {
-     "t": "SGID maps Emma 1 to 4 as avalanche paths that reach the road.",
-     "src": [
-      "sgid"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Binx's Ridge",
-     "lat": 40.5985,
-     "lon": -111.6331,
-     "src": "wbs:3162",
-     "difficulty": "intermediate",
-     "slope": 32,
-     "aspect": "S",
-     "ski_vert_ft": 1400
-    },
-    {
-     "name": "West Bowl",
-     "lat": 40.601,
-     "lon": -111.6314,
-     "src": "wbs-db",
-     "note": "north side, Days Fork"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2022-03-21",
-     "place": "Emma Ridges",
-     "trigger": "Skier (ski cut)",
-     "depth": "6\"",
-     "width": null,
-     "aspect": "S",
-     "elev_ft": 9800,
-     "src": "uaco:68299"
-    }
-   ],
+   ]
+  },
+  {
+   "id": "zimmerman-lake",
+   "name": "Zimmerman Lake",
+   "from": "Zimmerman Lake parking",
    "via": [],
+   "to": "Zimmerman Lake",
    "uac": null,
-   "seen": {
-    "onx": [],
-    "reddit": [],
-    "whitecloud": [
-     "Emma Ridge"
+   "seen": {},
+   "area": "Cameron Pass",
+   "notes": [
+    {
+     "t": "The trail follows an old logging road to the lake, just outside the Neota Wilderness; the lot holds about 55 vehicles and is shared with the Montgomery Pass Trail. No motorized equipment.",
+     "src": [
+      "fs-zimmerman"
+     ]
+    },
+    {
+     "t": "A popular cross-country and snowshoe spot, with low-angle skiing beyond it on Iron Mountain's north side.",
+     "src": [
+      "onx-cameron"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cameron-connection",
+   "name": "Cameron Connection",
+   "from": "Cameron Pass parking",
+   "via": [],
+   "to": "Zimmerman Lake parking",
+   "uac": null,
+   "seen": {},
+   "area": "Cameron Pass",
+   "notes": [
+    {
+     "t": "Winter-only trail linking the Cameron Pass and Zimmerman Lake lots; start from the northeast corner of the Cameron Pass lot and follow blue diamonds, crossing CO 14 near the eastern lot entrance.",
+     "src": [
+      "fs-cameron-connection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "american-lakes",
+   "name": "Michigan Ditch to American Lakes",
+   "from": "Michigan Ditch Trail at Cameron Pass",
+   "via": [],
+   "to": "American Lakes",
+   "uac": null,
+   "seen": {},
+   "area": "Cameron Pass",
+   "notes": [
+    {
+     "t": "Park at the Cameron Pass summit and cross CO 14 on foot to the Michigan Ditch, a flat road beside the ditch; about three miles in, signs mark the American Lakes and Thunder Pass backcountry trails.",
+     "src": [
+      "5280-ditch"
+     ]
+    },
+    {
+     "t": "Snowmobiling is not allowed in wilderness areas; check CAIC before heading out.",
+     "src": [
+      "fs-cameron-winter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lake-agnes",
+   "name": "Lake Agnes",
+   "from": "Lake Agnes winter parking",
+   "via": [
+    "Nokhu Hut"
+   ],
+   "to": "Lake Agnes",
+   "uac": null,
+   "seen": {},
+   "area": "Cameron Pass",
+   "notes": [
+    {
+     "t": "Winter route: from the CO 14 lot follow County Road 64A to County Road 64, then about two miles south to the Lake Agnes Cabin; from there a single-track path with blue diamonds. Do not follow behind the cabin into the avalanche path.",
+     "src": [
+      "hp-agnes"
+     ]
+    },
+    {
+     "t": "Lake Agnes Bowl is a moderate snowfield, about 35 degrees up high; the approach along the Michigan Ditch crosses avalanche chutes below the Nokhu Crags.",
+     "src": [
+      "frsm-mahler"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nokhu-crags",
+   "name": "Nokhu Crags",
+   "from": "Lake Agnes winter parking",
+   "via": [],
+   "to": "Nokhu Crags",
+   "uac": null,
+   "seen": {},
+   "area": "Cameron Pass",
+   "notes": [
+    {
+     "t": "Park at the Nokhu Hut / Agnes Lake lot 2.5 miles west of Cameron Pass ($3 State Forest day pass at the kiosk). About 3 miles to the base of the Nokhouloir and Grand Central Couloir; the forest road crosses several avalanche chutes.",
+     "src": [
+      "frsm-nokhu"
+     ]
+    },
+    {
+     "t": "Lines: the Three Sisters, Grand Central, Nokhouloir, Breakfast Couloir, and Rock for Brains on the windswept west side. The rock is very loose.",
+     "src": [
+      "frsm-nokhu"
+     ]
+    },
+    {
+     "t": "Big slopes near treeline raise avalanche danger; the ridgeline on the right through denser trees can reduce exposure. The Michigan Ditch Road makes the descent easy to navigate.",
+     "src": [
+      "pp-nokhu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "braddock-peak",
+   "name": "Braddock Peak (The Z)",
+   "from": "Lake Agnes winter parking",
+   "via": [],
+   "to": "Braddock Peak",
+   "uac": null,
+   "seen": {},
+   "area": "Cameron Pass",
+   "notes": [
+    {
+     "t": "About 3 miles to The Z from the Nokhu Hut / Agnes Lake lot via the Seven Utes snowmobile trail and the Michigan River bridge. The Z and the Pencil are best with spring powder or corn.",
+     "src": [
+      "frsm-braddock"
+     ]
+    },
+    {
+     "t": "An avalanche on this north face would be catastrophic; ascending or descending in winter is extremely dangerous, and winter layers linger until late spring.",
+     "src": [
+      "frsm-braddock"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mount-mahler",
+   "name": "Mount Mahler / Lake Agnes Bowl",
+   "from": "Lake Agnes winter parking",
+   "via": [],
+   "to": "Mount Mahler",
+   "uac": null,
+   "seen": {},
+   "area": "Cameron Pass",
+   "notes": [
+    {
+     "t": "Lake Agnes is 2.86 miles from the trailhead via the Michigan Ditch; Lake Agnes Bowl is 3.3 miles and the X Couloirs (north face of the Sharks Teeth) 3.2 miles.",
+     "src": [
+      "frsm-mahler"
+     ]
+    },
+    {
+     "t": "The Y Couloirs get sun just after dawn, so start early in spring.",
+     "src": [
+      "frsm-mahler"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seven-utes",
+   "name": "Seven Utes Mountain",
+   "from": "Seven Utes pull-off",
+   "via": [],
+   "to": "Seven Utes Mountain",
+   "uac": null,
+   "seen": {},
+   "area": "Cameron Pass",
+   "notes": [
+    {
+     "t": "Large pull-off on the south side of CO 14 about 3.8 miles west of Cameron Pass; $3 State Forest day pass. Old logging roads lead south, cross the Michigan River on a log, then climb to the Seven Utes snowmobile trail; about 3.6 miles to the summit.",
+     "src": [
+      "frsm-7utes"
+     ]
+    },
+    {
+     "t": "Serious avalanche terrain: every few years the whole face slides, and the Seven Utes Chutes are a particular concern. Snowmobiles use the lower trail but rarely the dense upper forest.",
+     "src": [
+      "frsm-7utes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clark-peak",
+   "name": "Clark Peak (Clark Bowl)",
+   "from": "Blue Lake Trailhead parking",
+   "via": [
+    "Sawmill Creek Trail start"
+   ],
+   "to": "Clark Peak",
+   "uac": null,
+   "seen": {},
+   "area": "Cameron Pass",
+   "notes": [
+    {
+     "t": "Park at the paved Blue Lake Trailhead north of CO 14, walk 0.2 mile west, cross Joe Wright Creek to the Sawmill Creek gate and follow the blue diamonds; 6.2 miles to the summit via the South Ridge.",
+     "src": [
+      "frsm-clark"
+     ]
+    },
+    {
+     "t": "Clark Bowl is not steep but holds several stacked bowls; exits via Fall Creek basin or the lake at 11,520 ft.",
+     "src": [
+      "frsm-clark"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "north-walton-peak",
+   "name": "North Walton Peak",
+   "from": "Walton Creek Trailhead",
+   "via": [],
+   "to": "FR 302 top (North Walton Peak)",
+   "uac": null,
+   "seen": {},
+   "area": "Rabbit Ears Pass",
+   "notes": [
+    {
+     "t": "USFS route 3C: start from the Walton Creek Trailhead (about 18 miles east of Steamboat, south side of US 40), head southeast from the knoll, join 3A, then follow Forest Road 302 to the top of North Walton Peak; 3.25 miles one way. The most popular telemark route, with steep runs on the peak's slopes.",
+     "src": [
+      "fs-re-routes"
+     ]
+    },
+    {
+     "t": "A snowmobile area adjoins part of this route.",
+     "src": [
+      "fs-re-routes"
+     ]
+    },
+    {
+     "t": "Skiing is recommended north and south of US 40 from the West Summit east to Walton Creek; snowmobiles use the area from Walton Creek to Muddy Pass.",
+     "src": [
+      "fs-re-routes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "walton-peak",
+   "name": "Walton Peak",
+   "from": "Walton Creek Trailhead",
+   "via": [
+    "FR 302 top (North Walton Peak)"
+   ],
+   "to": "Walton Peak",
+   "uac": null,
+   "seen": {},
+   "area": "Rabbit Ears Pass",
+   "notes": [
+    {
+     "t": "Tracks usually end on North Walton Peak; skinners continue south along the ridge. About 1.75 miles and 600 ft of gain; rated Simple, generally low avalanche danger.",
+     "src": [
+      "cmc-walton"
+     ]
+    },
+    {
+     "t": "A very mellow skin along a cross-country trail toward the Walton Peak communication tower; at about 1.2 miles the east slope has lines and the north side trees. Park in the last lot before the snowmobile area.",
+     "src": [
+      "pp-walton"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rabbit-ears-peak",
+   "name": "Rabbit Ears Peak",
+   "from": "Dumont parking",
+   "via": [
+    "Old Rabbit Ears Pass"
+   ],
+   "to": "Rabbit Ears Peak",
+   "uac": null,
+   "seen": {},
+   "area": "Rabbit Ears Pass",
+   "notes": [
+    {
+     "t": "The Dumont lot is on the north side of US 40 on the East Summit; it may not be plowed, and it is popular with snowmobilers.",
+     "src": [
+      "fs-dumont"
+     ]
+    },
+    {
+     "t": "East Summit is open to motorized recreation, West Summit to non-motorized users.",
+     "src": [
+      "chamber-re"
+     ]
+    },
+    {
+     "t": "Dumont Lake sits at the base of the peak; the summer approach follows the old Rabbit Ears Pass road about a mile to a stone marker.",
+     "src": [
+      "summitpost-rep"
+     ]
+    }
+   ],
+   "status": {
+    "t": "No sourced winter ski route: the line shows access only. East Summit is motorized.",
+    "src": [
+     "summitpost-rep",
+     "chamber-re"
     ]
    }
   },
   {
-   "id": "suicide-chute",
-   "name": "Suicide Chute (Shane's Chute)",
-   "area": "LCC",
-   "from": "Suicide Chute bootpack start",
-   "to": "Suicide Chute top",
-   "line": {
-    "osm_way": 1382646254,
-    "coords": [
-     [
-      -111.6537606,
-      40.5864603
-     ],
-     [
-      -111.6544833,
-      40.5869437
-     ],
-     [
-      -111.6555013,
-      40.5873125
-     ],
-     [
-      -111.6574067,
-      40.58788
-     ],
-     [
-      -111.6586418,
-      40.5882846
-     ],
-     [
-      -111.6591905,
-      40.588568
-     ],
-     [
-      -111.6609692,
-      40.5882573
-     ],
-     [
-      -111.6627417,
-      40.5878071
-     ]
-    ],
-    "retrieved": "2026-10-26"
-   },
-   "start": {
-    "name": "Roadside, north side, about 0.3 mi past Snowbird Entry 4",
-    "src": "wbs:3105"
-   },
-   "published": [
-    {
-     "what": "Suicide Chute",
-     "vert_ft": 1500,
-     "dist_mi": 0.6,
-     "src": "wbs:3105"
-    }
-   ],
-   "notes": [
-    {
-     "t": "An east-facing couloir on Mount Superior, usually skied in spring when avalanche hazard is low, with an early start to top out as the snow softens. When the snow is hard, crampons and an ice axe help.",
-     "src": [
-      "wbs:3105"
-     ]
-    },
-    {
-     "t": "Park on the north side of the road about 0.3 mi past Snowbird Entry 4, then boot to the base and up the chute: 1,500 ft up, 800 ft of skiing.",
-     "src": [
-      "wbs:3105"
-     ]
-    },
-    {
-     "t": "The original name is Shane's Chute, after Alta patroller Jim Shane.",
-     "src": [
-      "wbs:3105"
-     ]
-    },
-    {
-     "t": "This line is OpenStreetMap's \"Suicide Chute Ascent\" bootpack (way 1382646254), not a computed track.",
-     "src": [
-      "osm"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Suicide Chute",
-     "lat": 40.5881,
-     "lon": -111.6613,
-     "src": "wbs:3105",
-     "difficulty": "expert",
-     "slope": 38,
-     "aspect": "E",
-     "ski_vert_ft": 800,
-     "pp": "Powder Project: 1,245 ft of descent"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2026-04-06",
-     "place": "Shane's Chute",
-     "trigger": "Natural",
-     "depth": null,
-     "width": "35'",
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:103811"
-    },
-    {
-     "date": "2026-04-28",
-     "place": "Suicide Chute",
-     "trigger": "Natural",
-     "depth": null,
-     "width": null,
-     "aspect": null,
-     "elev_ft": null,
-     "src": "uaco:104178"
-    }
-   ],
+   "id": "buffalo-pass-summit",
+   "name": "Buffalo Pass summit",
+   "from": "Dry Lake parking",
    "via": [],
+   "to": "Buffalo Pass",
    "uac": null,
-   "seen": {
-    "onx": [
-     "Suicide Chute"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   }
-  },
-  {
-   "id": "michigan-city",
-   "name": "Michigan City (Grizzly Gulch north side)",
-   "area": "LCC",
-   "from": "Albion Base Trailhead",
-   "to": "Davenport Hill",
-   "uac": "Grizzly Gulch to Twin Lakes Pass",
-   "status": "alta-uphill",
-   "start": {
-    "name": "Grizzly Gulch trailhead (end of the road)",
-    "road_mi": 10.3,
-    "elev_ft": 8770,
-    "src": "wbs:3195"
-   },
-   "published": [
-    {
-     "what": "Michigan City, to the top of the Honeycomb Cliffs",
-     "vert_ft": 1700,
-     "dist_mi": 1.5,
-     "src": "wbs:3200"
-    }
-   ],
+   "seen": {},
+   "area": "Buffalo Pass",
    "notes": [
     {
-     "t": "Michigan City is the north side of Grizzly Gulch between Davenport Hill and Black Bess. Runs go from the low 20s to the low 30s in degrees.",
+     "t": "Inside the Buffalo Pass Winter Backcountry Permit Area: a free permit is required for all use and is available at Dry Lake; motorized traffic on designated routes only.",
      "src": [
-      "wbs:3200"
+      "fs-re-map",
+      "chamber-buff"
      ]
     },
     {
-     "t": "Either follow the Twin Lakes Pass track and climb the ridge to the top of the Honeycomb Cliffs, or skin up one of the subridges from the Michigan City flats.",
+     "t": "Dry Lake fills early on weekends and powder days; no parking on the county road below the lot, and no overnight use.",
      "src": [
-      "wbs:3200"
-     ]
-    },
-    {
-     "t": "Grizzly Cup, Matilda Bowl and Michigan Gully are named shots on this slope. Quicksilver drops the other way, into Big Cottonwood.",
-     "src": [
-      "onx",
-      "wbs-db"
-     ]
-    },
-    {
-     "t": "Mind the parking-hours signs at the end of the road.",
-     "src": [
-      "wbs:3195"
+      "chamber-buff"
      ]
     }
    ],
-   "warn": [
-    {
-     "t": "UAC's Grizzly Gulch to Twin Lakes Pass route (Yellow) warns of avalanche terrain above the trail through Michigan City and terrain traps in lower Grizzly Gulch.",
-     "src": [
-      "uac-route"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Michigan City",
-     "lat": 40.5968,
-     "lon": -111.6166,
-     "src": "wbs:3200",
-     "difficulty": "intermediate",
-     "slope": 30,
-     "aspect": "SW"
-    },
-    {
-     "name": "Grizzly Cup",
-     "lat": 40.59824,
-     "lon": -111.62177,
-     "src": "wbs-db"
-    },
-    {
-     "name": "Matilda Bowl",
-     "lat": 40.5989,
-     "lon": -111.61814,
-     "src": "wbs-db"
-    },
-    {
-     "name": "Michigan Gully",
-     "lat": 40.59868,
-     "lon": -111.61674,
-     "src": "wbs-db"
-    },
-    {
-     "name": "Quicksilver",
-     "lat": 40.60537,
-     "lon": -111.63077,
-     "src": "wbs-db",
-     "note": "Big Cottonwood side"
-    },
-    {
-     "name": "Honeycomb Peak",
-     "lat": 40.6019031,
-     "lon": -111.614582,
-     "src": "osm",
-     "note": "onX labels the Honeycomb Cliffs 10,489 ft"
-    }
-   ],
-   "via": [],
-   "seen": {
-    "onx": [
-     "Grizzly Cup",
-     "Matilda Bowl",
-     "Michigan City Skinner",
-     "Honeycomb Cliffs Traverse",
-     "Quicksilver"
-    ],
-    "reddit": [],
-    "whitecloud": [
-     "Grizzly Gulch"
+   "status": {
+    "t": "Snowmobile area; no sourced skin route from Dry Lake, so the line is approach only.",
+    "src": [
+     "onx-buffalo"
     ]
-   },
-   "uac_match": "approach"
+   }
   },
   {
-   "id": "birthday-chutes",
-   "name": "Birthday Chutes (White Pine)",
-   "area": "LCC",
-   "from": "White Pine Trailhead",
-   "to": "Birthday Chutes top",
-   "uac": "White Pine to White Pine Lake",
-   "start": {
-    "name": "White Pine trailhead",
-    "road_mi": 5.2,
-    "elev_ft": 7680,
-    "src": "wbs:3491"
-   },
+   "id": "soda-mountain",
+   "name": "Soda Mountain",
+   "from": "Dry Lake parking",
+   "via": [],
+   "to": "Soda Mountain",
+   "uac": null,
+   "seen": {},
+   "area": "Buffalo Pass",
    "notes": [
     {
-     "t": "The Reddit post's \"longer tour with fun lines\": up White Pine to the Birthday Chutes.",
+     "t": "onX calls Soda Mountain the gem of Buff Pass and its highest point, with steep chutes and big drops.",
      "src": [
-      "reddit"
+      "onx-buffalo"
      ]
     },
     {
-     "t": "From the lot, cross the footbridge and climb the old road; a switchbacking skin track on the left before the creek is steeper but more direct. On the way out, bear high and skier's right and stay out of the bottom of the drainage.",
+     "t": "Buffalo Pass has a 55-mile network of maintained snow roads used for mechanized skiing.",
      "src": [
-      "wbs:3491"
+      "onx-buffalo"
      ]
     },
     {
-     "t": "UAC reports place slides in the chutes at 10,300 to 10,600 ft on NW to NE aspects.",
+     "t": "A free Winter Backcountry Permit must be carried by each person; pick it up at the Dry Lake Trailhead.",
      "src": [
-      "uaco:92202",
-      "uaco:103709"
+      "chamber-buff"
      ]
     }
    ],
-   "warn": [
-    {
-     "t": "UAC rates the White Pine to White Pine Lake skin track Orange, and names the Birthday Chutes as one of the paths it passes under.",
-     "src": [
-      "uac-route"
-     ]
-    },
-    {
-     "t": "April 3, 2026 accident: a skier who had planned on west-facing terrain exited via the Birthday Chutes in poor visibility, triggered a 12–16\" wind slab, and was carried about 200 vertical ft and injured. Their lesson: they abandoned a plan built on better evidence than what they used to change it.",
-     "src": [
-      "uaco:103709"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Birthday Chutes",
-     "lat": 40.55306,
-     "lon": -111.66547,
-     "src": "wbs-db",
-     "aspect": "NW–NE (UAC reports)"
-    },
-    {
-     "name": "Tri Chutes",
-     "lat": 40.550034,
-     "lon": -111.668583,
-     "src": "wbs-db"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2025-01-26",
-     "place": "Birthday Chutes",
-     "trigger": "Natural (hard slab)",
-     "depth": "12\"",
-     "width": "125'",
-     "aspect": "NW",
-     "elev_ft": 10600,
-     "src": "uaco:92202"
-    },
-    {
-     "date": "2026-04-03",
-     "place": "Birthday Chutes (accident)",
-     "trigger": "Skier",
-     "depth": "12\"",
-     "width": "100'",
-     "aspect": "NE",
-     "elev_ft": 10300,
-     "src": "uaco:103709"
-    }
-   ],
-   "via": [],
-   "seen": {
-    "onx": [],
-    "reddit": [
-     "white pine to the birthday chutes"
-    ],
-    "whitecloud": []
-   },
-   "uac_match": "approach"
-  },
-  {
-   "id": "pink-pine",
-   "name": "Pink Pine Ridge",
-   "area": "LCC",
-   "from": "White Pine Trailhead",
-   "to": "Pink Pine Ridge",
-   "uac": "White Pine to Red Pine Lake",
-   "start": {
-    "name": "White Pine trailhead",
-    "road_mi": 5.2,
-    "elev_ft": 7680,
-    "src": "wbs:3491"
-   },
-   "published": [
-    {
-     "what": "Pink Pine Ridge (below Rainbow Peak)",
-     "vert_ft": 1800,
-     "dist_mi": 2.0,
-     "src": "wbs:3529"
-    }
-   ],
-   "notes": [
-    {
-     "t": "Cross the footbridge, climb the old road (under 30 min) to where it turns hard left at White Pine creek, take the smaller trail right toward Red Pine for under 10 minutes, then the skin track on the left that zigzags up Pink Pine Ridge. Most of the climb is safe; one short stretch is 34°.",
-     "src": [
-      "wbs:3529"
-     ]
-    },
-    {
-     "t": "The Pink Pine run is the east side of the ridge: intermediate, about 32°, 700 ft. The entrance is a clearing about 30 minutes up the ridge; drop sooner for tighter aspens or later for open pines. It gets skied out fast.",
-     "src": [
-      "wbs:3532"
-     ]
-    },
-    {
-     "t": "The Pink Pine Chutes, on the west (Red Pine) side below Rainbow Peak, are much steeper and much less skied.",
-     "src": [
-      "wbs:3529"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Pink Pine",
-     "lat": 40.5632,
-     "lon": -111.6921,
-     "src": "wbs:3532",
-     "difficulty": "intermediate",
-     "slope": 32,
-     "aspect": "E",
-     "ski_vert_ft": 700
-    }
-   ],
-   "slides": [
-    {
-     "date": "2025-04-01",
-     "place": "Pink Pine (3+ slides)",
-     "trigger": "Skier/Snowboarder",
-     "depth": null,
-     "width": "100–200'",
-     "aspect": "E",
-     "elev_ft": 8800,
-     "src": "uaco:95976"
-    }
-   ],
-   "via": [],
-   "seen": {
-    "onx": [],
-    "reddit": [],
-    "whitecloud": [
-     "Pink Pine Ridge"
+   "status": {
+    "t": "Snowmobile area; no sourced skin route from Dry Lake, so the line is approach only.",
+    "src": [
+     "onx-buffalo"
     ]
-   },
-   "uac_match": "approach"
-  },
-  {
-   "id": "cardiff-ivory",
-   "name": "Cardiff Fork: High Ivory & George's Bowl",
-   "area": "BCC",
-   "from": "Cardiff Fork Trailhead",
-   "to": "High Ivory top",
-   "uac": "Donut Falls",
-   "start": {
-    "name": "Cardiff Fork (Mill D South) trailhead",
-    "elev_ft": 7300,
-    "src": "wbs:2645"
-   },
-   "published": [
-    {
-     "what": "Cardiff Pass from the Cardiff Fork trailhead (for scale)",
-     "vert_ft": 2700,
-     "dist_mi": 3.0,
-     "src": "wbs:2645"
-    }
-   ],
-   "notes": [
-    {
-     "t": "Skin the snow-covered Cardiff Fork road past the last cabin (0.5 mi) and the Donut Falls summer lot (0.7 mi), then the jeep road up the west side of the fork. The road is exposed to numerous avalanche paths.",
-     "src": [
-      "wbs:2645"
-     ]
-    },
-    {
-     "t": "Lower-fork runs like George's Bowl and Catcher's Mitt are the reason to come from Big Cottonwood; upper Cardiff is far easier from Alta over Cardiff Pass.",
-     "src": [
-      "wbs:2645"
-     ]
-    },
-    {
-     "t": "George's Bowl was originally called Ivory Flakes; today High Ivory and Mid Ivory are often called that.",
-     "src": [
-      "wbs-db"
-     ]
-    },
-    {
-     "t": "Coming out, bear skier's left back onto the jeep road low down: with a thin snowpack the creek can be hard to cross.",
-     "src": [
-      "wbs:2645"
-     ]
-    },
-    {
-     "t": "Some of Cardiff Fork is private land. If confronted, stay calm and polite.",
-     "src": [
-      "wbs:2645"
-     ]
-    }
-   ],
-   "warn": [
-    {
-     "t": "UAC's Donut Falls route (Yellow) covers the start of this road: the falls and the last half of that route are exposed to slides from above.",
-     "src": [
-      "uac-route"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "High Ivory",
-     "lat": 40.60655,
-     "lon": -111.66691,
-     "src": "wbs-db",
-     "aspect": "E (UAC report)"
-    },
-    {
-     "name": "Mid Ivory",
-     "lat": 40.6084,
-     "lon": -111.6659,
-     "src": "wbs-db"
-    },
-    {
-     "name": "George's Bowl",
-     "lat": 40.6139,
-     "lon": -111.6657,
-     "src": "wbs-db"
-    },
-    {
-     "name": "Catcher's Mitt",
-     "lat": 40.6248,
-     "lon": -111.666,
-     "src": "wbs-db"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2025-01-14",
-     "place": "High Ivory",
-     "trigger": "Skier, remote",
-     "depth": "3'",
-     "width": "200'",
-     "aspect": "E",
-     "elev_ft": 10000,
-     "src": "uaco:91580"
-    }
-   ],
-   "via": [],
-   "seen": {
-    "onx": [
-     "George's Bowl Skinner"
-    ],
-    "reddit": [
-     "High Ivory in Cardiff fork"
-    ],
-    "whitecloud": []
-   },
-   "uac_match": "approach"
-  },
-  {
-   "id": "kessler",
-   "name": "Kessler Peak via Argenta",
-   "area": "BCC",
-   "from": "Argenta Trailhead",
-   "to": "Kessler Peak",
-   "uac": "Argenta Slide Path to Kessler Peak",
-   "start": {
-    "name": "Argenta trailhead (pullout, then cross the creek)",
-    "road_mi": 7.1,
-    "elev_ft": 7050,
-    "src": "uac-route"
-   },
-   "warn": [
-    {
-     "t": "UAC rates this route Red: it climbs up and alongside one of the largest avalanche paths in Big Cottonwood. 2.5 mi, 3,200 ft.",
-     "src": [
-      "uac-route"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Catcher's Mitt",
-     "lat": 40.6248,
-     "lon": -111.666,
-     "src": "wbs-db"
-    },
-    {
-     "name": "East Couloir (Kessler)",
-     "lat": 40.6255,
-     "lon": -111.6679,
-     "src": "wbs-db"
-    },
-    {
-     "name": "West Couloir (Kessler)",
-     "lat": 40.6247,
-     "lon": -111.671,
-     "src": "wbs-db"
-    },
-    {
-     "name": "Kessler Slabs",
-     "lat": 40.63126,
-     "lon": -111.66295,
-     "src": "wbs-db"
-    },
-    {
-     "name": "Argenta",
-     "lat": 40.631,
-     "lon": -111.6726,
-     "src": "wbs-db"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2026-05-31",
-     "place": "Kessler Peak",
-     "trigger": "Natural (wet loose)",
-     "depth": null,
-     "width": null,
-     "aspect": "N",
-     "elev_ft": 10000,
-     "src": "uaco:104214"
-    }
-   ],
-   "via": [],
-   "seen": {
-    "onx": [
-     "Kessler Peak",
-     "Catcher's Mitt"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "uac_match": "same"
-  },
-  {
-   "id": "gobblers",
-   "name": "Gobblers Knob & White Snake",
-   "area": "BCC",
-   "from": "Butler Fork Trailhead",
-   "via": [
-    "West Butler Saddle",
-    "Baker Pass"
-   ],
-   "to": "Gobblers Knob",
-   "uac": "Butler West to Raymond/Gobbler's Divide",
-   "start": {
-    "name": "Butler Fork trailhead",
-    "road_mi": 8,
-    "elev_ft": 7140,
-    "src": "wbs:2082"
-   },
-   "published": [
-    {
-     "what": "Gobblers Knob from Butler Fork via Baker Pass",
-     "vert_ft": 3100,
-     "dist_mi": 3.5,
-     "src": "wbs:2082"
-    },
-    {
-     "what": "Baker Pass from Butler Fork",
-     "vert_ft": 1430,
-     "dist_mi": 2.5,
-     "src": "wbs:1281"
-    }
-   ],
-   "notes": [
-    {
-     "t": "The trail crosses the creek right away; the first 10 minutes run under a steep (40°+) west-facing slope. About 20 minutes in, take the left (west) fork toward Circle Awl and the West Butler Saddle, cross into Mill A Gulch, traverse its looker's-right side to Baker Pass, then go east up the ridge.",
-     "src": [
-      "wbs:1281",
-      "wbs:2082"
-     ]
-    },
-    {
-     "t": "The Mill A Gulch traverse is exposed to significant avalanche terrain, including White Snake itself.",
-     "src": [
-      "wbs:1281"
-     ]
-    },
-    {
-     "t": "White Snake and Butler Basin are the Big Cottonwood-side runs. The Mill Creek side skis better but needs more climbing.",
-     "src": [
-      "wbs:2082"
-     ]
-    },
-    {
-     "t": "The Reddit post calls this a relatively long day, 3 to 4.5 hours.",
-     "src": [
-      "reddit"
-     ]
-    }
-   ],
-   "warn": [
-    {
-     "t": "At least four people have died within half a mile of the summit, on the north, east, west and south sides.",
-     "src": [
-      "wbs:2082"
-     ]
-    },
-    {
-     "t": "March 8, 2025: a party climbing from Baker Pass to the top of White Snake found very reactive wind slabs from 10,000 ft on the leeward ridge, triggered several small slides, and saw natural slides off Mount Raymond.",
-     "src": [
-      "uaco:94654"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "White Snake",
-     "lat": 40.6653,
-     "lon": -111.6855,
-     "src": "wbs-db",
-     "aspect": "S (UAC report)"
-    },
-    {
-     "name": "Butler Basin",
-     "lat": 40.66761,
-     "lon": -111.67902,
-     "src": "wbs-db"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2025-03-08",
-     "place": "White Snake",
-     "trigger": "Skier",
-     "depth": "8\"",
-     "width": "30'",
-     "aspect": "S",
-     "elev_ft": 10200,
-     "src": "uaco:94654"
-    }
-   ],
-   "seen": {
-    "onx": [],
-    "reddit": [
-     "the white snake off gobblers knob (3-4.5 hrs)"
-    ],
-    "whitecloud": []
-   },
-   "uac_match": "approach"
-  },
-  {
-   "id": "alexander-basin",
-   "name": "Alexander Basin (Mill Creek)",
-   "area": "Mill Creek",
-   "from": "Maple Grove winter gate",
-   "via": [
-    "Alexander Basin Trailhead"
-   ],
-   "to": "Alexander Basin",
-   "status": "millcreek-road",
-   "start": {
-    "name": "Maple Grove winter gate, Mill Creek Canyon",
-    "road_mi": 4.0,
-    "elev_ft": 6100,
-    "src": "wbs:1003"
-   },
-   "published": [
-    {
-     "what": "Alexander Basin from its trailhead (after 3 mi of road)",
-     "vert_ft": 1200,
-     "src": "wbs:1246"
-    }
-   ],
-   "notes": [
-    {
-     "t": "In winter you ski to this trailhead: park at the Maple Grove winter gate and skin 3 miles up the snow-covered Mill Creek road. The road usually closes to cars on November 1.",
-     "src": [
-      "wbs:1246",
-      "wbs:1003"
-     ]
-    },
-    {
-     "t": "Most runs in Alexander Basin are easier from Porter Fork.",
-     "src": [
-      "wbs:1246"
-     ]
-    },
-    {
-     "t": "The Reddit post lists it with Big Cottonwood; it is in Mill Creek Canyon, on the north side of Gobblers Knob.",
-     "src": [
-      "reddit",
-      "wbs-db"
-     ]
-    }
-   ],
-   "warn": [
-    {
-     "t": "Upper Mill Creek road construction: from March 15, 2026 the road above the Terraces was closed to all public access, walking and biking included. Trails Utah says the upper canyon reopens for winter activities in November 2026; check before you go.",
-     "src": [
-      "slco-millcreek",
-      "trailsutah-millcreek"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "East Bowl (Alexander)",
-     "lat": 40.67468,
-     "lon": -111.6819,
-     "src": "wbs-db"
-    }
-   ],
-   "uac": null,
-   "seen": {
-    "onx": [],
-    "reddit": [
-     "Alexander Basin"
-    ],
-    "whitecloud": []
    }
   },
   {
-   "id": "broads-fork",
-   "name": "Broads Fork Twin Peaks (east)",
-   "area": "BCC",
-   "from": "Broads Fork Trailhead",
-   "to": "Twin Peaks (east)",
-   "notes": [
-    {
-     "t": "A big day: the east summit is 11,330 ft and the trailhead sits at the S-curves in Big Cottonwood.",
-     "src": [
-      "wbs-db"
-     ]
-    },
-    {
-     "t": "SGID maps BROADS FORK as an avalanche path down the drainage.",
-     "src": [
-      "sgid"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Northeast Couloir (Twin Peaks)",
-     "lat": 40.59519,
-     "lon": -111.71963,
-     "src": "wbs-db"
-    }
-   ],
+   "id": "buffalo-mountain",
+   "name": "Buffalo Mountain",
+   "from": "Dry Lake parking",
    "via": [],
+   "to": "Buffalo Mountain",
    "uac": null,
-   "seen": {
-    "onx": [
-     "Broads Fork Twin Peaks East",
-     "East Face"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   }
-  },
-  {
-   "id": "lake-blanche",
-   "name": "Lake Blanche (Mill B South)",
-   "area": "BCC",
-   "from": "Mill B South Trailhead",
-   "to": "Lake Blanche",
-   "uac": "Mill B North to Lake Blanche",
+   "seen": {},
+   "area": "Buffalo Pass",
    "notes": [
     {
-     "t": "Below the lake is lower-angle terrain. Above it, Mill B South Fork is rocky and full of avalanche hazard, and rarely visited.",
+     "t": "Buffalo Mountain overlooks Fish Creek Canyon and Steamboat Resort; avoid steep terrain toward Fish Creek Falls, where rock and cliffs sit below the aspens.",
      "src": [
-      "wbs:2850"
+      "onx-buffalo"
      ]
     },
     {
-     "t": "Not in your photos by name; it's a UAC-rated route under the onX Monte Cristo and Sundial labels.",
+     "t": "A free Winter Backcountry Permit must be carried by each person; pick it up at the Dry Lake Trailhead.",
      "src": [
-      "uac-route"
+      "chamber-buff"
      ]
     }
    ],
-   "warn": [
-    {
-     "t": "UAC rates this Orange: the trail runs under avalanche terrain off the Broads/Mill B ridgeline.",
-     "src": [
-      "uac-route"
-     ]
-    }
-   ],
-   "via": [],
-   "seen": {
-    "onx": [],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "uac_match": "same"
-  },
-  {
-   "id": "willow-heights",
-   "name": "Willow Heights",
-   "area": "BCC",
-   "from": "Willow Heights Trailhead",
-   "to": "Willow Heights",
-   "uac": "Willow Heights",
-   "start": {
-    "name": "Willow Heights trailhead, 0.4 mi past Silver Fork Lodge",
-    "road_mi": 11.4,
-    "elev_ft": 7900,
-    "src": "wbs:2176"
-   },
-   "notes": [
-    {
-     "t": "UAC rates this Green: 1 mi and 700 ft to the flats and beaver ponds. Avoid the gully on the way up.",
-     "src": [
-      "uac-route"
-     ]
-    },
-    {
-     "t": "A 155-acre conservation area bought in 2001 for watershed and recreation.",
-     "src": [
-      "wbs:2176"
-     ]
-    }
-   ],
-   "via": [],
-   "seen": {
-    "onx": [
-     "Willow Heights"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "uac_match": "same"
-  },
-  {
-   "id": "beartrap",
-   "name": "Beartrap Aspens",
-   "area": "BCC",
-   "from": "Beartrap Fork Road trailhead",
-   "to": "Beartrap Aspens top",
-   "uac": "Beartrap",
-   "start": {
-    "name": "Across from the \"Bear Trap Fork Road\" sign",
-    "road_mi": 10.7,
-    "elev_ft": 7650,
-    "src": "wbs:2155"
-   },
-   "published": [
-    {
-     "what": "Beartrap Aspens",
-     "vert_ft": 1600,
-     "dist_mi": 1.3,
-     "src": "wbs:2163"
-    }
-   ],
-   "notes": [
-    {
-     "t": "A good pick when you're short on time or the avalanche danger is up: aspens facing NW to SW, about 28°, 800 ft of skiing. It would be beginner terrain if not for the trees.",
-     "src": [
-      "wbs:2163"
-     ]
-    },
-    {
-     "t": "A terrain-trap gully low in Beartrap has steep walls that often slide. Take the skin track that climbs right and bypasses it.",
-     "src": [
-      "wbs:2155"
-     ]
-    },
-    {
-     "t": "Stay out of the area just above the aspens, below the steep rocky hill: it slides often and buried a skier on Jan 24, 2010.",
-     "src": [
-      "wbs:2163"
-     ]
-    }
-   ],
-   "warn": [
-    {
-     "t": "UAC rates Beartrap Yellow, for the gully between 8,200 and 8,400 ft and its terrain traps.",
-     "src": [
-      "uac-route"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Beartrap Aspens",
-     "lat": 40.6449,
-     "lon": -111.6084,
-     "src": "wbs:2163",
-     "difficulty": "intermediate",
-     "slope": 28,
-     "aspect": "W",
-     "ski_vert_ft": 800
-    },
-    {
-     "name": "Beartrap Glades",
-     "lat": 40.6514,
-     "lon": -111.5978,
-     "src": "wbs-db"
-    },
-    {
-     "name": "Beartrap West",
-     "lat": 40.6545,
-     "lon": -111.602,
-     "src": "wbs-db"
-    }
-   ],
-   "via": [],
-   "seen": {
-    "onx": [
-     "Beartrap Aspens"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "uac_match": "same"
-  },
-  {
-   "id": "usa-bowl",
-   "name": "USA Bowl",
-   "area": "BCC",
-   "from": "Solitude Entry 2",
-   "to": "USA Bowl top",
-   "uac": "USA Bowl",
-   "start": {
-    "name": "Solitude Entry #2 (upper lot)",
-    "road_mi": 12.3,
-    "elev_ft": 8200,
-    "src": "wbs:2206"
-   },
-   "published": [
-    {
-     "what": "USA Bowl from Solitude Entry #2",
-     "vert_ft": 1800,
-     "dist_mi": 1.9,
-     "src": "wbs:2206"
-    }
-   ],
-   "notes": [
-    {
-     "t": "Up the private Old Stage Road on the north side of the highway; after the sharp right turn, take the Jeep-road skin track on your left, up a shallow drainage and aspens to \"Texas\". About an hour to the ridge (\"Canada\"), under two hours car-to-car.",
-     "src": [
-      "wbs:2206"
-     ]
-    },
-    {
-     "t": "South-facing and exposed to SW wind and sun, so the snow is often sub-par and the top often scoured; after a storm it can be excellent. Trees are tight near the bottom; the up-track is often the best way out.",
-     "src": [
-      "wbs:2206"
-     ]
-    }
-   ],
-   "warn": [
-    {
-     "t": "UAC rates USA Bowl Green if you avoid the terrain \"east of the Mississippi\", which is steeper and slides often.",
-     "src": [
-      "uac-route",
-      "wbs:2206"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "USA Bowl",
-     "lat": 40.6286,
-     "lon": -111.5739,
-     "src": "wbs:2206",
-     "aspect": "S",
-     "ski_vert_ft": 800
-    }
-   ],
-   "via": [],
-   "seen": {
-    "onx": [
-     "USA Bowl"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "uac_match": "same"
-  },
-  {
-   "id": "monitors",
-   "name": "The Monitors",
-   "area": "BCC → Summit Co.",
-   "from": "Solitude Entry 1",
-   "via": [
-    "Willow Knob"
-   ],
-   "to": "South Monitor top",
-   "start": {
-    "name": "Solitude Entry #1 (lower lot)",
-    "elev_ft": 8080,
-    "src": "wbs:2188"
-   },
-   "published": [
-    {
-     "what": "Willow Knob from Solitude Entry #1",
-     "vert_ft": 1400,
-     "dist_mi": 1.3,
-     "src": "wbs:2188"
-    }
-   ],
-   "notes": [
-    {
-     "t": "Cross the highway to the skin track, join the old jeep road, and just before a thick pine grove take the track right up the East Willow ridge to Willow Knob, then on to the Park City ridgeline above the South Monitor.",
-     "src": [
-      "wbs:2188",
-      "wbs:5228"
-     ]
-    },
-    {
-     "t": "Pass Willow Knob on its south side: it is usually scoured, and the north side is more likely wind-loaded.",
-     "src": [
-      "wbs:2188"
-     ]
-    },
-    {
-     "t": "The South and West Monitors are NE-facing bowls in Summit County: big, long and close to 40°, with cold snow. The West Monitor is a bit steeper, longer and more slide-prone. Snowmobiles are allowed there.",
-     "src": [
-      "wbs:5228",
-      "wbs:5223"
-     ]
-    },
-    {
-     "t": "The Reddit post calls these a shorter option. WBSkiing rates both advanced and says the pitch, elevation and NE aspect (cornices, wind loading) make them quite avalanche-prone.",
-     "src": [
-      "reddit",
-      "wbs:5228"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "South Monitor",
-     "lat": 40.6337,
-     "lon": -111.5735,
-     "src": "wbs:5228",
-     "difficulty": "advanced",
-     "slope": 36,
-     "aspect": "NE"
-    },
-    {
-     "name": "West Monitor",
-     "lat": 40.6401,
-     "lon": -111.5752,
-     "src": "wbs:5223",
-     "difficulty": "advanced",
-     "slope": 38,
-     "aspect": "NE"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2026-04-28",
-     "place": "Monitors (from Guardsman)",
-     "trigger": "Snowboarder",
-     "depth": "10\"",
-     "width": "50'",
-     "aspect": "E",
-     "elev_ft": 9800,
-     "src": "uaco:104155"
-    }
-   ],
-   "uac": null,
-   "seen": {
-    "onx": [],
-    "reddit": [
-     "the monitors"
-    ],
-    "whitecloud": []
-   }
-  },
-  {
-   "id": "ten-four-twenty",
-   "name": "10420 from Guardsman",
-   "area": "BCC",
-   "from": "Guardsman winter gate",
-   "to": "10420",
-   "uac": "Guardsman Road to 10,420'",
-   "start": {
-    "name": "Guardsman winter gate",
-    "road_mi": 13.5,
-    "elev_ft": 8900,
-    "src": "wbs:2251"
-   },
-   "published": [
-    {
-     "what": "10420 via Brighton Hill",
-     "vert_ft": 1500,
-     "dist_mi": 1.5,
-     "src": "wbs:2251"
-    }
-   ],
-   "notes": [
-    {
-     "t": "WBSkiing calls 10420 a good early-season choice because it's high, and with little snow suggests going up via Brighton Hill or Guardsman Pass and coming back down the snow-covered Guardsman road.",
-     "src": [
-      "wbs:2251"
-     ]
-    },
-    {
-     "t": "Right after the Guardsman gate, bear right onto the track up the ridge: about 10 minutes to Brighton Hill, about half an hour to the flatter stretch at Picnic Tree. Most runs start from a false summit 500 ft north of the top; the real top has a rock arch.",
-     "src": [
-      "wbs:2251"
-     ]
-    }
-   ],
-   "warn": [
-    {
-     "t": "Lane's Leap, the steep clearing below Picnic Tree, and nearby Brad's Run are named for people killed in avalanches (1994 and 1986).",
-     "src": [
-      "wbs:2251"
-     ]
-    },
-    {
-     "t": "UAC rates the Guardsman road route Yellow: rare slides above the last stretch of road before the pass, and a cornice line.",
-     "src": [
-      "uac-route"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "10420 Northeast Bowl",
-     "lat": 40.60162,
-     "lon": -111.5568,
-     "src": "wbs-db"
-    },
-    {
-     "name": "Promise Land",
-     "lat": 40.60469,
-     "lon": -111.56126,
-     "src": "wbs-db",
-     "note": "tight trees, downed timber"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2026-04-26",
-     "place": "10420 west ridge",
-     "trigger": "Skier",
-     "depth": "5\"",
-     "width": "20'",
-     "aspect": "N",
-     "elev_ft": 9500,
-     "src": "uaco:104128"
-    }
-   ],
-   "via": [],
-   "seen": {
-    "onx": [
-     "Point 10,420 NE Face",
-     "Peak 10,420 Approach"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   },
-   "uac_match": "same"
-  },
-  {
-   "id": "scotts-backdoor",
-   "name": "Scott's Backdoor",
-   "area": "BCC",
-   "from": "Guardsman winter gate",
-   "to": "Scotts Pass",
-   "start": {
-    "name": "Guardsman winter gate",
-    "elev_ft": 8900,
-    "src": "wbs:2251"
-   },
-   "published": [
-    {
-     "what": "Scott's Backdoor from the Guardsman trailhead, to the peak",
-     "vert_ft": 900,
-     "dist_mi": 2.0,
-     "src": "wbs:2192"
-    }
-   ],
-   "notes": [
-    {
-     "t": "Follow the access road toward Scotts Pass; after about 45 minutes, low-angle glades open on your right for about a third of a mile. Lower slopes are mid-to-upper teens; the upper slopes are 24–32°.",
-     "src": [
-      "wbs:2192"
-     ]
-    },
-    {
-     "t": "The road back down is flat enough to need poling.",
-     "src": [
-      "wbs:2192"
-     ]
-    },
-    {
-     "t": "Closed to snowmobiles, but the ridgeline is shared with Summit County where they are allowed, and tracks are common.",
-     "src": [
-      "wbs:2192"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Scott's Backdoor",
-     "lat": 40.6147,
-     "lon": -111.5618,
-     "src": "wbs:2192",
-     "difficulty": "beginner",
-     "slope": 18,
-     "aspect": "W"
-    }
-   ],
-   "via": [],
-   "uac": null,
-   "seen": {
-    "onx": [
-     "Scott's Backdoor"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   }
-  },
-  {
-   "id": "peak-9699",
-   "name": "Peak 9699",
-   "area": "BCC",
-   "from": "Spruces Trailhead",
-   "to": "Peak 9699",
-   "start": {
-    "name": "Spruces trailhead",
-    "road_mi": 9.5,
-    "elev_ft": 7350,
-    "src": "wbs:2595"
-   },
-   "notes": [
-    {
-     "t": "Powder Project's line runs from the summit down through Greens Basin to the Spruces: 1.6 mi, 1,499 ft, max 36°, mostly moderate with a few steeper pitches. Expect to skate (or unstrap a splitboard) in Greens Basin.",
-     "src": [
-      "pp:7000669"
-     ]
-    },
-    {
-     "t": "On the Days Fork trail, a few hundred feet past the meadow below Days Draw, there is a terrain-trap gully that slides often; a skin track usually bypasses it to the right (west).",
-     "src": [
-      "wbs:2595"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Peak 9699 line",
-     "lat": 40.620475,
-     "lon": -111.628816,
-     "src": "pp:7000669",
-     "difficulty": "difficult (PP)",
-     "ski_vert_ft": 1499,
-     "pp": "Powder Project: 1,499 ft, max 36°"
-    }
-   ],
-   "via": [],
-   "uac": null,
-   "seen": {
-    "onx": [
-     "Peak 9699"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   }
-  },
-  {
-   "id": "mount-baldy",
-   "name": "Mount Baldy (Alta)",
-   "area": "LCC (Alta)",
-   "from": "Albion Base Trailhead",
-   "via": [
-    "Sugarloaf Pass"
-   ],
-   "to": "Mount Baldy",
-   "status": "alta-uphill",
-   "notes": [
-    {
-     "t": "Inside Alta Ski Area. While uphill travel is open before the season, Alta says backcountry conditions exist and there is no ski patrol, and it can close uphill travel for operations or avalanche mitigation.",
-     "src": [
-      "alta-uphill"
-     ]
-    },
-    {
-     "t": "During the ski season the only uphill route Alta approves is the Summer Road, which starts at the gate where SR-210 ends and may be used to reach terrain outside the ski area.",
-     "src": [
-      "alta-policy"
-     ]
-    },
-    {
-     "t": "OpenStreetMap maps the Baldy Chutes as an Alta run area.",
-     "src": [
-      "osm"
-     ]
-    }
-   ],
-   "warn": [
-    {
-     "t": "Oct 15, 2026: skier-triggered slide on the lower Baldy shoulder, north aspect, 10,200 ft, 18\" deep. The first reported slide of this season.",
-     "src": [
-      "uaco:104652"
-     ]
-    }
-   ],
-   "runs": [
-    {
-     "name": "Baldy Chutes",
-     "lat": 40.56978,
-     "lon": -111.63701,
-     "src": "wbs-db"
-    },
-    {
-     "name": "Main Chute (Mt. Baldy)",
-     "lat": 40.57009,
-     "lon": -111.63875,
-     "src": "wbs-db"
-    },
-    {
-     "name": "High Baldy",
-     "lat": 40.56981,
-     "lon": -111.64209,
-     "src": "wbs-db"
-    }
-   ],
-   "slides": [
-    {
-     "date": "2026-10-15",
-     "place": "Baldy, lower shoulder",
-     "trigger": "Skier",
-     "depth": "18\"",
-     "width": "20'",
-     "aspect": "N",
-     "elev_ft": 10200,
-     "src": "uaco:104652"
-    }
-   ],
-   "uac": null,
-   "seen": {
-    "onx": [
-     "Mount Baldy"
-    ],
-    "reddit": [],
-    "whitecloud": []
-   }
-  },
-  {
-   "id": "sugarloaf",
-   "name": "Sugarloaf Mountain (Alta)",
-   "area": "LCC (Alta)",
-   "from": "Albion Base Trailhead",
-   "to": "Sugarloaf Mountain",
-   "status": "alta-uphill",
-   "notes": [
-    {
-     "t": "Inside Alta Ski Area: while uphill travel is open before the season there is no ski patrol, and Alta can close it for operations or avalanche mitigation.",
-     "src": [
-      "alta-uphill"
-     ]
-    },
-    {
-     "t": "During the ski season the only uphill route Alta approves is the Summer Road.",
-     "src": [
-      "alta-policy"
-     ]
-    }
-   ],
-   "via": [],
-   "uac": null,
-   "seen": {
-    "onx": [
-     "Sugarloaf Mountain"
-    ],
-    "reddit": [],
-    "whitecloud": []
+   "status": {
+    "t": "Snowmobile area; no sourced skin route from Dry Lake, so the line is approach only.",
+    "src": [
+     "onx-buffalo"
+    ]
    }
   }
  ],
  "not_added": [
   {
-   "name": "Daly Chutes Approach",
-   "from": "onx",
-   "why": "OpenStreetMap maps Daly Bowl and Daly Chutes 4–8 as ski-area runs (piste:type=downhill) on the Park City side: resort terrain, not a backcountry tour."
+   "name": "Montgomery Bowls (Bowls Route)",
+   "why": "OpenStreetMap has the Bowls Route (way 104572044) but no point for the bowls themselves; covered as a hazard note on the Montgomery Pass tour."
   },
   {
-   "name": "Exit to Brighton",
-   "from": "onx",
-   "why": "An exit from Catherine Pass or Twin Lakes down to Brighton, not a tour of its own."
+   "name": "Hot Dog Bowl / Hamburger Trees",
+   "why": "Described by Front Range Ski Mountaineering, but no OpenStreetMap or GNIS point found."
   },
   {
-   "name": "Mill F to Park City Ridgeline",
-   "from": "onx",
-   "why": "UAC-rated route (Yellow), but neither UAC nor any source found gives an end point to draw a line to. It is in the UAC list below."
+   "name": "Point 11,588' / Joe Wright Trees / South Bowl",
+   "why": "Point 11,588' is not a named feature in OpenStreetMap; no sourced coordinate."
   },
   {
-   "name": "Alta Dry Fork / Pittsburgh Lake pull-outs",
-   "from": "onx",
-   "why": "Trailheads, not tours. Alta's uphill page says there is no access to East Castle from Dry Fork."
+   "name": "Iron Mountain north side (beyond Zimmerman Lake)",
+   "why": "onX mentions low-angle skiing there, but no route or start point is described."
   },
   {
-   "name": "Sunset Peak",
-   "from": "onx",
-   "why": "A map label beside Catherine Pass, not a route in the screenshots."
+   "name": "Fox Curve",
+   "why": "USFS lists Fox Curve only as the 2B nordic loop; its lot could not be matched to an OpenStreetMap parking feature with confidence."
+  },
+  {
+   "name": "West Summit loops (1A, 1B, 1C) and Bruce's Trail",
+   "why": "Nordic loops that start and end at the same lot, not ski tours to an objective."
+  },
+  {
+   "name": "Muddy Pass / Baker Mountain",
+   "why": "OpenStreetMap has both points, but no guide page describing a ski tour was found."
+  },
+  {
+   "name": "Fish Creek drainage runs",
+   "why": "onX warns against steep terrain toward Fish Creek Falls; no sourced run or exit point."
   }
  ]
 }
